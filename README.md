@@ -1,16 +1,16 @@
 # EPOP 式词汇 App · 第一周开工包（个人版 · 安卓）
 
-> 目标：给自己做一个 EPOP 式英语词汇 App。这一包已经包含**能直接在手机浏览器里玩的 850 词完整版**（50 种子 + 800 扩展，每个词都配了插画）+ 扩库方案 + 可直接复制的提示词 + 7 天任务表。
+> 目标：给自己做一个 EPOP 式英语词汇 App。这一包已经包含**能直接在手机浏览器里玩的 900 词完整版**（50 种子 + 850 扩展，每个词都配了插画）+ 扩库方案 + 可直接复制的提示词 + 7 天任务表。
 
 ## 包里有什么
 
 ```
 EPOP式词汇App/
 ├─ app/                         ← 原型本体（PWA）
-│  ├─ index.html                   850 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，错词本，发音，记忆插画，连击特效，跟读评分，每日新词数设置，备份导入导出
-│  ├─ img/p01.jpg … p850.jpg       850 张统一风格记忆插画（480×480，共约 29.8MB）
+│  ├─ index.html                   900 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，错词本，发音，记忆插画，连击特效，跟读评分，每日新词数设置，备份导入导出
+│  ├─ img/p01.jpg … p900.jpg       900 张统一风格记忆插画（480×480，共约 31.8MB）
 │  ├─ manifest.webmanifest         PWA 配置（添加到主屏幕）
-│  ├─ sw.js                        离线缓存（含 850 张插画，缓存名 shici-v30）
+│  ├─ sw.js                        离线缓存（含 900 张插画，缓存名 shici-v31）
 │  ├─ icon-192.png / icon-512.png  App 图标
 │  ├─ icon.ico                     Windows 快捷方式图标
 ├─ 手机扫码打开.vbs             ← 桌面「十词-手机扫码」快捷方式调用的脚本（静默启动小服务）
@@ -33,10 +33,10 @@ EPOP式词汇App/
 **https://jiangjoe701-create.github.io/** （仓库：`jiangjoe701-create/jiangjoe701-create.github.io`，Public，免费 GitHub Pages）
 
 - 手机相机 / 微信扫 `十词_线上二维码.png` 即可打开；手机 Chrome 里点右上角菜单 →「添加到主屏幕」，以后从桌面图标进。
-- 线上是 **https**：跟读录音在手机上也能用（第一次点跟读，浏览器问麦克风权限点「允许」）；首次打开会缓存约 29.8MB 资源（等十来秒），之后断网也能用。
+- 线上是 **https**：跟读录音在手机上也能用（第一次点跟读，浏览器问麦克风权限点「允许」）；首次打开会缓存约 31.8MB 资源（等十来秒），之后断网也能用。
 - 电脑桌面新增 **「十词-手机版」** 快捷方式，双击用默认浏览器打开线上版；原来的「十词」（本地 Chrome 小窗）和「十词-手机扫码」（仅同 WiFi 局域网）继续保留。
-- 线上内容与本地 `app/` 完全一致（v3.0 / 850 词 / 缓存名 `shici-v30`）。
-- 手机跟读评分（v3.0 最快）：电脑双击「十词评分服务」→ 窗口第二张卡片显示并自动复制「手机公网入口（Cloudflare 快线）：https://xxxx.trycloudflare.com」→ 手机直接打开这个地址（不用填服务地址，同源自动评分；首次打开要缓存约 30MB，等几秒）。Cloudflare 30 秒内建不起来会自动切回 Serveo 备用隧道（地址不同、稍慢），断线自动重连并复制新地址。
+- 线上内容与本地 `app/` 完全一致（v3.1 / 900 词 / 缓存名 `shici-v31`）。
+- 手机跟读评分（v3.1 最快）：电脑双击「十词评分服务」→ 窗口第二张卡片显示并自动复制「手机公网入口（Cloudflare 快线）：https://xxxx.trycloudflare.com」→ 手机直接打开这个地址（不用填服务地址，同源自动评分；首次打开要缓存约 32MB，等几秒）。Cloudflare 30 秒内建不起来会自动切回 Serveo 备用隧道（地址不同、稍慢），断线自动重连并复制新地址。
 
 ## 马上看效果（电脑：双击桌面「十词」）
 
@@ -54,9 +54,9 @@ EPOP式词汇App/
 最简单：**手机扫 `十词_线上二维码.png`（或浏览器直接打开 https://jiangjoe701-create.github.io/）→ 手机 Chrome 右上角菜单 →「添加到主屏幕」**，不用开电脑、不用同一 WiFi，跟读录音和离线都能用。
 局域网备用方案和排错（防火墙、IP 不对怎么办）看 `02_页面清单与7天任务.md` 的「三、手机安装说明」。
 
-## 已实现的功能（v3.0）
+## 已实现的功能（v3.1）
 
-- 850 个高频口语词/短语（453 短语 + 397 单词；p01–p50 种子 + p51–p850 扩展，每条例句均包含该词，填空可用）
+- 900 个高频口语词/短语（478 短语 + 422 单词；p01–p50 种子 + p51–p900 扩展，每条例句均包含该词，填空可用）
 - v1.3 新增 p301–p350 共 50 个：p301–p325 口语短语/习语（get by、cut down on、hang in there 等 25 个）+ p326–p350 生活/出行/职场/情绪词（appointment、traffic jam、colleague、overwhelmed 等 25 个，其中 3 个多词名词），全部配统一风格插画
 - v1.4 新增 p351–p400 共 50 个：p351–p375 口语短语/习语（get around、keep it up、in person、out of stock、work overtime 等 25 个）+ p376–p400 生活/出行/职场/情绪词（subscription、invoice、passport、timetable、frustrated、routine 等 25 个），全部配统一风格插画
 - v1.5 新增 p401–p450 共 50 个：p401–p425 高频短语/动词短语（look up to、drop out、fill out、pay off、take on、in common、for good 等 25 个）+ p426–p450 学习/职场/数字生活/出行词（collaborate、delegate、productive、concentrate、assignment、password、notification、downtown、neighborhood 等 25 个），全部配统一风格插画
@@ -69,7 +69,7 @@ EPOP式词汇App/
 - v2.2 音效分流 + 手机直连：普通答对有独立的两音上行音效，普通答错有低沉的短下行音效；连击奖励只播对应阶梯奖励音效，不再与普通答对音效重叠；shutdown 终结时只播低沉终结音，不再叠加普通答错音；用 Serveo 隧道直接打开 App 时，评分接口自动同源，无需手填地址
 - 三种题型：看英选中、看中选英、例句选词填空
 - 答错当轮再练一次；答完展示音标、中文、例句、例句翻译、用法提示
-- **记忆插画**：850 个词各配一张统一风格插画（暖米色 + 深绿 + 橙色扁平插画），答完自动出现在词卡顶部；答完自动滚到词卡
+- **记忆插画**：900 个词各配一张统一风格插画（暖米色 + 深绿 + 橙色扁平插画），答完自动出现在词卡顶部；答完自动滚到词卡
 - **连击 combo**：连续答对计数（答错清零），顶部显示「🔥 连击 ×N」；连对 3 / 5 / 7 / 10 / 15 / 20 / 30 / 50 / 80 题时弹出居中大字动画 + 对应阶梯音效（逐级加长加亮，Web Audio 现场合成、不占空间、离线可响）+ 英文语音表扬 **Good! / Great! / Excellent! / Amazing! / Unbelievable! / Unstoppable! / Godlike! / Legendary! / Perfect!**（音调略高、语速轻快）；若在表扬之后、下一个更高阶之前答错，会播低沉下行和弦 + 慢速 **Shut down!** 终结播报；结果页显示「最高连击」
 - v2.3 跟读提速：上传前自动裁掉录音首尾静音（3 秒录音通常只传 1 秒左右，前后各留一点余量不削尾音），讯飞流式评测与手机上传都更快；手机公网入口改用 Cloudflare 免费快速隧道（`十词本地API服务/bin/cloudflared.exe`，无需注册，单次往返约 0.4–0.6 秒），30 秒内建不起来自动切回 Serveo 备用隧道，断线自动重连并复制新地址；实测本机 3 秒录音点「开始跟读」到出分约 4.7 秒（其中评分约 1.5 秒），经 Cloudflare 隧道约 5.2 秒（评分约 2.1 秒）
 - v2.4 每天新词数改成步进器：「我的」页设置行左侧保留「10 个」（点一下回到默认 10），右侧是上下箭头步进器（每次 ±5，长按连续加减），点中间数字可直接输入 0–100 任意整数（回车/失焦确认，空值恢复原值，超范围自动夹到 0–100）；到 0 或 100 时对应箭头置灰；设为 0 时首页显示「今天不学新词」只保留到期复习，超过 30 会给一句灰色提醒；首页大数字、标题和用时提示跟着实际新词数联动；旧备份里的 10/15/20 无缝兼容
@@ -79,6 +79,7 @@ EPOP式词汇App/
 - v2.8 扩词到 750：新增 p701–p750 共 50 个，全部配统一风格插画——p701–p725 高频短语/动词短语/习语 25 个（make sense of、once and for all、all the time、in the first place、without a doubt、to some extent、in response to、in favor of、at stake、up in the air、out of reach、out of place、in the mood for、off duty、in stock、go viral、ring a bell、foot the bill、go Dutch、long story short、fair enough、my treat、don't mention it、count me in、on the house）；p726–p750 学习/职场/健康/沟通/数字生活/情绪词 25 个（freshman、tutorial、essay、academic、hire、workflow、proposal、workshop、layoff、qualification、diet、surgery、dizzy、sore、vaccine、respond、exaggerate、accent、idiom、database、tablet、keyboard、virtual、ashamed、proud）
 - v2.9 扩词到 800：新增 p751–p800 共 50 个，全部配统一风格插画——p751–p775 高频短语/动词短语/习语 25 个（on top of that、all in all、read between the lines、beat around the bush、sit tight、stay tuned、take a risk、hold your breath、out of breath、under pressure、at a loss、for a change、in vain、by no means、drop a hint、miss the point、no point in、it's no use、on a daily basis、for sale、out of control、under control、take the blame、speak your mind、look on the bright side）；p776–p800 学习/职场/健康/沟通/数字生活/情绪词 25 个（textbook、dorm、faculty、attendance、manager、assistant、workplace、leadership、payroll、fever、cough、hygiene、immune、eye contact、body language、slang、paraphrase、declare、account、username、icon、gadget、bored、cheerful、confused，其中 eye contact、body language 按短语计）
 - v3.0 扩词到 850：新增 p801–p850 共 50 个，全部配统一风格插画——p801–p825 高频短语/动词短语/习语 25 个（on the whole、take it or leave it、once in a blue moon、on edge、under the radar、make a scene、raise your voice、get the wrong idea、that's a deal、no kidding、don't get me wrong、believe it or not、out of curiosity、keep it down、get a grip、bite the bullet、break even、face to face、at the moment、by the time、as if、now that、the other day、one way or another、in a way）；p826–p850 学习/职场/健康/沟通/数字生活/情绪词 25 个（degree、term、handout、literature、revise、memo、director、executive、investor、retire、pill、bandage、counseling、stretch、gossip、rumor、yell、debate、software、hardware、browse、upgrade、offline、eager、desperate）
+- v3.1 扩词到 900：新增 p851–p900 共 50 个，全部配统一风格插画——p851–p875 高频短语/动词短语/习语 25 个（from scratch、in progress、on hold、behind schedule、ahead of schedule、on the same page、by the book、in the loop、up to date、at all costs、word for word、as a rule、for the most part、all the way、in return、in turn、by nature、put yourself in my shoes、on the tip of my tongue、on thin ice、on the ball、safe and sound、well worth it、count on、get around to）；p876–p900 学习/职场/健康/沟通/数字生活/情绪词 25 个（quiz、diploma、grammar、fluent、raise、paperwork、report、department、task、customer、nurse、dentist、sneeze、wound、wellbeing、inform、request、opinion、topic、advice、router、headphone、link、cloud、content）
 - **全局交互手感**：所有按钮 / 选项 / 链接 / 底部 Tab 鼠标移上去有悬停高亮（深绿描边、浅绿底、轻微上浮，Tab 图标放大变色），按下有缩放反馈；每次点击都有一声轻“嗒”音效（主按钮略低沉带尾音、Tab 略清脆、普通选项轻快），同样是 Web Audio 合成、不占空间
 - **设置与备份**：「我的」页可调每天新词数 0–100（左侧「10 个」点一下回默认，上下箭头每次 ±5、可长按连发，点中间数字直接输入）；一键「导出备份」下载 JSON，换手机或清缓存后用「导入备份」恢复（导入会覆盖当前进度）
 - 7 层遗忘曲线复习（0/1/2/4/7/15/30 天），答对升级、答错归零
@@ -87,18 +88,18 @@ EPOP式词汇App/
 - 连续天数、正确率、记忆盒子统计；本地存储，不上传
 - **20 题定级测**：B1 / B2 各抽 10 题，按答对数给粗略 CEFR（A2 起步 / B1 基础 / B1+ 稳 / B2 进阶 / B2+ 熟练）+ 每日新词建议，可一键按建议设置
 - **跟读评分（v2.3）**：词卡底部「🎤 跟读一下」→ 录 3 秒（可提前停，自动裁掉首尾静音再上传）→「▶ 回放 / 🔁 重录」→ 自动调用本机「十词评分服务」→ 讯飞语音评测（流式版）返回总分、准确度 / 流利度 / 完整度 / 标准度、逐词分数与音素级标红；「我的」页可设置评分服务地址并检测连接；录音只用于本次评分，不长期保存；本机打开 `http://127.0.0.1:8787/` 或线上版均可（先启动桌面「十词评分服务」）
-- PWA：可添加到主屏幕、离线打开（850 张插画已一并缓存）
+- PWA：可添加到主屏幕、离线打开（900 张插画已一并缓存）
 
 ## 接下来七天
 
-按 `02_页面清单与7天任务.md` 的 D1–D7 做即可（当前进度：850 词 + 插画全部完成，D3 设置备份、D4 定级测、D5 跟读、D6 部署 GitHub Pages 已完成，只剩 D7）：
-D1 装手机玩 → D2 扩到 300 词（已完成，后续再扩到 600 词；v2.6 到 650 词，v2.7 到 700 词，v2.8 到 750 词，v2.9 到 800 词，v3.0 到 850 词）→ D4 定级测 20 题（已完成）→ D5 加跟读（已完成）→ D6 GitHub Pages 离线可用（已完成，https://jiangjoe701-create.github.io/）→ D7 连用一天 + 记 3 个不爽。
+按 `02_页面清单与7天任务.md` 的 D1–D7 做即可（当前进度：900 词 + 插画全部完成，D3 设置备份、D4 定级测、D5 跟读、D6 部署 GitHub Pages 已完成，只剩 D7）：
+D1 装手机玩 → D2 扩到 300 词（已完成，后续再扩到 600 词；v2.6 到 650 词，v2.7 到 700 词，v2.8 到 750 词，v2.9 到 800 词，v3.0 到 850 词，v3.1 到 900 词）→ D4 定级测 20 题（已完成）→ D5 加跟读（已完成）→ D6 GitHub Pages 离线可用（已完成，https://jiangjoe701-create.github.io/）→ D7 连用一天 + 记 3 个不爽。
 
 ## 想改就改这几处（都在 app/index.html 顶部）
 
 - 每天新词数：在 App「我的」页用步进器调（0–100，默认 10，箭头步进 ±5）；范围/步进/默认值在 `TOP_MIN / TOP_MAX / TOP_STEP / TOP_DEFAULT`，取整夹取在 `normalizeTopN()`，读写入口是 `topN()` / `setTopN()` / `stepTopN()`。
 - `TITLE`：品牌名（当前「十词」）。
-- `WORDS = [...]`：词库（当前 850 条；用提示词 1 继续扩词后整段替换，同时用提示词 5 补图并更新 sw.js）。
+- `WORDS = [...]`：词库（当前 900 条；用提示词 1 继续扩词后整段替换，同时用提示词 5 补图并更新 sw.js）。
 - `COMBO_PRAISE`：连击表扬阶梯（当前 3→Good! / 5→Great! / 7→Excellent! / 10→Amazing! / 15→Unbelievable! / 20→Unstoppable! / 30→Godlike! / 50→Legendary! / 80→Perfect!，可增减档位、改词）。
 - `COMBO_SFX`：连击音效谱子（`[频率Hz, 延迟秒, 时长秒, 波形, 音量]` 数组，九档各一组，可自行改音高或换旋律）；`SHUTDOWN_SFX` 是连击被终结的低沉音效。
 - `playClickSfx`：全局点击音效（`primary` / `tab` / 普通三种音色，改里面的频率和音量即可）。

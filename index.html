@@ -182,7 +182,7 @@ button:focus-visible{outline:3px solid rgba(255,138,61,.55);outline-offset:2px}
 <div id="app"></div>
 <script>
 /* ============================================================
-   1) 词库：300 个高频词（p01–p300 已齐）
+   1) 词库：350 个高频词（p01–p350 已齐）
    字段：id / w 词 / ph 音标 / cn 中文 / gs 类型 / tag 分类 / lv 等级 / ex 例句 / exCn 例句翻译 / tip 用法提示
    ============================================================ */
 const WORDS = [
@@ -485,7 +485,57 @@ const WORDS = [
  {id:'p297',w:'relevant',ph:'/ˈreləvənt/',cn:'相关的；切题的',gs:'word',tag:'学习',lv:'B2',ex:'Please keep your answer relevant to the question.',exCn:'回答请紧扣问题。',tip:'relevant to + 事；反义 irrelevant。'},
  {id:'p298',w:'alternative',ph:'/ɔːlˈtɜːrnətɪv/',cn:'替代的；选择',gs:'word',tag:'日常口语',lv:'B2',ex:'Is there an alternative way to get there?',exCn:'还有别的路可以去那里吗？',tip:'alternative to + 事；作名词指“替代方案”。'},
  {id:'p299',w:'inevitable',ph:'/ɪnˈevɪtəbl/',cn:'不可避免的',gs:'word',tag:'学习',lv:'B2',ex:'Some change is inevitable as we grow older.',exCn:'随着年龄增长，有些变化不可避免。',tip:'inevitable 不可避免；it is inevitable that…'},
- {id:'p300',w:'sustainable',ph:'/səˈsteɪnəbl/',cn:'可持续的',gs:'word',tag:'生活',lv:'B2',ex:'We need a more sustainable way of living.',exCn:'我们需要更可持续的生活方式。',tip:'sustainable 可持续的；名词 sustainability。'}
+ {id:'p300',w:'sustainable',ph:'/səˈsteɪnəbl/',cn:'可持续的',gs:'word',tag:'生活',lv:'B2',ex:'We need a more sustainable way of living.',exCn:'我们需要更可持续的生活方式。',tip:'sustainable 可持续的；名词 sustainability。'},
+ {id:"p301",w:"get by",ph:"/ˌɡet ˈbaɪ/",cn:"勉强维持；过得去",gs:"phrase",tag:"生活",lv:"B1",ex:"I can get by with just a little English when I travel.",exCn:"旅行时只会一点英语我也能凑合。",tip:"get by 强调“够用、凑合过得去”；get by on 靠…维持。"},
+ {id:"p302",w:"cut down on",ph:"/ˌkʌt ˈdaʊn ɑːn/",cn:"减少（摄入、花费）",gs:"phrase",tag:"生活",lv:"B1",ex:"My doctor told me to cut down on sugar and coffee.",exCn:"医生让我少喝咖啡、少吃糖。",tip:"cut down on + 名词，指减量；cut down 单独用可指“砍倒”。"},
+ {id:"p303",w:"reach out to",ph:"/ˌriːtʃ ˈaʊt tuː/",cn:"主动联系；接触",gs:"phrase",tag:"职场",lv:"B1",ex:"Feel free to reach out to me if you have any questions.",exCn:"有任何问题都可以随时联系我。",tip:"比 contact 更主动、更客气，邮件里很常用。"},
+ {id:"p304",w:"sort out",ph:"/ˌsɔːrt ˈaʊt/",cn:"解决；理清",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Give me a minute to sort out this mess on my desk.",exCn:"给我一分钟把桌上这堆乱东西整理好。",tip:"sort out 常指“把乱糟糟的事理顺”；work out 偏重“想出办法”。"},
+ {id:"p305",w:"back up",ph:"/ˌbæk ˈʌp/",cn:"备份；支持",gs:"phrase",tag:"学习",lv:"B1",ex:"Remember to back up your notes before updating the system.",exCn:"更新系统前记得把笔记备份一下。",tip:"电脑文件“备份”和“支持某人”都可以用 back up。"},
+ {id:"p306",w:"catch up on",ph:"/ˌkætʃ ˈʌp ɑːn/",cn:"补上；补做",gs:"phrase",tag:"生活",lv:"B1",ex:"I stayed up late to catch up on some work.",exCn:"我熬夜把一些工作补上了。",tip:"catch up on + 落下的工作/睡眠；catch up with + 人（叙旧）。"},
+ {id:"p307",w:"drop off",ph:"/ˌdrɑːp ˈɔːf/",cn:"顺路送到；放下",gs:"phrase",tag:"出行",lv:"B1",ex:"Could you drop off this package at the post office on your way?",exCn:"你顺路能把这个包裹送到邮局吗？",tip:"drop sb/ sth off 顺路放下；drop off 也可指“睡着”或“下降”。"},
+ {id:"p308",w:"set out",ph:"/ˌset ˈaʊt/",cn:"出发；着手",gs:"phrase",tag:"出行",lv:"B1",ex:"We set out early in the morning to avoid the traffic.",exCn:"我们一大早就出发，想避开堵车。",tip:"set out to do 着手做；set off 也指“出发”，更口语。"},
+ {id:"p309",w:"put together",ph:"/ˌpʊt təˈɡeðər/",cn:"组装；凑齐",gs:"phrase",tag:"生活",lv:"B1",ex:"It only took me ten minutes to put together the new shelf.",exCn:"我只花了十分钟就把新架子装好了。",tip:"put together 还能表示“把…凑到一起/策划”。"},
+ {id:"p310",w:"turn around",ph:"/ˌtɜːrn əˈraʊnd/",cn:"转身；扭转",gs:"phrase",tag:"日常口语",lv:"B1",ex:"I had to turn around and check if I locked the door.",exCn:"我只好转身回去看看有没有锁门。",tip:"字面“转身”；turn around 也能指生意“扭亏为盈”。"},
+ {id:"p311",w:"turn to",ph:"/ˈtɜːrn tuː/",cn:"求助于；转向",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Whenever I have a problem, I turn to my sister for advice.",exCn:"每次遇到问题，我都会找姐姐出主意。",tip:"turn to sb (for help/advice) 向某人求助。"},
+ {id:"p312",w:"look out for",ph:"/ˌlʊk ˈaʊt fɔːr/",cn:"留意；照顾",gs:"phrase",tag:"出行",lv:"B1",ex:"Look out for bikes when you cross the street.",exCn:"过马路时留意自行车。",tip:"look out for 可指“当心”也可指“关照”；look out 单独用是“当心！”。"},
+ {id:"p313",w:"hang in there",ph:"/ˌhæŋ ɪn ˈðer/",cn:"撑住；别放弃",gs:"phrase",tag:"日常口语",lv:"B1",ex:"I know the training is hard, but hang in there.",exCn:"我知道培训很难，但撑住别放弃。",tip:"口语鼓励别人“再坚持一下”，比 don't give up 更轻松随意。"},
+ {id:"p314",w:"no big deal",ph:"/ˌnoʊ bɪɡ ˈdiːl/",cn:"没什么大不了",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Don't worry about the spilled coffee; it's no big deal.",exCn:"别为洒了的咖啡担心，没什么大不了的。",tip:"常用来安慰别人“小事一桩”；反义 make a big deal of。"},
+ {id:"p315",w:"out of the blue",ph:"/ˌaʊt əv ðə ˈbluː/",cn:"突然地；出乎意料",gs:"phrase",tag:"日常口语",lv:"B2",ex:"He called me out of the blue after five years.",exCn:"五年没联系，他突然给我打了电话。",tip:"像“晴天霹雳”一样突然，多指消息或来电。"},
+ {id:"p316",w:"once in a while",ph:"/ˌwʌns ɪn ə ˈwaɪl/",cn:"偶尔；时不时",gs:"phrase",tag:"日常口语",lv:"B1",ex:"We still go hiking together once in a while.",exCn:"我们偶尔还会一起去徒步。",tip:"once in a while 频率低于 often，比 sometimes 更强调“隔一阵子”。"},
+ {id:"p317",w:"right away",ph:"/ˌraɪt əˈweɪ/",cn:"立刻；马上",gs:"phrase",tag:"日常口语",lv:"B1",ex:"I'll send you the file right away.",exCn:"我马上把文件发给你。",tip:"比 immediately 更口语；right now 强调“现在”。"},
+ {id:"p318",w:"sooner or later",ph:"/ˌsuːnər ɔːr ˈleɪtər/",cn:"迟早；早晚",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Sooner or later, you'll have to tell her the truth.",exCn:"你迟早得告诉她实情。",tip:"常用于提醒“这事躲不掉”；时态常用将来时。"},
+ {id:"p319",w:"up to you",ph:"/ˌʌp tə ˈjuː/",cn:"由你决定",gs:"phrase",tag:"日常口语",lv:"B1",ex:"We can eat at home or go out; it's up to you.",exCn:"在家吃还是出去吃，由你决定。",tip:"It's up to you. 可单独成句；up to sb to do sth 由某人决定做。"},
+ {id:"p320",w:"about to",ph:"/əˈbaʊt tuː/",cn:"正要；即将",gs:"phrase",tag:"日常口语",lv:"B1",ex:"I was about to leave when the phone rang.",exCn:"我正要出门，电话响了。",tip:"be about to do 表示“马上要做”，常和 when 连用。"},
+ {id:"p321",w:"tired of",ph:"/ˈtaɪərd əv/",cn:"厌倦；厌烦",gs:"phrase",tag:"日常口语",lv:"B1",ex:"I'm tired of ordering the same takeout every night.",exCn:"我厌倦了每晚点同一家外卖。",tip:"be tired of + 名词/doing，指厌烦；be tired from 指因…而累。"},
+ {id:"p322",w:"on second thought",ph:"/ɑːn ˌsekənd ˈθɔːt/",cn:"转念一想",gs:"phrase",tag:"日常口语",lv:"B2",ex:"On second thought, let's take the train instead of driving.",exCn:"转念一想，我们还是坐火车而不是开车吧。",tip:"改变主意时的固定说法；美式也说 on second thought。"},
+ {id:"p323",w:"in the meantime",ph:"/ɪn ðə ˈmiːntaɪm/",cn:"与此同时；在此期间",gs:"phrase",tag:"职场",lv:"B2",ex:"The report will be ready next week; in the meantime, keep gathering data.",exCn:"报告下周好；这期间继续收集数据。",tip:"指两件事之间的空档期，后接现在时或祈使句。"},
+ {id:"p324",w:"for now",ph:"/fər ˈnaʊ/",cn:"暂时；眼下",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Let's stop here for now and continue tomorrow.",exCn:"我们先到这儿，明天再继续。",tip:"for now 强调“目前先这样”，暗示之后可能变。"},
+ {id:"p325",w:"in a row",ph:"/ɪn ə ˈroʊ/",cn:"连续地",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Our team has won four games in a row.",exCn:"我们队已经连赢四场了。",tip:"in a row 表“连续”，放在数量之后。"},
+ {id:"p326",w:"appointment",ph:"/əˈpɔɪntmənt/",cn:"预约；约见",gs:"word",tag:"生活",lv:"B1",ex:"I made an appointment with the dentist for Friday afternoon.",exCn:"我约了周五下午去看牙医。",tip:"make an appointment 预约；appointment 指“约好时间见面”，不指情侣约会。"},
+ {id:"p327",w:"delivery",ph:"/dɪˈlɪvəri/",cn:"配送；投递",gs:"word",tag:"生活",lv:"B1",ex:"The delivery is expected to arrive before noon.",exCn:"快递预计中午前送到。",tip:"外卖/快递配送都可用 delivery；delivery fee 配送费。"},
+ {id:"p328",w:"discount",ph:"/ˈdɪskaʊnt/",cn:"折扣",gs:"word",tag:"生活",lv:"B1",ex:"Students can get a ten percent discount on the tickets.",exCn:"学生买票可以打九折。",tip:"打八折说 20% off 或 a 20 percent discount；discount 是“减掉的比例”。"},
+ {id:"p329",w:"coupon",ph:"/ˈkuːpɑːn/",cn:"优惠券",gs:"word",tag:"生活",lv:"B1",ex:"I used a coupon to save five dollars on my order.",exCn:"我用了一张优惠券，订单省了五美元。",tip:"发音 /ˈkuːpɑːn/；digital coupon 电子券。"},
+ {id:"p330",w:"warranty",ph:"/ˈwɔːrənti/",cn:"保修；质保",gs:"word",tag:"生活",lv:"B2",ex:"The laptop comes with a two-year warranty.",exCn:"这台笔记本电脑带两年保修。",tip:"under warranty 在保修期内；注意和 guarantee（保证）区分。"},
+ {id:"p331",w:"utilities",ph:"/juːˈtɪlətiz/",cn:"水电费；公用事业",gs:"word",tag:"生活",lv:"B2",ex:"Rent is 3,000 yuan a month, not including utilities.",exCn:"房租每月三千，不含水电费。",tip:"租房时 utilities 常指水、电、燃气、网费；单数 utility 指“实用/公用品”。"},
+ {id:"p332",w:"lease",ph:"/liːs/",cn:"租约",gs:"word",tag:"生活",lv:"B2",ex:"Read the lease carefully before you sign it.",exCn:"签之前仔细读一遍租约。",tip:"sign a lease 签租约；landlord 房东、tenant 租客。"},
+ {id:"p333",w:"transfer",ph:"/ˈtrænsfɜːr/",cn:"换乘；转账",gs:"word",tag:"出行",lv:"B1",ex:"You need to transfer to Line 2 at the next station.",exCn:"你需要在下一站换乘 2 号线。",tip:"地铁“换乘”和银行“转账”都用 transfer；作动词重音在后。"},
+ {id:"p334",w:"destination",ph:"/ˌdestɪˈneɪʃn/",cn:"目的地",gs:"word",tag:"出行",lv:"B1",ex:"Please check that your luggage is going to the right destination.",exCn:"请确认你的行李送对了目的地。",tip:"旅行/导航常用；destination 指终点，不是途经点。"},
+ {id:"p335",w:"luggage",ph:"/ˈlʌɡɪdʒ/",cn:"行李",gs:"word",tag:"出行",lv:"B1",ex:"My luggage didn't arrive with the flight, so I filed a report.",exCn:"我的行李没跟航班到，所以我报了失。",tip:"不可数名词，不说 a luggage；一件行李 a piece of luggage。"},
+ {id:"p336",w:"delay",ph:"/dɪˈleɪ/",cn:"延误；延迟",gs:"word",tag:"出行",lv:"B1",ex:"The flight delay left us waiting at the airport for three hours.",exCn:"航班延误让我们在机场等了三个小时。",tip:"交通延误用 delay；put off 更偏主动推迟。"},
+ {id:"p337",w:"traffic jam",ph:"/ˈtræfɪk dʒæm/",cn:"堵车；交通堵塞",gs:"phrase",tag:"出行",lv:"B1",ex:"We were stuck in a traffic jam for almost an hour.",exCn:"我们堵车堵了快一个小时。",tip:"stuck in a traffic jam 堵在路上；heavy traffic 也可表堵车。"},
+ {id:"p338",w:"rush hour",ph:"/ˈrʌʃ aʊər/",cn:"高峰期；交通高峰",gs:"phrase",tag:"出行",lv:"B1",ex:"Avoid the subway during rush hour if you can.",exCn:"能避开的话，高峰期别坐地铁。",tip:"rush hour 特指上下班交通高峰；peak season 指旅游旺季。"},
+ {id:"p339",w:"pharmacy",ph:"/ˈfɑːrməsi/",cn:"药店",gs:"word",tag:"出行",lv:"B1",ex:"The nearest pharmacy is just around the corner.",exCn:"最近的药店就在拐角处。",tip:"美式常说 drugstore；pharmacy 更强调“配药、买药”。"},
+ {id:"p340",w:"clinic",ph:"/ˈklɪnɪk/",cn:"诊所",gs:"word",tag:"生活",lv:"B1",ex:"I went to the clinic because my cough got worse.",exCn:"我咳嗽加重了，就去了诊所。",tip:"clinic 指小型诊所/门诊部；hospital 是医院。"},
+ {id:"p341",w:"insurance",ph:"/ɪnˈʃʊrəns/",cn:"保险",gs:"word",tag:"生活",lv:"B1",ex:"Travel insurance covers medical costs if you get sick abroad.",exCn:"出国生病的话，旅行保险能报销医疗费。",tip:"发音 /ɪnˈʃʊrəns/；insurance company 保险公司。"},
+ {id:"p342",w:"side effect",ph:"/ˈsaɪd ɪfekt/",cn:"副作用",gs:"phrase",tag:"生活",lv:"B2",ex:"Drowsiness is a common side effect of this medicine.",exCn:"犯困是这种药常见的副作用。",tip:"side effect 指药物或措施的副作用；常说 have side effects。"},
+ {id:"p343",w:"ingredient",ph:"/ɪnˈɡriːdiənt/",cn:"成分；原料",gs:"word",tag:"生活",lv:"B1",ex:"Check the ingredients if you have a food allergy.",exCn:"如果你有食物过敏，先看看成分表。",tip:"食物配料/成分用 ingredient，护肤品成分也常用。"},
+ {id:"p344",w:"recipe",ph:"/ˈresəpi/",cn:"食谱；做法",gs:"word",tag:"生活",lv:"B1",ex:"This soup recipe is easy to follow for beginners.",exCn:"这个汤的食谱对新手来说很好做。",tip:"注意 ch 发 /s/，不是 /k/；a recipe for disaster 指“后患无穷的做法”。"},
+ {id:"p345",w:"colleague",ph:"/ˈkɑːliːɡ/",cn:"同事",gs:"word",tag:"职场",lv:"B1",ex:"I asked a colleague to cover my shift on Friday.",exCn:"我请同事周五帮我顶了班。",tip:"colleague 较正式；coworker 更日常，都可指同事。"},
+ {id:"p346",w:"workload",ph:"/ˈwɜːrkloʊd/",cn:"工作量",gs:"word",tag:"职场",lv:"B2",ex:"Her workload has doubled since the new project started.",exCn:"新项目开始后，她的工作量翻了一倍。",tip:"heavy workload 工作量大；常用单数。"},
+ {id:"p347",w:"priority",ph:"/praɪˈɔːrəti/",cn:"优先事项；优先",gs:"word",tag:"职场",lv:"B2",ex:"Please tell me your top priority for this week.",exCn:"请告诉我你这周最优先的事。",tip:"top priority 首要任务；take priority over 优先于。"},
+ {id:"p348",w:"urgent",ph:"/ˈɜːrdʒənt/",cn:"紧急的；急迫的",gs:"word",tag:"职场",lv:"B1",ex:"This email looks urgent, so I'll answer it right now.",exCn:"这封邮件看着挺急，我马上回复。",tip:"邮件标 urgent 表示“请尽快处理”；名词 urgency。"},
+ {id:"p349",w:"feedback",ph:"/ˈfiːdbæk/",cn:"反馈；意见",gs:"word",tag:"职场",lv:"B1",ex:"Could you give me some feedback on my presentation?",exCn:"你能给我的演讲提些反馈吗？",tip:"不可数名词；give/get feedback on sth。"},
+ {id:"p350",w:"overwhelmed",ph:"/ˌoʊvərˈwelmd/",cn:"不堪重负的；招架不住的",gs:"word",tag:"学习",lv:"B2",ex:"I felt overwhelmed by all the tasks on my list.",exCn:"看着清单上的一堆任务，我有点招架不住。",tip:"feel overwhelmed by 被…压得喘不过气；动词 overwhelm。"}
 ];
 
 /* ============================================================

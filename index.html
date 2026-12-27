@@ -182,7 +182,7 @@ button:focus-visible{outline:3px solid rgba(255,138,61,.55);outline-offset:2px}
 <div id="app"></div>
 <script>
 /* ============================================================
-   1) 词库：350 个高频词（p01–p350 已齐）
+   1) 词库：400 个高频词（p01–p400 已齐）
    字段：id / w 词 / ph 音标 / cn 中文 / gs 类型 / tag 分类 / lv 等级 / ex 例句 / exCn 例句翻译 / tip 用法提示
    ============================================================ */
 const WORDS = [
@@ -535,7 +535,57 @@ const WORDS = [
  {id:"p347",w:"priority",ph:"/praɪˈɔːrəti/",cn:"优先事项；优先",gs:"word",tag:"职场",lv:"B2",ex:"Please tell me your top priority for this week.",exCn:"请告诉我你这周最优先的事。",tip:"top priority 首要任务；take priority over 优先于。"},
  {id:"p348",w:"urgent",ph:"/ˈɜːrdʒənt/",cn:"紧急的；急迫的",gs:"word",tag:"职场",lv:"B1",ex:"This email looks urgent, so I'll answer it right now.",exCn:"这封邮件看着挺急，我马上回复。",tip:"邮件标 urgent 表示“请尽快处理”；名词 urgency。"},
  {id:"p349",w:"feedback",ph:"/ˈfiːdbæk/",cn:"反馈；意见",gs:"word",tag:"职场",lv:"B1",ex:"Could you give me some feedback on my presentation?",exCn:"你能给我的演讲提些反馈吗？",tip:"不可数名词；give/get feedback on sth。"},
- {id:"p350",w:"overwhelmed",ph:"/ˌoʊvərˈwelmd/",cn:"不堪重负的；招架不住的",gs:"word",tag:"学习",lv:"B2",ex:"I felt overwhelmed by all the tasks on my list.",exCn:"看着清单上的一堆任务，我有点招架不住。",tip:"feel overwhelmed by 被…压得喘不过气；动词 overwhelm。"}
+ {id:"p350",w:"overwhelmed",ph:"/ˌoʊvərˈwelmd/",cn:"不堪重负的；招架不住的",gs:"word",tag:"学习",lv:"B2",ex:"I felt overwhelmed by all the tasks on my list.",exCn:"看着清单上的一堆任务，我有点招架不住。",tip:"feel overwhelmed by 被…压得喘不过气；动词 overwhelm。"},
+ {id:"p351",w:"get around",ph:"/ɡet əˈraʊnd/",cn:"出行；四处走动",gs:"phrase",tag:"出行",lv:"B1",ex:"It's easy to get around the city by subway.",exCn:"在这座城市坐地铁出行很方便。",tip:"指在本地区出行或走动，后接地点；get around to 才是“抽出时间做”。"},
+ {id:"p352",w:"keep it up",ph:"/kiːp ɪt ʌp/",cn:"继续保持",gs:"phrase",tag:"日常口语",lv:"B1",ex:"You're doing great, so keep it up!",exCn:"你做得很好，继续保持！",tip:"用来鼓励别人保持好状态；也可单说 Keep it up! 表示“干得好，别停”。"},
+ {id:"p353",w:"give it a try",ph:"/ɡɪv ɪt ə traɪ/",cn:"试一试",gs:"phrase",tag:"日常口语",lv:"A2",ex:"Why not give it a try before you decide?",exCn:"决定之前为什么不先试一试呢？",tip:"比 try 更口语、更友好；也可说 give it a shot。"},
+ {id:"p354",w:"take your pick",ph:"/teɪk jər pɪk/",cn:"随便挑",gs:"phrase",tag:"日常口语",lv:"B1",ex:"There are three flavors left, so take your pick.",exCn:"还剩三种口味，你随便挑。",tip:"让对方从多个选项里任意选；pick 在这里是名词“选择”。"},
+ {id:"p355",w:"make up your mind",ph:"/meɪk ʌp jər maɪnd/",cn:"下定决心；拿定主意",gs:"phrase",tag:"日常口语",lv:"B1",ex:"You need to make up your mind before Friday.",exCn:"你得在周五前拿定主意。",tip:"后接 to do 或 about sth；第三人称用 his/her mind。"},
+ {id:"p356",w:"change your mind",ph:"/tʃeɪndʒ jər maɪnd/",cn:"改变主意",gs:"phrase",tag:"日常口语",lv:"B1",ex:"It's fine to change your mind at the last minute.",exCn:"最后一刻改变主意也没关系。",tip:"改主意；mind 前要用 my、your 这类物主代词。"},
+ {id:"p357",w:"keep in mind",ph:"/kiːp ɪn maɪnd/",cn:"记住；牢记",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Keep in mind that the store closes at nine.",exCn:"记住这家店九点关门。",tip:"后接 that 从句或名词；比 remember 更强调“别忘了这一点”。"},
+ {id:"p358",w:"on the go",ph:"/ɑːn ðə ɡoʊ/",cn:"忙个不停；四处奔波",gs:"phrase",tag:"生活",lv:"B1",ex:"She's always on the go from morning till night.",exCn:"她从早到晚总是忙个不停。",tip:"形容人东奔西跑、停不下来；也可形容便携、随时可用。"},
+ {id:"p359",w:"on the way",ph:"/ɑːn ðə weɪ/",cn:"在路上；顺路",gs:"phrase",tag:"出行",lv:"A2",ex:"I'll buy some milk on the way home.",exCn:"我回家路上顺便买点牛奶。",tip:"on the way to + 地点；on one's way 指在去…路上。"},
+ {id:"p360",w:"in a hurry",ph:"/ɪn ə ˈhɜːri/",cn:"匆忙地；急着",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Sorry, I'm in a hurry and can't stop now.",exCn:"抱歉，我赶时间，现在停不下来。",tip:"be in a hurry 赶时间；hurry up 才是动词短语“快点”。"},
+ {id:"p361",w:"at least",ph:"/æt liːst/",cn:"至少",gs:"phrase",tag:"日常口语",lv:"A2",ex:"The trip takes at least two hours by bus.",exCn:"坐大巴这趟至少得两个小时。",tip:"表示数量或程度的下限；口语中也用于修正说法：“至少我是这么想的”。"},
+ {id:"p362",w:"as usual",ph:"/æz ˈjuːʒuəl/",cn:"像往常一样",gs:"phrase",tag:"日常口语",lv:"B1",ex:"He arrived ten minutes early, as usual.",exCn:"他像往常一样早到了十分钟。",tip:"通常放句末，也可放句首；usual 的副词形式是 usually，别混用。"},
+ {id:"p363",w:"in the end",ph:"/ɪn ði end/",cn:"最后；终于",gs:"phrase",tag:"日常口语",lv:"B1",ex:"We followed the map and found the hotel in the end.",exCn:"我们照着地图走，最后找到了酒店。",tip:"强调经过一番过程后的最终结果；at the end of 才表示“在…末尾”。"},
+ {id:"p364",w:"by mistake",ph:"/baɪ mɪˈsteɪk/",cn:"错误地；不小心",gs:"phrase",tag:"日常口语",lv:"B1",ex:"I took your umbrella by mistake this morning.",exCn:"今天早上我不小心拿错了你的伞。",tip:"强调无意中做错；on purpose 是它的反义表达“故意地”。"},
+ {id:"p365",w:"in person",ph:"/ɪn ˈpɜːrsn/",cn:"亲自；当面",gs:"phrase",tag:"职场",lv:"B1",ex:"You can sign the form in person tomorrow.",exCn:"你明天可以亲自来签这份表格。",tip:"表示本人到场，不是线上或代办；常见搭配 meet in person。"},
+ {id:"p366",w:"in public",ph:"/ɪn ˈpʌblɪk/",cn:"当众；公开地",gs:"phrase",tag:"日常口语",lv:"B1",ex:"It's rude to shout at people in public.",exCn:"在公共场合对人大喊大叫很没礼貌。",tip:"与 in private 相对；public 前一般不加 the。"},
+ {id:"p367",w:"on sale",ph:"/ɑːn seɪl/",cn:"打折出售",gs:"phrase",tag:"生活",lv:"B1",ex:"Fresh fruit is on sale until Sunday.",exCn:"新鲜水果打折到周日。",tip:"on sale 表示“打折/特卖”；for sale 才是“待售”。"},
+ {id:"p368",w:"out of order",ph:"/aʊt əv ˈɔːrdər/",cn:"出故障；坏了",gs:"phrase",tag:"生活",lv:"B1",ex:"The elevator is out of order again today.",exCn:"电梯今天又坏了。",tip:"多指机器、设备停止正常运行；也指“秩序混乱”。"},
+ {id:"p369",w:"out of stock",ph:"/aʊt əv stɑːk/",cn:"缺货；卖完",gs:"phrase",tag:"生活",lv:"B1",ex:"The shoes you want are out of stock online.",exCn:"你想要的那双鞋网上缺货了。",tip:"反义是 in stock 有现货；stock 是库存。"},
+ {id:"p370",w:"keep track of",ph:"/kiːp træk əv/",cn:"记录；掌握…动态",gs:"phrase",tag:"职场",lv:"B2",ex:"Please keep track of your hours and expenses.",exCn:"请记录好你的工时和开销。",tip:"反义是 lose track of 忘记、失去…的消息；后面接名词或动名词。"},
+ {id:"p371",w:"make fun of",ph:"/meɪk fʌn əv/",cn:"取笑；嘲弄",gs:"phrase",tag:"日常口语",lv:"B1",ex:"It's not kind to make fun of others.",exCn:"取笑别人可不友善。",tip:"带贬义，指拿别人的缺点开玩笑；善意的“开玩笑”说 tease。"},
+ {id:"p372",w:"give a hand",ph:"/ɡɪv ə hænd/",cn:"帮忙；搭把手",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Could you give a hand with these boxes?",exCn:"你能帮我搬一下这些箱子吗？",tip:"give sb a hand 帮某人一把；比 help 更口语、更随和。"},
+ {id:"p373",w:"take turns",ph:"/teɪk tɜːrnz/",cn:"轮流",gs:"phrase",tag:"日常口语",lv:"B1",ex:"We take turns cooking dinner during the week.",exCn:"工作日我们轮流做晚饭。",tip:"take turns doing sth 轮流做某事；后接动名词。"},
+ {id:"p374",w:"work overtime",ph:"/wɜːrk ˈoʊvərtaɪm/",cn:"加班",gs:"phrase",tag:"职场",lv:"B1",ex:"I have to work overtime to finish the report.",exCn:"我得加班才能写完报告。",tip:"overtime 是不可数名词，前面不加 a；常说 do overtime。"},
+ {id:"p375",w:"run errands",ph:"/rʌn ˈerəndz/",cn:"跑腿；办杂事",gs:"phrase",tag:"生活",lv:"B2",ex:"I need to run errands before the bank closes.",exCn:"我得在银行关门前去办几件杂事。",tip:"errand 指跑腿办的琐事，常用复数；run an errand 办一件。"},
+ {id:"p376",w:"subscription",ph:"/səbˈskrɪpʃn/",cn:"订阅；订阅服务",gs:"word",tag:"生活",lv:"B2",ex:"My monthly subscription includes free delivery and streaming.",exCn:"我的月度订阅包含免费配送和流媒体服务。",tip:"可指视频、软件会员或定期配送服务；动词是 subscribe。"},
+ {id:"p377",w:"invoice",ph:"/ˈɪnvɔɪs/",cn:"发票；账单",gs:"word",tag:"职场",lv:"B2",ex:"Please send the invoice to our accounting department.",exCn:"请把发票发到我们的财务部。",tip:"是商家开给客户的付款单据；付款后拿到的收据是 receipt。"},
+ {id:"p378",w:"inquiry",ph:"/ɪnˈkwaɪəri/",cn:"询问；咨询",gs:"word",tag:"职场",lv:"B2",ex:"I sent an inquiry about the room prices yesterday.",exCn:"我昨天发了一封邮件询问房价。",tip:"常见搭配 make an inquiry；英式也写作 enquiry。"},
+ {id:"p379",w:"requirement",ph:"/rɪˈkwaɪərmənt/",cn:"要求；必要条件",gs:"word",tag:"职场",lv:"B2",ex:"Fluency in English is a basic requirement for this job.",exCn:"英语流利是这个岗位的基本要求。",tip:"require 的名词；招聘要求常说 job requirements。"},
+ {id:"p380",w:"resume",ph:"/ˈrezjumeɪ/",cn:"简历",gs:"word",tag:"职场",lv:"B1",ex:"Remember to attach your resume before sending the email.",exCn:"发邮件前记得附上你的简历。",tip:"名词读 /ˈrezjumeɪ/；动词“重新开始”读 /rɪˈzuːm/。"},
+ {id:"p381",w:"interview",ph:"/ˈɪntərvjuː/",cn:"面试；采访",gs:"word",tag:"职场",lv:"B1",ex:"She has a job interview at ten tomorrow morning.",exCn:"她明天上午十点有一场求职面试。",tip:"job interview 求职面试；也可指媒体采访，动词用法相同。"},
+ {id:"p382",w:"salary",ph:"/ˈsæləri/",cn:"薪水；工资",gs:"word",tag:"职场",lv:"B1",ex:"The salary is paid on the last Friday of each month.",exCn:"工资在每月最后一个周五发放。",tip:"salary 指按月或年发的固定薪水；按小时计的工资多用 wage。"},
+ {id:"p383",w:"expense",ph:"/ɪkˈspens/",cn:"开支；费用",gs:"word",tag:"职场",lv:"B1",ex:"Travel expenses can be claimed back next month.",exCn:"差旅费用下个月可以报销。",tip:"常用复数 expenses；at the expense of 以…为代价。"},
+ {id:"p384",w:"allowance",ph:"/əˈlaʊəns/",cn:"补贴；零花钱",gs:"word",tag:"生活",lv:"B2",ex:"The company offers a housing allowance to new employees.",exCn:"公司给新员工提供住房补贴。",tip:"housing allowance 住房补贴；零花钱也常用这个词。"},
+ {id:"p385",w:"passport",ph:"/ˈpæspɔːrt/",cn:"护照",gs:"word",tag:"出行",lv:"A2",ex:"Please keep your passport and ticket in a safe place.",exCn:"请把护照和机票放在安全的地方。",tip:"重音在第一音节；出国必备证件，常用搭配 show your passport。"},
+ {id:"p386",w:"platform",ph:"/ˈplætfɔːrm/",cn:"站台；平台",gs:"word",tag:"出行",lv:"B1",ex:"The train to Shanghai leaves from platform six.",exCn:"开往上海的火车从六号站台发车。",tip:"英式火车站常用 platform；也指线上平台、软件平台。"},
+ {id:"p387",w:"fare",ph:"/fer/",cn:"车费；票价",gs:"word",tag:"出行",lv:"B1",ex:"The bus fare is cheaper if you pay by card.",exCn:"刷卡付车费会更便宜。",tip:"指公交、火车、出租车或机票价格；与 fair 同音但意思不同。"},
+ {id:"p388",w:"timetable",ph:"/ˈtaɪmteɪbl/",cn:"时刻表；时间表",gs:"word",tag:"出行",lv:"B1",ex:"Check the bus timetable before you leave the hotel.",exCn:"出酒店前先查一下公交时刻表。",tip:"英式常用 timetable；美式更常说 schedule。"},
+ {id:"p389",w:"route",ph:"/ruːt/",cn:"路线；航线",gs:"word",tag:"出行",lv:"B1",ex:"This bus route passes the airport and the city center.",exCn:"这条公交线路经过机场和市中心。",tip:"美式读 /ruːt/ 或 /raʊt/；常见搭配：最短路线。"},
+ {id:"p390",w:"landmark",ph:"/ˈlændmɑːrk/",cn:"地标",gs:"word",tag:"出行",lv:"B1",ex:"The old clock tower is a famous landmark here.",exCn:"那座老钟楼是这里著名的地标。",tip:"指容易辨认的地标建筑或事件；旅游问路时很常用。"},
+ {id:"p391",w:"souvenir",ph:"/ˌsuːvəˈnɪr/",cn:"纪念品",gs:"word",tag:"出行",lv:"B1",ex:"I bought a small souvenir for my sister at the museum.",exCn:"我在博物馆给妹妹买了个小纪念品。",tip:"拼写以 sou- 开头，重音在最后；指旅行带回的纪念品。"},
+ {id:"p392",w:"accommodation",ph:"/əˌkɑːməˈdeɪʃn/",cn:"住宿；住处",gs:"word",tag:"出行",lv:"B2",ex:"The price includes flights and three nights of accommodation.",exCn:"这个价格包含机票和三晚住宿。",tip:"英式拼写双 c 双 m；美式口语常用复数 accommodations。"},
+ {id:"p393",w:"itinerary",ph:"/aɪˈtɪnəreri/",cn:"行程安排",gs:"word",tag:"出行",lv:"B2",ex:"Our itinerary includes two days in Kyoto and one in Osaka.",exCn:"我们的行程包括在京都两天、大阪一天。",tip:"指旅行路线和日程安排；重音在第二音节，末尾是 -ary。"},
+ {id:"p394",w:"visa",ph:"/ˈviːzə/",cn:"签证",gs:"word",tag:"出行",lv:"B1",ex:"You need a visa before you travel to that country.",exCn:"去那个国家之前你需要办签证。",tip:"读 /ˈviːzə/；apply for a visa 指申请签证。"},
+ {id:"p395",w:"currency",ph:"/ˈkɜːrənsi/",cn:"货币",gs:"word",tag:"出行",lv:"B2",ex:"You can exchange currency at the airport or the bank.",exCn:"你可以在机场或银行兑换货币。",tip:"foreign currency 外币；泛指货币时不可数，指不同币种时可数。"},
+ {id:"p396",w:"frustrated",ph:"/frʌˈstreɪtɪd/",cn:"沮丧的；受挫的",gs:"word",tag:"生活",lv:"B1",ex:"I felt frustrated when the Wi-Fi stopped working again.",exCn:"Wi-Fi 又断了的时候我感到很烦躁。",tip:"形容人“因不顺而烦躁”；frustrating 形容事情令人沮丧。"},
+ {id:"p397",w:"relieved",ph:"/rɪˈliːvd/",cn:"松了一口气的",gs:"word",tag:"生活",lv:"B2",ex:"I was relieved to hear that the test went well.",exCn:"听说测试顺利，我松了一口气。",tip:"be relieved to do 或 that 从句；名词是 relief。"},
+ {id:"p398",w:"nervous",ph:"/ˈnɜːrvəs/",cn:"紧张的；焦虑的",gs:"word",tag:"生活",lv:"B1",ex:"I always feel nervous before speaking in front of people.",exCn:"在人前讲话之前我总是很紧张。",tip:"be nervous about sth 对…紧张；偏怯场、不安，不是生病。"},
+ {id:"p399",w:"reliable",ph:"/rɪˈlaɪəbl/",cn:"可靠的",gs:"word",tag:"生活",lv:"B1",ex:"He is a reliable friend who always keeps his word.",exCn:"他是个靠谱的朋友，总是说到做到。",tip:"形容人靠得住或设备稳定；动词 rely on 表示依赖。"},
+ {id:"p400",w:"routine",ph:"/ruːˈtiːn/",cn:"日常习惯；例行程序",gs:"word",tag:"生活",lv:"B1",ex:"My morning routine starts with a cup of coffee.",exCn:"我的早晨习惯从一杯咖啡开始。",tip:"daily routine 日常作息；也可作形容词表示“例行的、常规的”。"}
 ];
 
 /* ============================================================

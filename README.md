@@ -7,10 +7,10 @@
 ```
 EPOP式词汇App/
 ├─ app/                         ← 原型本体（PWA）
-│  ├─ index.html                   600 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，发音，记忆插画，连击特效，每日新词数设置，备份导入导出
+│  ├─ index.html                   600 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，发音，记忆插画，连击特效，跟读评分，每日新词数设置，备份导入导出
 │  ├─ img/p01.jpg … p600.jpg       600 张统一风格记忆插画（480×480，共约 19.3MB）
 │  ├─ manifest.webmanifest         PWA 配置（添加到主屏幕）
-│  ├─ sw.js                        离线缓存（含 600 张插画，缓存名 shici-v18）
+│  ├─ sw.js                        离线缓存（含 600 张插画，缓存名 shici-v20）
 │  ├─ icon-192.png / icon-512.png  App 图标
 │  ├─ icon.ico                     Windows 快捷方式图标
 ├─ 手机扫码打开.vbs             ← 桌面「十词-手机扫码」快捷方式调用的脚本（静默启动小服务）
@@ -26,6 +26,8 @@ EPOP式词汇App/
 └─ README.md
 ```
 
+跟读评分服务在**同级目录** `../十词本地API服务/`（不在 `app/` 里，也不进 GitHub 仓库）：`server.mjs` + `config.json`（讯飞密钥只放这里）+ 桌面「十词评分服务」图形启动器。
+
 ## 线上地址（D6 已完成）
 
 **https://jiangjoe701-create.github.io/** （仓库：`jiangjoe701-create/jiangjoe701-create.github.io`，Public，免费 GitHub Pages）
@@ -33,7 +35,7 @@ EPOP式词汇App/
 - 手机相机 / 微信扫 `十词_线上二维码.png` 即可打开；手机 Chrome 里点右上角菜单 →「添加到主屏幕」，以后从桌面图标进。
 - 线上是 **https**：跟读录音在手机上也能用（第一次点跟读，浏览器问麦克风权限点「允许」）；首次打开会缓存约 19.3MB 资源（等十来秒），之后断网也能用。
 - 电脑桌面新增 **「十词-手机版」** 快捷方式，双击用默认浏览器打开线上版；原来的「十词」（本地 Chrome 小窗）和「十词-手机扫码」（仅同 WiFi 局域网）继续保留。
-- 线上内容与本地 `app/` 完全一致（v1.9 / 600 词 / 缓存名 `shici-v18`）。
+- 线上内容与本地 `app/` 完全一致（v2.0 / 600 词 / 缓存名 `shici-v20`）。
 
 ## 马上看效果（电脑：双击桌面「十词」）
 
@@ -51,7 +53,7 @@ EPOP式词汇App/
 最简单：**手机扫 `十词_线上二维码.png`（或浏览器直接打开 https://jiangjoe701-create.github.io/）→ 手机 Chrome 右上角菜单 →「添加到主屏幕」**，不用开电脑、不用同一 WiFi，跟读录音和离线都能用。
 局域网备用方案和排错（防火墙、IP 不对怎么办）看 `02_页面清单与7天任务.md` 的「三、手机安装说明」。
 
-## 已实现的功能（v1.9）
+## 已实现的功能（v2.0）
 
 - 600 个高频口语词/短语（325 短语 + 275 单词；p01–p50 种子 + p51–p600 扩展，每条例句均包含该词，填空可用）
 - v1.3 新增 p301–p350 共 50 个：p301–p325 口语短语/习语（get by、cut down on、hang in there 等 25 个）+ p326–p350 生活/出行/职场/情绪词（appointment、traffic jam、colleague、overwhelmed 等 25 个，其中 3 个多词名词），全部配统一风格插画
@@ -61,6 +63,7 @@ EPOP式词汇App/
 - v1.7 收尾修复：发音试听增加“测试系统英语语音”说明并换成自然例句；错词当轮补考答对后仍留在当天复习队列；复习页空状态显示“明天有 N 个词到期复习”；补上 favicon 引用；11 条 5 词老例句补足到 6–15 词
 - v1.8 新增 p501–p550 共 50 个：p501–p525 高频短语/动词短语/习语（get the hang of、go for it、come in handy、on the spot、break the ice、hit the road、piece of cake、spill the beans、see eye to eye、take the lead 等 25 个）+ p526–p550 学习/职场/健康/沟通/数字生活/情绪词（promotion、presentation、candidate、internship、lecture、comprehension、nutrition、insomnia、clarify、persuade、browser、charger、update、podcast、gratitude、anxiety、resilience 等 25 个），全部配统一风格插画
 - v1.9 新增 p551–p600 共 50 个：p551–p575 高频短语/动词短语/习语（keep your fingers crossed、play it by ear、make the most of、take it for granted、in the same boat、cost an arm and a leg、hit the books、hit the sack、call the shots、think outside the box、burn out、make ends meet、go the extra mile、day off 等 25 个）+ p576–p600 学习/职场/健康/沟通/数字生活/情绪词（vocabulary、pronunciation、tutor、fluency、resign、recruit、bonus、client、supervisor、therapy、meditation、recovery、vitamin、misunderstand、conversation、gesture、tone、screenshot、stream、emoji、bookmark、jealous、guilty、lonely、panic 共 25 个），全部配统一风格插画
+- v2.0 跟读评分：接入讯飞语音评测（流式版）音素级评分（本地 API 服务，密钥不进网页）；录 3 秒 → 回放 → 自动评分（总分 + 准确度 / 流利度 / 完整度 / 标准度 + 逐词音节 / 音素标红）；「我的」页可保存评分服务地址并检测连接；换评分通道只改本地服务的 `config.json`；点喇叭按钮朗读时喇叭会轻跳、声波条上下动，读完自动停
 - 三种题型：看英选中、看中选英、例句选词填空
 - 答错当轮再练一次；答完展示音标、中文、例句、例句翻译、用法提示
 - **记忆插画**：600 个词各配一张统一风格插画（暖米色 + 深绿 + 橙色扁平插画），答完自动出现在词卡顶部；答完自动滚到词卡
@@ -71,7 +74,7 @@ EPOP式词汇App/
 - 浏览器 TTS 发音（单词 + 例句），免费、无需联网
 - 连续天数、正确率、记忆盒子统计；本地存储，不上传
 - **20 题定级测**：B1 / B2 各抽 10 题，按答对数给粗略 CEFR（A2 起步 / B1 基础 / B1+ 稳 / B2 进阶 / B2+ 熟练）+ 每日新词建议，可一键按建议设置
-- **跟读录音**：词卡底部「🎤 跟读一下」→ 录 3 秒（可提前停）→「▶ 回放 / 🔁 重录」→ 自评「✅ 读对了 / 🔁 再练一次」；录音只在本机浏览器内存里处理，不上传、不保存；需要 HTTPS 或 localhost（局域网 http 扫码打开时浏览器会拦截录音，部署到 GitHub Pages 后可用）
+- **跟读评分（v2.0）**：词卡底部「🎤 跟读一下」→ 录 3 秒（可提前停）→「▶ 回放 / 🔁 重录」→ 自动调用本机「十词评分服务」→ 讯飞语音评测（流式版）返回总分、准确度 / 流利度 / 完整度 / 标准度、逐词分数与音素级标红；「我的」页可设置评分服务地址并检测连接；录音只用于本次评分，不长期保存；本机打开 `http://127.0.0.1:8787/` 或线上版均可（先启动桌面「十词评分服务」）
 - PWA：可添加到主屏幕、离线打开（600 张插画已一并缓存）
 
 ## 接下来七天

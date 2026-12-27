@@ -89,6 +89,18 @@ html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
 .q-text{font-size:22px;font-weight:800;line-height:1.45;word-break:break-word}
 .q-en .q-text{font-size:40px;font-weight:900;letter-spacing:-.5px;color:var(--green-d)}
 .speak{margin-top:12px;border:0;background:#eef5ef;color:var(--green);border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+/* 喇叭播放动画：点击后喇叭轻跳 + 声波条上下跳动，朗读结束自动停 */
+.spk-wrap{display:inline-flex;align-items:center;gap:3px;vertical-align:-2px}
+.spk{display:inline-block;line-height:1;transform-origin:50% 50%}
+.spk-waves{display:inline-flex;align-items:flex-end;gap:2px;height:13px;width:12px;overflow:hidden}
+.spk-waves i{display:block;width:2px;height:4px;border-radius:99px;background:currentColor;opacity:0;flex:none;transition:opacity .15s ease}
+.is-speaking .spk{animation:spkPulse .55s ease-in-out infinite}
+.is-speaking .spk-waves i{opacity:1;animation:spkWave .55s ease-in-out infinite}
+.is-speaking .spk-waves i:nth-child(2){animation-delay:.12s}
+.is-speaking .spk-waves i:nth-child(3){animation-delay:.24s}
+@keyframes spkPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@keyframes spkWave{0%,100%{height:4px;opacity:.45}50%{height:13px;opacity:1}}
+@media (prefers-reduced-motion: reduce){.is-speaking .spk,.is-speaking .spk-waves i{animation:none}}
 .opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
 .opt{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px;font-family:inherit;font-size:16px;font-weight:600;text-align:left;color:var(--ink);cursor:pointer;line-height:1.4}
 .opt:active{transform:scale(.99)}
@@ -112,7 +124,7 @@ html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
 .wd-ex .speak{margin-top:0;flex:none;padding:6px 10px}
 .wd-ex i{color:var(--muted);font-style:normal}
 .wd-tip{margin-top:10px;font-size:13px;line-height:1.6;color:#6c5a3d;background:#fff8ec;border-radius:12px;padding:10px 12px}
-/* 跟读录音（只在本机处理，不上传） */
+/* 跟读评分（录音只用于本次评分，不长期保存） */
 .read-along{margin-top:12px;background:#f1f7f2;border:1px solid #cfe4d5;border-radius:16px;padding:12px 14px}
 .ra-title{font-size:13px;font-weight:900;color:var(--green-d);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
 .ra-title span{font-size:11px;font-weight:600;color:var(--muted)}
@@ -132,6 +144,33 @@ html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
   .ra-again:hover{background:#f4f1e8;border-color:#cfc8b8}
 }
 .ra-done{font-size:13px;font-weight:800;color:#1c7a50;margin-bottom:8px;line-height:1.6}
+.ra-score{margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.ra-score-top{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ra-score-num{font-size:34px;font-weight:900;line-height:1;color:var(--green-d)}
+.ra-score-num.mid{color:#c25a12}.ra-score-num.low{color:#b8403c}
+.ra-score-unit{font-size:12px;font-weight:800;color:var(--muted)}
+.ra-score-tip{margin-left:auto;font-size:11px;color:var(--muted);font-weight:700}
+.ra-dims{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ra-dim{flex:1;min-width:62px;background:var(--soft);border-radius:10px;padding:6px 4px;text-align:center;font-size:10px;color:var(--muted)}
+.ra-dim b{display:block;font-size:15px;color:var(--green-d);line-height:1.2}
+.ra-words{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.ra-word{display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);background:#fbfaf6;border-radius:10px;padding:6px 8px;font-size:12px;line-height:1.4}
+.ra-word.err{border-color:#f0c7c2;background:#fff8f7}
+.ra-word b{font-size:12px}.ra-word small{color:var(--muted);margin-left:4px}
+.ra-phones{display:flex;gap:4px;flex-wrap:wrap;margin-top:4px}
+.ra-phone{font-family:Georgia,"Times New Roman",serif;font-size:11px;padding:1px 5px;border-radius:6px;background:#eaf7ef;color:#17603f}
+.ra-phone.err{background:#fdf0ee;color:#b8403c;text-decoration:line-through}
+.ra-issue{margin-top:8px;font-size:12px;line-height:1.65;color:#b8403c}
+.ra-err{font-size:12px;line-height:1.7;color:#b8403c;background:#fff8f7;border:1px solid #f0c7c2;border-radius:10px;padding:8px 10px;margin-top:4px}
+.ra-actions{display:flex;gap:8px;margin-top:8px}
+.ra-actions .btn{flex:1;padding:9px 8px;font-size:13px;border-radius:12px}
+.ra-loading{display:flex;align-items:center;gap:8px;font-size:12px;color:#6c5a3d;line-height:1.7;margin-top:4px}
+.ra-spin{width:12px;height:12px;border:2px solid #cfe4d5;border-top-color:var(--green);border-radius:50%;display:inline-block;animation:raSpin .8s linear infinite}
+@keyframes raSpin{to{transform:rotate(360deg)}}
+.api-row{display:flex;gap:8px;align-items:center}
+.api-input{flex:1;min-width:0;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-family:inherit;font-size:12px;color:var(--ink);background:#fff}
+.api-health{font-size:12px;color:var(--muted);flex:1;line-height:1.5}
+.api-health.ok{color:var(--green)}.api-health.bad{color:#b8403c}
 .result{justify-content:center;align-items:center;text-align:center;padding-top:80px}
 .res-emoji{font-size:64px}
 .res-h{font-size:28px;margin:14px 0 6px}
@@ -971,23 +1010,38 @@ function quitSession() {
    4) 发音（浏览器自带 TTS，不花钱、不联网也能试）
    ============================================================ */
 let voices = [];
+let speakingBtn = null;
+let speakTimer = null;
+function spkIcon() {
+  return '<span class="spk-wrap"><span class="spk">🔊</span><span class="spk-waves" aria-hidden="true"><i></i><i></i><i></i></span></span>';
+}
+function clearSpeaking() {
+  if (speakTimer) { clearTimeout(speakTimer); speakTimer = null; }
+  if (speakingBtn) { speakingBtn.classList.remove('is-speaking'); speakingBtn = null; }
+}
 function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) {} }
 if ('speechSynthesis' in window) {
   loadVoices();
   speechSynthesis.onvoiceschanged = loadVoices;
 }
-function say(text, rate, pitch) {
+function say(text, rate, pitch, btn) {
   try {
     if (!('speechSynthesis' in window)) { alert('这个浏览器不支持语音朗读'); return; }
     speechSynthesis.cancel();
+    clearSpeaking();
+    if (btn) { speakingBtn = btn; btn.classList.add('is-speaking'); }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = 'en-US'; u.rate = rate || 1; u.pitch = pitch || 1;
     const v = voices.find(v => /^en-US/i.test(v.lang) && /Google|Samantha|Microsoft/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang));
     if (v) u.voice = v;
+    const done = () => { if (!btn || speakingBtn === btn) clearSpeaking(); };
+    u.onend = done;
+    u.onerror = done;
+    if (btn) speakTimer = setTimeout(done, Math.min(20000, Math.max(1500, String(text).length * 90 / (rate || 1) + 1200)));
     speechSynthesis.speak(u);
-  } catch (e) {}
+  } catch (e) { clearSpeaking(); }
 }
-function sayEl(btn) { say(btn.dataset.say, Number(btn.dataset.rate) || 1); }
+function sayEl(btn) { say(btn.dataset.say, Number(btn.dataset.rate) || 1, 1, btn); }
 
 /* 连击表扬：英文语音（音调略高、语速轻快）+ 居中大字弹层 + 音效 */
 function praiseSay(text) { say(text, 1.02, 1.25); }
@@ -1146,9 +1200,15 @@ function viewMe() {
       '</section>' +
       '<section class="card pad"><div class="tipcard-t">设置</div>' +
         '<div class="setrow"><span>每天新词数</span><div class="seg">' + TOP_OPTIONS.map(n => '<button class="seg-btn' + (topN() === n ? ' on' : '') + '" onclick="setTopN(' + n + ')">' + n + ' 个</button>').join('') + '</div></div>' +
-        '<div class="setrow"><span>发音试听<small class="set-sub">测试系统英语语音</small></span><button class="linkbtn" onclick="sayEl(this)" data-say="Hello! This app helps you learn ten words a day.">🔊 试听</button></div>' +
+        '<div class="setrow"><span>发音试听<small class="set-sub">测试系统英语语音</small></span><button class="linkbtn" onclick="sayEl(this)" data-say="Hello! This app helps you learn ten words a day.">' + spkIcon() + ' 试听</button></div>' +
         '<div class="setrow"><span>词库</span><b>' + WORDS.length + ' 词（50 种子 + ' + (WORDS.length - 50) + ' 扩展）</b></div>' +
         '<button class="btn ghost danger" onclick="resetAll()">清空学习记录</button>' +
+      '</section>' +
+      '<section class="card pad"><div class="tipcard-t">跟读评分服务</div>' +
+        '<p class="mut">当前通道：讯飞语音评测（流式版），音素级评分。密钥只保存在你电脑的本地服务里，不写进网页。</p>' +
+        '<div class="api-row"><input class="api-input" id="apiBaseInput" value="' + esc(apiBase()) + '" placeholder="http://127.0.0.1:8787"><button class="btn ghost" style="padding:8px 12px;font-size:12px;border-radius:10px" onclick="saveApiBase()">保存</button></div>' +
+        '<div class="api-row" style="margin-top:8px"><button class="btn ghost" style="padding:8px 12px;font-size:12px;border-radius:10px" onclick="checkApiHealth()">检测连接</button><span class="api-health" id="apiHealth">未检测</span></div>' +
+        '<p class="mut" style="margin-top:8px">电脑上先用本地服务；手机端要评分，需要之后把它换成公网 HTTPS 代理（通道可随时更换）。</p>' +
       '</section>' +
       '<section class="card pad"><div class="tipcard-t">备份学习记录</div>' +
         '<p class="mut">换手机或清缓存前先导出一份；导入会覆盖当前进度。</p>' +
@@ -1158,7 +1218,7 @@ function viewMe() {
         '</div>' +
         '<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importFileChange(this)">' +
       '</section>' +
-      '<p class="foot">数据只保存在本机浏览器里，不上传。换手机前记得先导出备份。</p>' +
+      '<p class="foot">学习记录只保存在本机浏览器里。跟读录音只在你点“评分”时发送给所选的评分服务，不长期保存。换手机前记得先导出备份。</p>' +
     '</main>' + tabbar('me');
 }
 
@@ -1191,11 +1251,11 @@ function viewSession() {
       '<div class="wd">' +
         '<img class="wd-img" src="img/' + w.id + '.jpg" alt="' + esc(w.w) + ' 记忆插画" loading="lazy" onerror="this.remove()">' +
         '<div class="wd-top"><div class="wd-w">' + esc(w.w) + ' <span class="ph">' + esc(w.ph) + '</span></div>' +
-        '<button class="speak" data-say="' + esc(w.w) + '" data-rate="1" onclick="sayEl(this)">🔊</button></div>' +
+        '<button class="speak" data-say="' + esc(w.w) + '" data-rate="1" onclick="sayEl(this)">' + spkIcon() + '</button></div>' +
         '<div class="wd-cn">' + esc(w.cn) + '<span class="tag">' + esc(w.tag) + '</span></div>' +
-        '<div class="wd-ex"><button class="speak" data-say="' + esc(w.ex) + '" data-rate="0.92" onclick="sayEl(this)">🔊 例句</button><span>' + esc(w.ex) + '<br><i>' + esc(w.exCn) + '</i></span></div>' +
+        '<div class="wd-ex"><button class="speak" data-say="' + esc(w.ex) + '" data-rate="0.92" onclick="sayEl(this)">' + spkIcon() + ' 例句</button><span>' + esc(w.ex) + '<br><i>' + esc(w.exCn) + '</i></span></div>' +
         '<div class="wd-tip">💡 ' + esc(w.tip) + '</div>' +
-        '<div class="read-along" id="readAlong"><div class="ra-title">🎤 跟读一下 <span>读 3 秒，回放听听像不像</span></div>' +
+        '<div class="read-along" id="readAlong"><div class="ra-title">🎤 跟读一下 <span>读 3 秒，回放并看评分</span></div>' +
           '<div class="ra-body" id="raBody"><button class="btn ghost ra-main" onclick="startReadAloud()">🎤 开始跟读（3 秒）</button></div></div>' +
       '</div>' +
       '<button class="btn primary big" style="margin-top:14px" onclick="goNext()">' + (session.idx + 1 >= session.queue.length ? '看结果' : '下一个') + '</button>' +
@@ -1208,20 +1268,54 @@ function viewSession() {
     '<div class="q-card ' + (q.type === 'en2cn' ? 'q-en' : '') + '">' +
       '<div class="q-sub">' + esc(q.sub) + '</div>' +
       '<div class="q-text">' + esc(q.prompt) + '</div>' +
-      (q.type === 'en2cn' ? '<button class="speak" data-say="' + esc(q.word.w) + '" data-rate="1" onclick="sayEl(this)">🔊 听发音</button>' : '') +
+      (q.type === 'en2cn' ? '<button class="speak" data-say="' + esc(q.word.w) + '" data-rate="1" onclick="sayEl(this)">' + spkIcon() + ' 听发音</button>' : '') +
     '</div>' +
     '<div class="opts">' + opts + '</div>' + fb +
   '</div>';
 }
 
 /* ============================================================
-   跟读录音（MediaRecorder，只在本机浏览器里处理，不上传）
-   3 秒自动停 → 回放 → 自评「读对了 / 再练一次」
+   跟读评分（录音 → 本地 API 服务 → 讯飞语音评测 音素级评分）
+   录音只用于本次评分，不长期保存；密钥只在本机服务配置里
    ============================================================ */
 const RA_SECONDS = 3;
-let ra = { state: 'idle', rec: null, stream: null, chunks: [], url: null, audio: null, timer: null, tick: null, mime: '' };
+const API_BASE_KEY = 'shici_api_base';
+let ra = { state: 'idle', rec: null, stream: null, chunks: [], url: null, audio: null, timer: null, tick: null, mime: '', blob: null, seq: 0, score: null };
+
+function apiBase() {
+  let saved = '';
+  try { saved = localStorage.getItem(API_BASE_KEY) || ''; } catch (e) {}
+  if (saved.trim()) return saved.trim().replace(/\/+$/, '');
+  const host = location.hostname;
+  if (host === 'localhost' || host === '127.0.0.1') return location.origin;
+  return 'http://127.0.0.1:8787';
+}
+function saveApiBase() {
+  const inp = document.getElementById('apiBaseInput');
+  if (!inp) return;
+  const v = inp.value.trim().replace(/\/+$/, '');
+  if (v && !/^https?:\/\//i.test(v)) { alert('评分服务地址要以 http:// 或 https:// 开头'); return; }
+  try { localStorage.setItem(API_BASE_KEY, v); } catch (e) {}
+  const h = document.getElementById('apiHealth');
+  if (h) { h.className = 'api-health'; h.textContent = '已保存，点“检测连接”试试'; }
+}
+async function checkApiHealth() {
+  const h = document.getElementById('apiHealth');
+  if (h) { h.className = 'api-health'; h.textContent = '检测中…'; }
+  const ctl = new AbortController();
+  const tout = setTimeout(() => ctl.abort(), 5000);
+  try {
+    const res = await fetch(apiBase() + '/health', { signal: ctl.signal, cache: 'no-store' });
+    const data = await res.json();
+    if (!res.ok || !data.ok) throw new Error(data.error || ('HTTP ' + res.status));
+    if (h) { h.className = 'api-health ok'; h.textContent = '已连接：' + (data.providerLabel || data.activeProvider || '评分服务'); }
+  } catch (e) {
+    if (h) { h.className = 'api-health bad'; h.textContent = '连不上：先在电脑上启动「十词评分服务」'; }
+  } finally { clearTimeout(tout); }
+}
 
 function raRender(html) { const b = document.getElementById('raBody'); if (b) b.innerHTML = html; }
+function raScoreBox(html) { const b = document.getElementById('raScoreBox'); if (b) b.innerHTML = html; }
 function raStopTracks() {
   try { if (ra.stream) ra.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
   ra.stream = null;
@@ -1231,16 +1325,17 @@ function raClearTimer() {
   if (ra.tick) { clearInterval(ra.tick); ra.tick = null; }
 }
 function raCleanup() {
+  const seq = (ra.seq || 0) + 1;
   raClearTimer();
   try { if (ra.rec && ra.rec.state !== 'inactive') ra.rec.stop(); } catch (e) {}
   try { if (ra.audio) ra.audio.pause(); } catch (e) {}
   raStopTracks();
   if (ra.url) { try { URL.revokeObjectURL(ra.url); } catch (e) {} }
-  ra = { state: 'idle', rec: null, stream: null, chunks: [], url: null, audio: null, timer: null, tick: null, mime: '' };
+  ra = { state: 'idle', rec: null, stream: null, chunks: [], url: null, audio: null, timer: null, tick: null, mime: '', blob: null, seq, score: null };
 }
 function raError(msg) {
   raCleanup();
-  raRender('<div class="ra-msg">' + msg + '</div><button class="btn ghost ra-main" onclick="startReadAloud()">🎤 重新试试</button>');
+  raRender('<div class="ra-err">' + msg + '</div><button class="btn ghost ra-main" onclick="startReadAloud()">🎤 重新试试</button>');
 }
 async function startReadAloud() {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
@@ -1261,7 +1356,7 @@ async function startReadAloud() {
   ra.mime = types.find(t => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } }) || '';
   try {
     ra.rec = ra.mime ? new MediaRecorder(stream, { mimeType: ra.mime }) : new MediaRecorder(stream);
-  } catch (e) { raError('录音初始化失败：' + (e.message || '未知错误')); return; }
+  } catch (e) { raError('录音初始化失败：' + esc(e.message || '未知错误')); return; }
   ra.chunks = [];
   ra.rec.ondataavailable = ev => { if (ev.data && ev.data.size) ra.chunks.push(ev.data); };
   ra.rec.onstop = () => {
@@ -1270,15 +1365,17 @@ async function startReadAloud() {
     if (!ra.chunks.length) { raError('没录到声音，再试一次。'); return; }
     try {
       const blob = new Blob(ra.chunks, { type: ra.mime || 'audio/webm' });
+      ra.blob = blob;
       ra.url = URL.createObjectURL(blob);
       ra.audio = new Audio(ra.url);
       ra.audio.preload = 'auto';
       ra.state = 'recorded';
       raRender('<div class="ra-listen"><button class="btn ghost ra-btn" onclick="raPlay()">▶ 回放</button><button class="btn ghost ra-btn" onclick="startReadAloud()">🔁 重录</button></div>' +
-        '<div class="ra-self"><span>像不像？</span><button class="ra-good" onclick="raJudge(true)">✅ 读对了</button><button class="ra-again" onclick="raJudge(false)">🔁 再练一次</button></div>');
-    } catch (e) { raError('回放准备失败：' + (e.message || '未知错误')); }
+        '<div id="raScoreBox"><div class="ra-loading"><span class="ra-spin"></span>正在评分…</div></div>');
+      scoreReadAloud();
+    } catch (e) { raError('回放准备失败：' + esc(e.message || '未知错误')); }
   };
-  try { ra.rec.start(); } catch (e) { raError('录音启动失败：' + (e.message || '未知错误')); return; }
+  try { ra.rec.start(); } catch (e) { raError('录音启动失败：' + esc(e.message || '未知错误')); return; }
   ra.state = 'recording';
   let left = RA_SECONDS;
   raRender('<div class="ra-rec"><span class="ra-dot"></span>正在录音… <b id="raLeft">' + left + '</b> 秒（自动停）</div><button class="btn ghost ra-stop" onclick="raStop()">⏹ 读完了，提前停</button>');
@@ -1293,14 +1390,119 @@ function raPlay() {
   if (!ra.audio) return;
   try { ra.audio.currentTime = 0; ra.audio.play(); } catch (e) {}
 }
-function raJudge(ok) {
-  if (ok) {
-    ra.state = 'done';
-    if (session) session.readAloud = (session.readAloud || 0) + 1;   // 只记本次会话次数，音频不保存、不上传
-    raRender('<div class="ra-done">👍 已记下：读对了！想再稳一点可以再录一遍。</div><button class="btn ghost ra-main" onclick="startReadAloud()">🎤 再录一遍</button>');
-  } else {
-    startReadAloud();
+
+/* 把浏览器录的 webm / mp4 解码成 16k、16bit、单声道 PCM，再 base64 */
+async function blobToPcm16k(blob) {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) throw new Error('这个浏览器不能解码录音');
+  const ctx = new AC();
+  let decoded;
+  try { decoded = await ctx.decodeAudioData(await blob.arrayBuffer()); }
+  finally { try { await ctx.close(); } catch (e) {} }
+  const sr = decoded.sampleRate || 48000;
+  const len = decoded.length;
+  const ch0 = decoded.getChannelData(0);
+  const ch1 = decoded.numberOfChannels > 1 ? decoded.getChannelData(1) : null;
+  if (!len || !ch0) throw new Error('录音是空的');
+  const ratio = sr / 16000;
+  const outLen = Math.max(1, Math.floor(len / ratio));
+  const tmp = new Float32Array(outLen);
+  let peak = 0.0001;
+  for (let i = 0; i < outLen; i++) {
+    const pos = i * ratio, i0 = Math.floor(pos), frac = pos - i0;
+    const i1 = Math.min(len - 1, i0 + 1);
+    let s0 = ch0[i0] || 0, s1 = ch0[i1] || 0;
+    if (ch1) { s0 = (s0 + (ch1[i0] || 0)) / 2; s1 = (s1 + (ch1[i1] || 0)) / 2; }
+    const s = s0 + (s1 - s0) * frac;
+    tmp[i] = s;
+    const a = Math.abs(s); if (a > peak) peak = a;
   }
+  const out = new Int16Array(outLen);
+  const gain = Math.min(4, Math.max(1, 0.82 / peak));
+  for (let i = 0; i < outLen; i++) {
+    let s = tmp[i] * gain;
+    if (s > 1) s = 1; else if (s < -1) s = -1;
+    out[i] = s < 0 ? Math.round(s * 32768) : Math.round(s * 32767);
+  }
+  const bytes = new Uint8Array(out.buffer);
+  let bin = '';
+  const step = 0x8000;
+  for (let i = 0; i < bytes.length; i += step) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + step));
+  return btoa(bin);
+}
+function scoreClass(n) { if (n === null || n === undefined) return ''; if (n >= 85) return ''; if (n >= 70) return ' mid'; return ' low'; }
+function scoreTip(n) {
+  if (n === null || n === undefined) return '评分完成';
+  if (n >= 90) return '发音很稳';
+  if (n >= 75) return '不错，再顺一点';
+  if (n >= 60) return '有基础，注意标出来的音素';
+  return '慢一点，再读一遍';
+}
+function renderScoreCard(data, word) {
+  const total = data.total != null ? Math.round(data.total) : null;
+  const dims = [];
+  if (data.accuracy != null) dims.push(['准确度', data.accuracy]);
+  if (data.fluency != null && data.fluency > 0) dims.push(['流利度', data.fluency]);
+  if (data.integrity != null && data.integrity > 0) dims.push(['完整度', data.integrity]);
+  if (data.standard != null && data.standard > 0) dims.push(['标准度', data.standard]);
+  if (!dims.length && data.phone != null) dims.push(['发音', data.phone]);
+  const wordsHtml = (data.words || []).map(w => {
+    const ws = w.score != null ? Math.round(w.score) : null;
+    const phones = (w.phones || []).map(p => '<span class="ra-phone' + (p.ok ? '' : ' err') + '">' + esc(p.text) + '</span>').join('');
+    return '<span class="ra-word' + ((w.error || (ws != null && ws < 60)) ? ' err' : '') + '"><b>' + esc(w.text) + (ws != null ? '<small>' + ws + '</small>' : '') + '</b>' +
+      (phones ? '<span class="ra-phones">' + phones + '</span>' : '') + '</span>';
+  }).join('');
+  const issues = (data.issues || []).length ? '<div class="ra-issue">🔎 ' + data.issues.map(esc).join('；') + '</div>' : '';
+  return '<div class="ra-score">' +
+    '<div class="ra-score-top"><span class="ra-score-num' + scoreClass(total) + '">' + (total != null ? total : '—') + '</span><span class="ra-score-unit">分</span><span class="ra-score-tip">' + scoreTip(total) + '</span></div>' +
+    (dims.length ? '<div class="ra-dims">' + dims.map(d => '<div class="ra-dim"><b>' + Math.round(d[1]) + '</b>' + d[0] + '</div>').join('') + '</div>' : '') +
+    (wordsHtml ? '<div class="ra-words">' + wordsHtml + '</div>' : '') + issues +
+    '<div class="ra-actions"><button class="btn primary" onclick="startReadAloud()">🎤 再读一遍</button><button class="btn ghost" onclick="raPlay()">▶ 回放</button></div>' +
+    '<div style="margin-top:6px;font-size:10px;color:#6f7d74">来自 ' + esc(data.providerLabel || '语音评测') + ' · 音素级评分</div>' +
+  '</div>';
+}
+async function scoreReadAloud() {
+  const word = session && session.cur && session.cur.q && session.cur.q.word;
+  if (!word || !ra.blob) { raScoreBox('<div class="ra-err">没有可评分的录音，请重录。</div>'); return; }
+  const mySeq = (ra.seq || 0) + 1;
+  ra.seq = mySeq;
+  raScoreBox('<div class="ra-loading"><span class="ra-spin"></span>正在评分…</div>');
+  let pcm;
+  try { pcm = await blobToPcm16k(ra.blob); }
+  catch (e) {
+    if (ra.seq === mySeq) raScoreBox('<div class="ra-err">录音解码失败：' + esc(e.message || '未知错误') + '</div><div class="ra-actions"><button class="btn ghost" onclick="startReadAloud()">🎤 重录</button></div>');
+    return;
+  }
+  if (ra.seq !== mySeq) return;
+  const category = /\s/.test(word.w.trim()) ? 'read_sentence' : 'read_word';
+  const ctl = new AbortController();
+  const tout = setTimeout(() => ctl.abort(), 40000);
+  let res, data;
+  try {
+    res = await fetch(apiBase() + '/api/pronunciation/score', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: word.w, category, audioBase64: pcm }),
+      signal: ctl.signal
+    });
+    data = await res.json();
+  } catch (e) {
+    if (ra.seq !== mySeq) return;
+    const msg = (e && e.name === 'AbortError') ? '评分超时，请再试一次。' : '没连上本地评分服务。';
+    raScoreBox('<div class="ra-err">' + msg + '<br>先在电脑上双击桌面「十词评分服务」启动它，再点下面重试。</div>' +
+      '<div class="ra-actions"><button class="btn ghost" onclick="scoreReadAloud()">重试评分</button><button class="btn ghost" onclick="startReadAloud()">重录</button></div>');
+    return;
+  } finally { clearTimeout(tout); }
+  if (ra.seq !== mySeq) return;
+  if (!res.ok || !data || !data.ok) {
+    raScoreBox('<div class="ra-err">评分失败：' + esc((data && data.error) || ('HTTP ' + (res && res.status))) + '</div>' +
+      '<div class="ra-actions"><button class="btn ghost" onclick="scoreReadAloud()">重试评分</button><button class="btn ghost" onclick="startReadAloud()">重录</button></div>');
+    return;
+  }
+  ra.score = data;
+  ra.state = 'done';
+  if (session) session.readAloud = (session.readAloud || 0) + 1;
+  raScoreBox(renderScoreCard(data, word));
 }
 
 /* 20 题定级测：按答对比例给出粗略 CEFR 等级 + 每日新词建议 */

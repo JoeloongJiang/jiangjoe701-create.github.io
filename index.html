@@ -1478,7 +1478,8 @@ function raPlay() {
   try { ra.audio.currentTime = 0; ra.audio.play(); } catch (e) {}
 }
 
-/* 把浏览器录的 webm / mp4 解码成 16k、16bit、单声道 PCM，再 base64 */
+/* 把浏览器录的 webm / mp4 解码成 16k、16bit、单声道 PCM，裁掉首尾静音，再 base64。
+   v2.3：3 秒录音里真正读词通常只有 0.6–1.5 秒；只传有人声的一段，手机经隧道上传更小、讯飞流式评测也更快 */
 async function blobToPcm16k(blob) {
   const AC = window.AudioContext || window.webkitAudioContext;
   if (!AC) throw new Error('这个浏览器不能解码录音');
@@ -1494,22 +1495,57 @@ async function blobToPcm16k(blob) {
   const ratio = sr / 16000;
   const outLen = Math.max(1, Math.floor(len / ratio));
   const tmp = new Float32Array(outLen);
-  let peak = 0.0001;
   for (let i = 0; i < outLen; i++) {
     const pos = i * ratio, i0 = Math.floor(pos), frac = pos - i0;
     const i1 = Math.min(len - 1, i0 + 1);
     let s0 = ch0[i0] || 0, s1 = ch0[i1] || 0;
     if (ch1) { s0 = (s0 + (ch1[i0] || 0)) / 2; s1 = (s1 + (ch1[i1] || 0)) / 2; }
-    const s = s0 + (s1 - s0) * frac;
-    tmp[i] = s;
-    const a = Math.abs(s); if (a > peak) peak = a;
+    tmp[i] = s0 + (s1 - s0) * frac;
   }
-  const out = new Int16Array(outLen);
+  // 静音裁剪：按 20ms 一帧算音量，找第一帧 / 最后一帧“像说话”的位置，前后各留一点余量
+  const FR = 320; // 20ms @ 16kHz
+  const nFrames = Math.floor(outLen / FR);
+  let from = 0, to = outLen;
+  if (nFrames >= 8) {
+    const rms = new Float32Array(nFrames);
+    let maxR = 0;
+    for (let f = 0; f < nFrames; f++) {
+      let sum = 0;
+      for (let i = f * FR, e = i + FR; i < e; i++) { const v = tmp[i]; sum += v * v; }
+      const r = Math.sqrt(sum / FR);
+      rms[f] = r; if (r > maxR) maxR = r;
+    }
+    if (maxR > 0.012) { // 有像样的声音才裁；几乎全静音就原样上传，交给讯飞判
+      const sorted = Array.from(rms).sort((a, b) => a - b);
+      const nLow = Math.max(1, Math.floor(nFrames * 0.2));
+      let noise = 0;
+      for (let f = 0; f < nLow; f++) noise += sorted[f];
+      noise /= nLow;
+      const thr = Math.max(noise * 3, maxR * 0.08);
+      let first = -1, last = -1;
+      for (let f = 0; f < nFrames; f++) if (rms[f] >= thr) { if (first < 0) first = f; last = f; }
+      if (first >= 0) {
+        const padHead = 10, padTail = 12; // 前留 200ms、后留 240ms，别把尾音削掉
+        let a = Math.max(0, (first - padHead) * FR);
+        let b = Math.min(outLen, (last + 1 + padTail) * FR);
+        const minLen = 9600; // 至少 0.6 秒
+        if (b - a < minLen) {
+          b = Math.min(outLen, a + minLen);
+          a = Math.max(0, b - minLen);
+        }
+        from = a; to = b;
+      }
+    }
+  }
+  const n = Math.max(1, to - from);
+  const out = new Int16Array(n);
+  let peak = 0.0001;
+  for (let i = from; i < to; i++) { const a = Math.abs(tmp[i]); if (a > peak) peak = a; }
   const gain = Math.min(4, Math.max(1, 0.82 / peak));
-  for (let i = 0; i < outLen; i++) {
-    let s = tmp[i] * gain;
+  for (let i = 0; i < n; i++) {
+    let s = tmp[from + i] * gain;
     if (s > 1) s = 1; else if (s < -1) s = -1;
-    out[i] = s < 0 ? Math.round(s * 32768) : Math.round(s * 32767);
+    out[i] = s < 0 ? Math.max(-32768, Math.round(s * 32768)) : Math.min(32767, Math.round(s * 32767));
   }
   const bytes = new Uint8Array(out.buffer);
   let bin = '';

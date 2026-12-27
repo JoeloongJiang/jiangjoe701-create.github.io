@@ -182,7 +182,7 @@ button:focus-visible{outline:3px solid rgba(255,138,61,.55);outline-offset:2px}
 <div id="app"></div>
 <script>
 /* ============================================================
-   1) 词库：450 个高频词（p01–p450 已齐）
+   1) 词库：500 个高频词（p01–p500 已齐）
    字段：id / w 词 / ph 音标 / cn 中文 / gs 类型 / tag 分类 / lv 等级 / ex 例句 / exCn 例句翻译 / tip 用法提示
    ============================================================ */
 const WORDS = [
@@ -635,7 +635,57 @@ const WORDS = [
  {id:"p447",w:"privacy",ph:"/ˈprɪvəsi/",cn:"隐私",gs:"word",tag:"生活",lv:"B2",ex:"We should protect our privacy when using social apps.",exCn:"使用社交软件时我们应该保护好自己的隐私。",tip:"private 是形容词；privacy 不可数。"},
  {id:"p448",w:"device",ph:"/dɪˈvaɪs/",cn:"设备；装置",gs:"word",tag:"生活",lv:"B1",ex:"This small device can charge two phones at once.",exCn:"这个小设备可以同时给两部手机充电。",tip:"常指电子设备；mobile device 移动设备。"},
  {id:"p449",w:"downtown",ph:"/ˌdaʊnˈtaʊn/",cn:"市中心",gs:"word",tag:"出行",lv:"B1",ex:"We took the subway downtown to meet our friends.",exCn:"我们坐地铁去市中心见朋友。",tip:"美式常用；可作副词、形容词或名词。"},
- {id:"p450",w:"neighborhood",ph:"/ˈneɪbəhʊd/",cn:"街区；邻里",gs:"word",tag:"生活",lv:"B1",ex:"There is a quiet park in my neighborhood.",exCn:"我家附近街区有一个安静的公园。",tip:"英式拼写 neighbourhood；neighbor 是邻居。"}
+ {id:"p450",w:"neighborhood",ph:"/ˈneɪbəhʊd/",cn:"街区；邻里",gs:"word",tag:"生活",lv:"B1",ex:"There is a quiet park in my neighborhood.",exCn:"我家附近街区有一个安静的公园。",tip:"英式拼写 neighbourhood；neighbor 是邻居。"},
+ {id:"p451",w:"come along",ph:"/kʌm əˈlɒŋ/",cn:"跟随；进展顺利",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Would you like to come along with us to the market?",exCn:"你愿意跟我们一起去市场吗？",tip:"come along with sb 跟某人一起去；也可表示进展顺利。"},
+ {id:"p452",w:"come down to",ph:"/kʌm daʊn tuː/",cn:"归结为；取决于",gs:"phrase",tag:"日常口语",lv:"B2",ex:"In the end, the decision will come down to money.",exCn:"最终，这个决定将取决于钱。",tip:"to 是介词，后接名词或动名词；常指问题的关键。"},
+ {id:"p453",w:"cut back on",ph:"/kʌt bæk ɒn/",cn:"缩减；节省",gs:"phrase",tag:"生活",lv:"B2",ex:"We need to cut back on eating out this month.",exCn:"这个月我们需要减少外出吃饭。",tip:"on 后接名词或动名词；比 cut down on 更强调缩减开支。"},
+ {id:"p454",w:"fall apart",ph:"/fɔːl əˈpɑːt/",cn:"散架；崩溃",gs:"phrase",tag:"日常口语",lv:"B2",ex:"The old chair began to fall apart after years of use.",exCn:"这把旧椅子用了多年后开始散架。",tip:"可指物品散架、关系破裂或计划失败。"},
+ {id:"p455",w:"get across",ph:"/ɡet əˈkrɒs/",cn:"传达；使理解",gs:"phrase",tag:"职场",lv:"B2",ex:"Good examples help you get across a difficult idea.",exCn:"好例子能帮你把一个难懂的想法讲清楚。",tip:"get sth across to sb 把某事传达给某人。"},
+ {id:"p456",w:"go along with",ph:"/ɡəʊ əˈlɒŋ wɪð/",cn:"赞同；跟随",gs:"phrase",tag:"日常口语",lv:"B2",ex:"I can go along with your plan if it is simple.",exCn:"如果你的计划简单，我可以赞同。",tip:"with 后接人/计划/决定；也可表示跟着一起走。"},
+ {id:"p457",w:"hold on to",ph:"/həʊld ɒn tuː/",cn:"抓住；保留",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Please hold on to the rail while the bus moves.",exCn:"公交车开动时请抓住扶手。",tip:"on 和 to 都不能省略；也可指保留某物不放手。"},
+ {id:"p458",w:"look ahead",ph:"/lʊk əˈhed/",cn:"向前看；展望",gs:"phrase",tag:"日常口语",lv:"B2",ex:"Travelers should look ahead and check the weather report.",exCn:"旅行者应该向前看，提前查看天气预报。",tip:"ahead 是副词；look ahead to sth 期待/展望某事。"},
+ {id:"p459",w:"look over",ph:"/lʊk ˈəʊvə(r)/",cn:"检查；浏览",gs:"phrase",tag:"职场",lv:"B1",ex:"Could you look over my report before I send it?",exCn:"在我发出报告前，你能帮我检查一下吗？",tip:"look over sth 快速检查；代词放中间：look it over。"},
+ {id:"p460",w:"make out",ph:"/meɪk aʊt/",cn:"看清；辨认出",gs:"phrase",tag:"日常口语",lv:"B2",ex:"I can just make out the sign in the thick fog.",exCn:"在浓雾中我只能勉强看清那个标志。",tip:"常与 can/could 连用；也可表示理解、填写。"},
+ {id:"p461",w:"pick up on",ph:"/pɪk ʌp ɒn/",cn:"注意到；领会",gs:"phrase",tag:"日常口语",lv:"B2",ex:"She began to pick up on small changes in his mood.",exCn:"她开始注意到他情绪上的细微变化。",tip:"on 是介词；指察觉到别人没明说的细节。"},
+ {id:"p462",w:"pull over",ph:"/pʊl ˈəʊvə(r)/",cn:"靠边停车",gs:"phrase",tag:"出行",lv:"B1",ex:"The driver decided to pull over and check the map.",exCn:"司机决定靠边停车，查看一下地图。",tip:"pull over 指把车开到路边停下；over 是副词。"},
+ {id:"p463",w:"run late",ph:"/rʌn leɪt/",cn:"迟到；拖延",gs:"phrase",tag:"日常口语",lv:"A2",ex:"Hurry up, or we will run late for the meeting.",exCn:"快点，不然我们开会要迟到了。",tip:"run late 表示比计划晚；be late for 也表示迟到。"},
+ {id:"p464",w:"settle down",ph:"/ˈsetl daʊn/",cn:"安定下来；专心",gs:"phrase",tag:"生活",lv:"B1",ex:"It took him years to settle down in a quiet town.",exCn:"他花了好几年才在一个安静的小镇安定下来。",tip:"可指定居、成家，也可指安静下来做某事。"},
+ {id:"p465",w:"take apart",ph:"/teɪk əˈpɑːt/",cn:"拆开；分解",gs:"phrase",tag:"日常口语",lv:"B1",ex:"My brother likes to take apart old radios for fun.",exCn:"我弟弟喜欢把旧收音机拆开来玩。",tip:"代词放中间：take it apart；反义是 put together。"},
+ {id:"p466",w:"have a word with",ph:"/hæv ə wɜːd wɪð/",cn:"和…谈谈",gs:"phrase",tag:"职场",lv:"B1",ex:"Could I have a word with you after class?",exCn:"下课后我能和你谈谈吗？",tip:"通常指私下简短交谈；with 后接交谈对象。"},
+ {id:"p467",w:"by all means",ph:"/baɪ ɔːl miːnz/",cn:"当然可以；一定",gs:"phrase",tag:"日常口语",lv:"B2",ex:"By all means, feel free to call me tonight.",exCn:"当然可以，今晚随时给我打电话。",tip:"用于热情答应请求，相当于“当然可以”。"},
+ {id:"p468",w:"in fact",ph:"/ɪn fækt/",cn:"实际上；事实上",gs:"phrase",tag:"日常口语",lv:"B1",ex:"In fact, the test was easier than we expected.",exCn:"事实上，这次考试比我们预想的容易。",tip:"用于补充或纠正前面的话；比 actually 更正式。"},
+ {id:"p469",w:"in short",ph:"/ɪn ʃɔːt/",cn:"简言之；总之",gs:"phrase",tag:"职场",lv:"B2",ex:"In short, we need more time to finish the work.",exCn:"总之，我们需要更多时间完成这项工作。",tip:"用于总结前文，后接一句话概括。"},
+ {id:"p470",w:"in case",ph:"/ɪn keɪs/",cn:"以防；万一",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Take an umbrella in case it rains this afternoon.",exCn:"带把伞，以防今天下午下雨。",tip:"in case 后接句子；in case of 后接名词。"},
+ {id:"p471",w:"in detail",ph:"/ɪn ˈdiːteɪl/",cn:"详细地",gs:"phrase",tag:"职场",lv:"B1",ex:"The guide explained the route to us in detail.",exCn:"导游详细地给我们讲解了路线。",tip:"常用搭配 explain sth in detail。"},
+ {id:"p472",w:"at last",ph:"/ət lɑːst/",cn:"终于；最终",gs:"phrase",tag:"日常口语",lv:"A2",ex:"After three long hours, the train arrived at last.",exCn:"等了漫长的三个小时后，火车终于到了。",tip:"表示经过等待后终于发生；语气比 finally 更强。"},
+ {id:"p473",w:"at once",ph:"/ət wʌns/",cn:"立刻；同时",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Please reply to my email at once if possible.",exCn:"如果可能，请立刻回复我的邮件。",tip:"表示立刻，等于 right away；也可表示同时。"},
+ {id:"p474",w:"by heart",ph:"/baɪ hɑːt/",cn:"凭记忆；背诵",gs:"phrase",tag:"学习",lv:"B1",ex:"She learned the whole poem by heart last week.",exCn:"她上周把整首诗背了下来。",tip:"learn/know sth by heart 背下来/熟记于心。"},
+ {id:"p475",w:"all of a sudden",ph:"/ɔːl əv ə ˈsʌdn/",cn:"突然；猛地",gs:"phrase",tag:"日常口语",lv:"B1",ex:"All of a sudden, the lights went out in the hall.",exCn:"大厅里的灯突然全灭了。",tip:"等于 suddenly，常用于讲故事时制造转折。"},
+ {id:"p476",w:"generous",ph:"/ˈdʒenərəs/",cn:"慷慨的；大方的",gs:"word",tag:"日常口语",lv:"B1",ex:"My aunt is generous and often shares her homemade cookies.",exCn:"我阿姨很慷慨，经常分享她做的饼干。",tip:"形容人乐于给予；名词 generosity。"},
+ {id:"p477",w:"honest",ph:"/ˈɒnɪst/",cn:"诚实的；坦率的",gs:"word",tag:"日常口语",lv:"A2",ex:"I want an honest answer before I make the choice.",exCn:"做选择前我想要一个诚实的回答。",tip:"honest 的 h 不发音；be honest with sb 对某人坦诚。"},
+ {id:"p478",w:"humble",ph:"/ˈhʌmbl/",cn:"谦虚的；谦逊的",gs:"word",tag:"日常口语",lv:"B2",ex:"He stays humble even after winning the big prize.",exCn:"即使赢了大奖，他仍然很谦虚。",tip:"可指谦虚，也可指简陋的；名词 humility。"},
+ {id:"p479",w:"ambitious",ph:"/æmˈbɪʃəs/",cn:"有抱负的；有野心的",gs:"word",tag:"职场",lv:"B2",ex:"She is ambitious and hopes to lead her own team.",exCn:"她很有抱负，希望带领自己的团队。",tip:"褒义指有志向；也可指计划宏大；名词 ambition。"},
+ {id:"p480",w:"optimistic",ph:"/ˌɒptɪˈmɪstɪk/",cn:"乐观的",gs:"word",tag:"日常口语",lv:"B2",ex:"Try to stay optimistic when things do not go well.",exCn:"事情不顺利时，尽量保持乐观。",tip:"be optimistic about sth；反义词 pessimistic。"},
+ {id:"p481",w:"sensitive",ph:"/ˈsensətɪv/",cn:"敏感的；体贴的",gs:"word",tag:"日常口语",lv:"B2",ex:"He is sensitive to loud noise and needs a quiet room.",exCn:"他对噪音很敏感，需要安静的房间。",tip:"be sensitive to sth；也可形容皮肤敏感、话题敏感。"},
+ {id:"p482",w:"sincere",ph:"/sɪnˈsɪə(r)/",cn:"真诚的；诚挚的",gs:"word",tag:"日常口语",lv:"B2",ex:"Please accept my sincere thanks for your kind help.",exCn:"请接受我对你热心帮助的诚挚感谢。",tip:"比 polite 更强调发自内心；名词 sincerity。"},
+ {id:"p483",w:"empathy",ph:"/ˈempəθi/",cn:"同理心；共情",gs:"word",tag:"生活",lv:"B2",ex:"A good nurse shows empathy toward every worried patient.",exCn:"好护士会对每位焦虑的病人表现出同理心。",tip:"指设身处地理解他人；动词 empathize。"},
+ {id:"p484",w:"courage",ph:"/ˈkʌrɪdʒ/",cn:"勇气；胆量",gs:"word",tag:"日常口语",lv:"B2",ex:"It takes courage to admit your mistake in front of others.",exCn:"在别人面前承认错误需要勇气。",tip:"courage to do sth；形容词 courageous。"},
+ {id:"p485",w:"patience",ph:"/ˈpeɪʃns/",cn:"耐心；耐性",gs:"word",tag:"日常口语",lv:"B1",ex:"Teaching young children requires a lot of patience and care.",exCn:"教小孩子需要很多耐心和关怀。",tip:"不可数；lose patience 失去耐心；形容词 patient。"},
+ {id:"p486",w:"respect",ph:"/rɪˈspekt/",cn:"尊重；敬意",gs:"word",tag:"日常口语",lv:"B1",ex:"We should respect other people's opinions even when we disagree.",exCn:"即使不同意，我们也应该尊重别人的观点。",tip:"respect sb for sth；名词 respect。"},
+ {id:"p487",w:"trust",ph:"/trʌst/",cn:"信任；信赖",gs:"word",tag:"日常口语",lv:"B1",ex:"I trust her completely because she never breaks a promise.",exCn:"我完全信任她，因为她从不食言。",tip:"trust sb with sth 把某物托付给某人；也可作名词。"},
+ {id:"p488",w:"compromise",ph:"/ˈkɒmprəmaɪz/",cn:"妥协；折中",gs:"word",tag:"职场",lv:"B2",ex:"Both sides agreed to compromise and find a fair solution.",exCn:"双方同意妥协，寻找一个公平的解决办法。",tip:"可作动词或名词；reach a compromise 达成妥协。"},
+ {id:"p489",w:"argument",ph:"/ˈɑːɡjumənt/",cn:"争论；论点",gs:"word",tag:"日常口语",lv:"B2",ex:"They had a heated argument about who should pay the bill.",exCn:"他们为谁该付账发生了激烈争论。",tip:"可指争吵或论据；动词 argue。"},
+ {id:"p490",w:"attitude",ph:"/ˈætɪtjuːd/",cn:"态度；看法",gs:"word",tag:"日常口语",lv:"B1",ex:"Her positive attitude helped the whole team stay calm.",exCn:"她积极的态度帮助整个团队保持冷静。",tip:"attitude toward(s) sb/sth 对…的态度；可数名词。"},
+ {id:"p491",w:"behavior",ph:"/bɪˈheɪvjə(r)/",cn:"行为；举止",gs:"word",tag:"日常口语",lv:"B1",ex:"His polite behavior at dinner impressed everyone at the table.",exCn:"他晚餐时的礼貌举止给同桌每个人留下深刻印象。",tip:"英式拼写 behaviour；形容词 behavioral。"},
+ {id:"p492",w:"community",ph:"/kəˈmjuːnəti/",cn:"社区；群体",gs:"word",tag:"生活",lv:"B1",ex:"Local volunteers cleaned the park to help the whole community.",exCn:"当地志愿者清理了公园，帮助整个社区。",tip:"指同一地区居民或共同兴趣群体；形容词 communal。"},
+ {id:"p493",w:"volunteer",ph:"/ˌvɒlənˈtɪə(r)/",cn:"志愿者；自愿做",gs:"word",tag:"生活",lv:"B1",ex:"She decided to volunteer at the animal shelter every Sunday.",exCn:"她决定每周日去动物收容所做志愿者。",tip:"volunteer to do sth 自愿做某事；也可作名词。"},
+ {id:"p494",w:"charity",ph:"/ˈtʃærəti/",cn:"慈善；慈善机构",gs:"word",tag:"生活",lv:"B2",ex:"He gave most of his prize money to a children's charity.",exCn:"他把大部分奖金捐给了一家儿童慈善机构。",tip:"charity 可指慈善事业或慈善机构；复数 charities。"},
+ {id:"p495",w:"pollution",ph:"/pəˈluːʃn/",cn:"污染",gs:"word",tag:"生活",lv:"B2",ex:"Air pollution in the city has become a serious problem.",exCn:"这座城市的空气污染已经成了严重问题。",tip:"不可数；air/water pollution；动词 pollute。"},
+ {id:"p496",w:"recycle",ph:"/ˌriːˈsaɪkl/",cn:"回收利用",gs:"word",tag:"生活",lv:"B1",ex:"We recycle cans and bottles to reduce waste at home.",exCn:"我们在家回收罐子和瓶子，以减少垃圾。",tip:"recycle sth into sth；名词 recycling。"},
+ {id:"p497",w:"energy",ph:"/ˈenədʒi/",cn:"能源；精力",gs:"word",tag:"生活",lv:"B1",ex:"She drinks green tea to keep her energy up all morning.",exCn:"她喝绿茶，让整个上午都保持精力。",tip:"不可数；full of energy 精力充沛；也可指能源。"},
+ {id:"p498",w:"stress",ph:"/stres/",cn:"压力；强调",gs:"word",tag:"生活",lv:"B2",ex:"Long working hours can cause a lot of stress and worry.",exCn:"长时间工作会导致很多压力和担忧。",tip:"under stress 处于压力下；动词 stress 还有“强调”之意。"},
+ {id:"p499",w:"confidence",ph:"/ˈkɒnfɪdəns/",cn:"信心；自信",gs:"word",tag:"日常口语",lv:"B2",ex:"Practice gives me confidence when I speak English in public.",exCn:"练习让我在公开说英语时更有信心。",tip:"have confidence in sb/sth；形容词 confident。"},
+ {id:"p500",w:"achievement",ph:"/əˈtʃiːvmənt/",cn:"成就；成绩",gs:"word",tag:"职场",lv:"B2",ex:"Winning the writing contest was her greatest achievement this year.",exCn:"赢得写作比赛是她今年最大的成就。",tip:"可数名词；a sense of achievement 成就感。"}
 ];
 
 /* ============================================================

@@ -1,16 +1,16 @@
 # EPOP 式词汇 App · 第一周开工包（个人版 · 安卓）
 
-> 目标：给自己做一个 EPOP 式英语词汇 App。这一包已经包含**能直接在手机浏览器里玩的 500 词完整版**（50 种子 + 450 扩展，每个词都配了插画）+ 扩库方案 + 可直接复制的提示词 + 7 天任务表。
+> 目标：给自己做一个 EPOP 式英语词汇 App。这一包已经包含**能直接在手机浏览器里玩的 600 词完整版**（50 种子 + 550 扩展，每个词都配了插画）+ 扩库方案 + 可直接复制的提示词 + 7 天任务表。
 
 ## 包里有什么
 
 ```
 EPOP式词汇App/
 ├─ app/                         ← 原型本体（PWA）
-│  ├─ index.html                   500 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，发音，记忆插画，连击特效，每日新词数设置，备份导入导出
-│  ├─ img/p01.jpg … p500.jpg       500 张统一风格记忆插画（480×480，共约 15.9MB）
+│  ├─ index.html                   600 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，发音，记忆插画，连击特效，每日新词数设置，备份导入导出
+│  ├─ img/p01.jpg … p600.jpg       600 张统一风格记忆插画（480×480，共约 19.3MB）
 │  ├─ manifest.webmanifest         PWA 配置（添加到主屏幕）
-│  ├─ sw.js                        离线缓存（含 500 张插画，缓存名 shici-v16）
+│  ├─ sw.js                        离线缓存（含 600 张插画，缓存名 shici-v18）
 │  ├─ icon-192.png / icon-512.png  App 图标
 │  ├─ icon.ico                     Windows 快捷方式图标
 ├─ 手机扫码打开.vbs             ← 桌面「十词-手机扫码」快捷方式调用的脚本（静默启动小服务）
@@ -31,9 +31,9 @@ EPOP式词汇App/
 **https://jiangjoe701-create.github.io/** （仓库：`jiangjoe701-create/jiangjoe701-create.github.io`，Public，免费 GitHub Pages）
 
 - 手机相机 / 微信扫 `十词_线上二维码.png` 即可打开；手机 Chrome 里点右上角菜单 →「添加到主屏幕」，以后从桌面图标进。
-- 线上是 **https**：跟读录音在手机上也能用（第一次点跟读，浏览器问麦克风权限点「允许」）；首次打开会缓存约 15MB 资源（等十来秒），之后断网也能用。
+- 线上是 **https**：跟读录音在手机上也能用（第一次点跟读，浏览器问麦克风权限点「允许」）；首次打开会缓存约 19.3MB 资源（等十来秒），之后断网也能用。
 - 电脑桌面新增 **「十词-手机版」** 快捷方式，双击用默认浏览器打开线上版；原来的「十词」（本地 Chrome 小窗）和「十词-手机扫码」（仅同 WiFi 局域网）继续保留。
-- 线上内容与本地 `app/` 完全一致（v1.7 / 500 词 / 缓存名 `shici-v16`）。
+- 线上内容与本地 `app/` 完全一致（v1.9 / 600 词 / 缓存名 `shici-v18`）。
 
 ## 马上看效果（电脑：双击桌面「十词」）
 
@@ -51,17 +51,19 @@ EPOP式词汇App/
 最简单：**手机扫 `十词_线上二维码.png`（或浏览器直接打开 https://jiangjoe701-create.github.io/）→ 手机 Chrome 右上角菜单 →「添加到主屏幕」**，不用开电脑、不用同一 WiFi，跟读录音和离线都能用。
 局域网备用方案和排错（防火墙、IP 不对怎么办）看 `02_页面清单与7天任务.md` 的「三、手机安装说明」。
 
-## 已实现的功能（v1.7）
+## 已实现的功能（v1.9）
 
-- 500 个高频口语词/短语（275 短语 + 225 单词；p01–p50 种子 + p51–p500 扩展，每条例句均包含该词，填空可用）
+- 600 个高频口语词/短语（325 短语 + 275 单词；p01–p50 种子 + p51–p600 扩展，每条例句均包含该词，填空可用）
 - v1.3 新增 p301–p350 共 50 个：p301–p325 口语短语/习语（get by、cut down on、hang in there 等 25 个）+ p326–p350 生活/出行/职场/情绪词（appointment、traffic jam、colleague、overwhelmed 等 25 个，其中 3 个多词名词），全部配统一风格插画
 - v1.4 新增 p351–p400 共 50 个：p351–p375 口语短语/习语（get around、keep it up、in person、out of stock、work overtime 等 25 个）+ p376–p400 生活/出行/职场/情绪词（subscription、invoice、passport、timetable、frustrated、routine 等 25 个），全部配统一风格插画
 - v1.5 新增 p401–p450 共 50 个：p401–p425 高频短语/动词短语（look up to、drop out、fill out、pay off、take on、in common、for good 等 25 个）+ p426–p450 学习/职场/数字生活/出行词（collaborate、delegate、productive、concentrate、assignment、password、notification、downtown、neighborhood 等 25 个），全部配统一风格插画
 - v1.6 新增 p451–p500 共 50 个：p451–p475 高频短语/动词短语/习语（come along、cut back on、get across、pull over、settle down、in detail、at last、by heart、all of a sudden 等 25 个）+ p476–p500 性格情绪/人际/环保生活词（generous、honest、optimistic、empathy、compromise、community、volunteer、pollution、recycle、confidence、achievement 等 25 个），全部配统一风格插画
 - v1.7 收尾修复：发音试听增加“测试系统英语语音”说明并换成自然例句；错词当轮补考答对后仍留在当天复习队列；复习页空状态显示“明天有 N 个词到期复习”；补上 favicon 引用；11 条 5 词老例句补足到 6–15 词
+- v1.8 新增 p501–p550 共 50 个：p501–p525 高频短语/动词短语/习语（get the hang of、go for it、come in handy、on the spot、break the ice、hit the road、piece of cake、spill the beans、see eye to eye、take the lead 等 25 个）+ p526–p550 学习/职场/健康/沟通/数字生活/情绪词（promotion、presentation、candidate、internship、lecture、comprehension、nutrition、insomnia、clarify、persuade、browser、charger、update、podcast、gratitude、anxiety、resilience 等 25 个），全部配统一风格插画
+- v1.9 新增 p551–p600 共 50 个：p551–p575 高频短语/动词短语/习语（keep your fingers crossed、play it by ear、make the most of、take it for granted、in the same boat、cost an arm and a leg、hit the books、hit the sack、call the shots、think outside the box、burn out、make ends meet、go the extra mile、day off 等 25 个）+ p576–p600 学习/职场/健康/沟通/数字生活/情绪词（vocabulary、pronunciation、tutor、fluency、resign、recruit、bonus、client、supervisor、therapy、meditation、recovery、vitamin、misunderstand、conversation、gesture、tone、screenshot、stream、emoji、bookmark、jealous、guilty、lonely、panic 共 25 个），全部配统一风格插画
 - 三种题型：看英选中、看中选英、例句选词填空
 - 答错当轮再练一次；答完展示音标、中文、例句、例句翻译、用法提示
-- **记忆插画**：500 个词各配一张统一风格插画（暖米色 + 深绿 + 橙色扁平插画），答完自动出现在词卡顶部；答完自动滚到词卡
+- **记忆插画**：600 个词各配一张统一风格插画（暖米色 + 深绿 + 橙色扁平插画），答完自动出现在词卡顶部；答完自动滚到词卡
 - **连击 combo**：连续答对计数（答错清零），顶部显示「🔥 连击 ×N」；连对 3 / 5 / 7 题时弹出居中大字动画 + 对应阶梯音效（3 叮咚两声 / 5 四音上行 / 7 小号角 fanfare+和弦，Web Audio 现场合成、不占空间、离线可响）+ 英文语音表扬 **Good! / Great! / Excellent!**（音调略高、语速轻快）；结果页显示「最高连击」
 - **全局交互手感**：所有按钮 / 选项 / 链接 / 底部 Tab 鼠标移上去有悬停高亮（深绿描边、浅绿底、轻微上浮，Tab 图标放大变色），按下有缩放反馈；每次点击都有一声轻“嗒”音效（主按钮略低沉带尾音、Tab 略清脆、普通选项轻快），同样是 Web Audio 合成、不占空间
 - **设置与备份**：「我的」页可切换每天新词数 10 / 15 / 20；一键「导出备份」下载 JSON，换手机或清缓存后用「导入备份」恢复（导入会覆盖当前进度）
@@ -70,18 +72,18 @@ EPOP式词汇App/
 - 连续天数、正确率、记忆盒子统计；本地存储，不上传
 - **20 题定级测**：B1 / B2 各抽 10 题，按答对数给粗略 CEFR（A2 起步 / B1 基础 / B1+ 稳 / B2 进阶 / B2+ 熟练）+ 每日新词建议，可一键按建议设置
 - **跟读录音**：词卡底部「🎤 跟读一下」→ 录 3 秒（可提前停）→「▶ 回放 / 🔁 重录」→ 自评「✅ 读对了 / 🔁 再练一次」；录音只在本机浏览器内存里处理，不上传、不保存；需要 HTTPS 或 localhost（局域网 http 扫码打开时浏览器会拦截录音，部署到 GitHub Pages 后可用）
-- PWA：可添加到主屏幕、离线打开（500 张插画已一并缓存）
+- PWA：可添加到主屏幕、离线打开（600 张插画已一并缓存）
 
 ## 接下来七天
 
-按 `02_页面清单与7天任务.md` 的 D1–D7 做即可（当前进度：500 词 + 插画全部完成，D3 设置备份、D4 定级测、D5 跟读、D6 部署 GitHub Pages 已完成，只剩 D7）：
-D1 装手机玩 → D2 扩到 300 词（已完成，后续再扩到 500 词）→ D4 定级测 20 题（已完成）→ D5 加跟读（已完成）→ D6 GitHub Pages 离线可用（已完成，https://jiangjoe701-create.github.io/）→ D7 连用一天 + 记 3 个不爽。
+按 `02_页面清单与7天任务.md` 的 D1–D7 做即可（当前进度：600 词 + 插画全部完成，D3 设置备份、D4 定级测、D5 跟读、D6 部署 GitHub Pages 已完成，只剩 D7）：
+D1 装手机玩 → D2 扩到 300 词（已完成，后续再扩到 600 词）→ D4 定级测 20 题（已完成）→ D5 加跟读（已完成）→ D6 GitHub Pages 离线可用（已完成，https://jiangjoe701-create.github.io/）→ D7 连用一天 + 记 3 个不爽。
 
 ## 想改就改这几处（都在 app/index.html 顶部）
 
 - 每天新词数：在 App「我的」页直接点 10 / 15 / 20；可选档位在 `TOP_OPTIONS`，默认值在 `topN()`。
 - `TITLE`：品牌名（当前「十词」）。
-- `WORDS = [...]`：词库（当前 500 条，已齐；用提示词 1 继续扩词后整段替换，同时用提示词 5 补图并更新 sw.js）。
+- `WORDS = [...]`：词库（当前 600 条，已齐；用提示词 1 继续扩词后整段替换，同时用提示词 5 补图并更新 sw.js）。
 - `COMBO_PRAISE`：连击表扬阶梯（当前 3→Good! / 5→Great! / 7→Excellent!，可增减档位、改词）。
 - `COMBO_SFX`：连击音效谱子（`[频率Hz, 延迟秒, 时长秒, 波形, 音量]` 数组，3/5/7 各一组，可自行改音高或换旋律）。
 - `playClickSfx`：全局点击音效（`primary` / `tab` / 普通三种音色，改里面的频率和音量即可）。

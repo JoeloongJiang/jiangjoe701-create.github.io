@@ -991,12 +991,18 @@ function answer(opt) {
   }
   render();
   if (praise) {
+    // 达到连击档位：只播奖励音效，不和普通答对音效重叠
     playComboSfx(session.combo);
     showComboBanner(praise, session.combo);
     praiseSay(praise);
   } else if (shutdown) {
+    // 表扬后被终结：只播低沉 shutdown 音效，不和普通答错音效重叠
     playShutdownSfx();
     shutdownSay();
+  } else if (cur.ok) {
+    playCorrectSfx();
+  } else {
+    playWrongSfx();
   }
   setTimeout(() => {
     const fb = document.querySelector('.fb');
@@ -1126,6 +1132,28 @@ function playComboSfx(combo) {
   if (!ctx) return;
   const seq = COMBO_SFX[combo] || COMBO_SFX[3];
   for (const [f, s, d, type, v] of seq) tone(ctx, f, s, d, type, v);
+}
+
+/* 普通答对/答错音效：与连击奖励音效分开；答对 milestone 或 shutdown 时不叠加 */
+const CORRECT_SFX = [
+  [783.99, 0, .14, 'sine', .13],
+  [1046.5, .09, .26, 'sine', .14],
+  [1568.0, .09, .18, 'triangle', .04]
+];
+const WRONG_SFX = [
+  [220.0, 0, .18, 'triangle', .12],
+  [164.81, .12, .28, 'triangle', .12],
+  [110.0, .12, .22, 'sine', .06]
+];
+function playCorrectSfx() {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  for (const [f, s, d, type, v] of CORRECT_SFX) tone(ctx, f, s, d, type, v);
+}
+function playWrongSfx() {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  for (const [f, s, d, type, v] of WRONG_SFX) tone(ctx, f, s, d, type, v);
 }
 
 /* 连击终结：低沉下行和弦 + 低频冲击（原创合成音，不直接用游戏原声） */
@@ -1345,6 +1373,8 @@ function apiBase() {
   if (saved.trim()) return saved.trim().replace(/\/+$/, '');
   const host = location.hostname;
   if (host === 'localhost' || host === '127.0.0.1') return location.origin;
+  // 通过临时公网隧道直接打开 App 时，评分接口和页面同源，自动用同一个地址
+  if (/\.(serveousercontent\.com|serveo\.net|lhr\.life|trycloudflare\.com)$/i.test(host)) return location.origin;
   return 'http://127.0.0.1:8787';
 }
 function saveApiBase() {

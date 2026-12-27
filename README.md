@@ -10,7 +10,7 @@ EPOP式词汇App/
 │  ├─ index.html                   600 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，发音，记忆插画，连击特效，跟读评分，每日新词数设置，备份导入导出
 │  ├─ img/p01.jpg … p600.jpg       600 张统一风格记忆插画（480×480，共约 19.3MB）
 │  ├─ manifest.webmanifest         PWA 配置（添加到主屏幕）
-│  ├─ sw.js                        离线缓存（含 600 张插画，缓存名 shici-v21）
+│  ├─ sw.js                        离线缓存（含 600 张插画，缓存名 shici-v22）
 │  ├─ icon-192.png / icon-512.png  App 图标
 │  ├─ icon.ico                     Windows 快捷方式图标
 ├─ 手机扫码打开.vbs             ← 桌面「十词-手机扫码」快捷方式调用的脚本（静默启动小服务）
@@ -35,7 +35,7 @@ EPOP式词汇App/
 - 手机相机 / 微信扫 `十词_线上二维码.png` 即可打开；手机 Chrome 里点右上角菜单 →「添加到主屏幕」，以后从桌面图标进。
 - 线上是 **https**：跟读录音在手机上也能用（第一次点跟读，浏览器问麦克风权限点「允许」）；首次打开会缓存约 19.3MB 资源（等十来秒），之后断网也能用。
 - 电脑桌面新增 **「十词-手机版」** 快捷方式，双击用默认浏览器打开线上版；原来的「十词」（本地 Chrome 小窗）和「十词-手机扫码」（仅同 WiFi 局域网）继续保留。
-- 线上内容与本地 `app/` 完全一致（v2.1 / 600 词 / 缓存名 `shici-v21`）。
+- 线上内容与本地 `app/` 完全一致（v2.2 / 600 词 / 缓存名 `shici-v22`）。
 
 ## 马上看效果（电脑：双击桌面「十词」）
 
@@ -53,7 +53,7 @@ EPOP式词汇App/
 最简单：**手机扫 `十词_线上二维码.png`（或浏览器直接打开 https://jiangjoe701-create.github.io/）→ 手机 Chrome 右上角菜单 →「添加到主屏幕」**，不用开电脑、不用同一 WiFi，跟读录音和离线都能用。
 局域网备用方案和排错（防火墙、IP 不对怎么办）看 `02_页面清单与7天任务.md` 的「三、手机安装说明」。
 
-## 已实现的功能（v2.0）
+## 已实现的功能（v2.2）
 
 - 600 个高频口语词/短语（325 短语 + 275 单词；p01–p50 种子 + p51–p600 扩展，每条例句均包含该词，填空可用）
 - v1.3 新增 p301–p350 共 50 个：p301–p325 口语短语/习语（get by、cut down on、hang in there 等 25 个）+ p326–p350 生活/出行/职场/情绪词（appointment、traffic jam、colleague、overwhelmed 等 25 个，其中 3 个多词名词），全部配统一风格插画
@@ -65,6 +65,7 @@ EPOP式词汇App/
 - v1.9 新增 p551–p600 共 50 个：p551–p575 高频短语/动词短语/习语（keep your fingers crossed、play it by ear、make the most of、take it for granted、in the same boat、cost an arm and a leg、hit the books、hit the sack、call the shots、think outside the box、burn out、make ends meet、go the extra mile、day off 等 25 个）+ p576–p600 学习/职场/健康/沟通/数字生活/情绪词（vocabulary、pronunciation、tutor、fluency、resign、recruit、bonus、client、supervisor、therapy、meditation、recovery、vitamin、misunderstand、conversation、gesture、tone、screenshot、stream、emoji、bookmark、jealous、guilty、lonely、panic 共 25 个），全部配统一风格插画
 - v2.0 跟读评分：接入讯飞语音评测（流式版）音素级评分（本地 API 服务，密钥不进网页）；录 3 秒 → 回放 → 自动评分（总分 + 准确度 / 流利度 / 完整度 / 标准度 + 逐词音节 / 音素标红）；「我的」页可保存评分服务地址并检测连接；换评分通道只改本地服务的 `config.json`；点喇叭按钮朗读时喇叭会轻跳、声波条上下动，读完自动停
 - v2.1 连击扩展：连击表扬扩成 3/5/7/10/15/20/30/50/80 九档（Good! / Great! / Excellent! / Amazing! / Unbelievable! / Unstoppable! / Godlike! / Legendary! / Perfect!），每档配独立的 Web Audio 阶梯音效；在表扬音效之后、到下一高阶之前答错，会触发低沉下行和弦 + 慢速 “Shut down!” 终结播报
+- v2.2 音效分流 + 手机直连：普通答对有独立的两音上行音效，普通答错有低沉的短下行音效；连击奖励只播对应阶梯奖励音效，不再与普通答对音效重叠；shutdown 终结时只播低沉终结音，不再叠加普通答错音；用 Serveo 隧道直接打开 App 时，评分接口自动同源，无需手填地址
 - 三种题型：看英选中、看中选英、例句选词填空
 - 答错当轮再练一次；答完展示音标、中文、例句、例句翻译、用法提示
 - **记忆插画**：600 个词各配一张统一风格插画（暖米色 + 深绿 + 橙色扁平插画），答完自动出现在词卡顶部；答完自动滚到词卡

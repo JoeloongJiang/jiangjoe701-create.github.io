@@ -182,7 +182,7 @@ button:focus-visible{outline:3px solid rgba(255,138,61,.55);outline-offset:2px}
 <div id="app"></div>
 <script>
 /* ============================================================
-   1) 词库：400 个高频词（p01–p400 已齐）
+   1) 词库：450 个高频词（p01–p450 已齐）
    字段：id / w 词 / ph 音标 / cn 中文 / gs 类型 / tag 分类 / lv 等级 / ex 例句 / exCn 例句翻译 / tip 用法提示
    ============================================================ */
 const WORDS = [
@@ -585,7 +585,57 @@ const WORDS = [
  {id:"p397",w:"relieved",ph:"/rɪˈliːvd/",cn:"松了一口气的",gs:"word",tag:"生活",lv:"B2",ex:"I was relieved to hear that the test went well.",exCn:"听说测试顺利，我松了一口气。",tip:"be relieved to do 或 that 从句；名词是 relief。"},
  {id:"p398",w:"nervous",ph:"/ˈnɜːrvəs/",cn:"紧张的；焦虑的",gs:"word",tag:"生活",lv:"B1",ex:"I always feel nervous before speaking in front of people.",exCn:"在人前讲话之前我总是很紧张。",tip:"be nervous about sth 对…紧张；偏怯场、不安，不是生病。"},
  {id:"p399",w:"reliable",ph:"/rɪˈlaɪəbl/",cn:"可靠的",gs:"word",tag:"生活",lv:"B1",ex:"He is a reliable friend who always keeps his word.",exCn:"他是个靠谱的朋友，总是说到做到。",tip:"形容人靠得住或设备稳定；动词 rely on 表示依赖。"},
- {id:"p400",w:"routine",ph:"/ruːˈtiːn/",cn:"日常习惯；例行程序",gs:"word",tag:"生活",lv:"B1",ex:"My morning routine starts with a cup of coffee.",exCn:"我的早晨习惯从一杯咖啡开始。",tip:"daily routine 日常作息；也可作形容词表示“例行的、常规的”。"}
+ {id:"p400",w:"routine",ph:"/ruːˈtiːn/",cn:"日常习惯；例行程序",gs:"word",tag:"生活",lv:"B1",ex:"My morning routine starts with a cup of coffee.",exCn:"我的早晨习惯从一杯咖啡开始。",tip:"daily routine 日常作息；也可作形容词表示“例行的、常规的”。"},
+ {id:"p401",w:"look up to",ph:"/lʊk ʌp tuː/",cn:"敬仰；尊敬",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Many young players look up to the experienced captain.",exCn:"很多年轻球员都很敬仰这位经验丰富的队长。",tip:"to 是介词，后面接人；表示敬佩某人。"},
+ {id:"p402",w:"look down on",ph:"/lʊk daʊn ɒn/",cn:"看不起；轻视",gs:"phrase",tag:"日常口语",lv:"B2",ex:"We should never look down on people with different jobs.",exCn:"我们绝不应该看不起从事不同工作的人。",tip:"on 是介词，后接人；和 look up to 意思相反。"},
+ {id:"p403",w:"drop out",ph:"/drɒp aʊt/",cn:"退学；退出",gs:"phrase",tag:"学习",lv:"B2",ex:"He decided to drop out of the course after one month.",exCn:"一个月后他决定退出这门课程。",tip:"常接 of + 学校/课程/比赛；dropout 是名词。"},
+ {id:"p404",w:"fill out",ph:"/fɪl aʊt/",cn:"填写（表格）",gs:"phrase",tag:"职场",lv:"B1",ex:"Please fill out this form before your interview starts.",exCn:"请在面试开始前填好这张表格。",tip:"美式常用 fill out，英式更常说 fill in。"},
+ {id:"p405",w:"get away",ph:"/ɡet əˈweɪ/",cn:"离开；逃脱",gs:"phrase",tag:"出行",lv:"B1",ex:"We hope to get away for a short holiday next month.",exCn:"我们希望下个月能抽身去度个短假。",tip:"get away from 表示逃离某地或某人。"},
+ {id:"p406",w:"give away",ph:"/ɡɪv əˈweɪ/",cn:"赠送；送出",gs:"phrase",tag:"生活",lv:"B1",ex:"She decided to give away her old clothes to charity.",exCn:"她决定把旧衣服捐给慈善机构。",tip:"也可表示无意中泄露秘密或答案。"},
+ {id:"p407",w:"hold up",ph:"/həʊld ʌp/",cn:"举起；耽搁",gs:"phrase",tag:"日常口语",lv:"B1",ex:"They hold up their signs to welcome the team home.",exCn:"他们举起牌子欢迎球队回家。",tip:"hold up 还可表示“支撑得住”；名词 holdup 指耽搁。"},
+ {id:"p408",w:"keep on",ph:"/kiːp ɒn/",cn:"继续；坚持",gs:"phrase",tag:"日常口语",lv:"A2",ex:"If you keep on practicing, your pronunciation will improve.",exCn:"如果你坚持练习，发音会有所提高。",tip:"后接动词 -ing；比 keep doing 更强调反复坚持。"},
+ {id:"p409",w:"leave behind",ph:"/liːv bɪˈhaɪnd/",cn:"留下；落下",gs:"phrase",tag:"出行",lv:"B1",ex:"Don't leave behind your umbrella on the train.",exCn:"别把伞落在火车上。",tip:"可指忘带东西，也可指离开某地时留下某人某物。"},
+ {id:"p410",w:"let go of",ph:"/let ɡəʊ əv/",cn:"放手；释怀",gs:"phrase",tag:"生活",lv:"B2",ex:"She finally let go of her fear and tried again.",exCn:"她终于放下恐惧，再次尝试。",tip:"of 不能省略；字面是松手，也可指放下执念。"},
+ {id:"p411",w:"move in",ph:"/muːv ɪn/",cn:"搬进；迁入",gs:"phrase",tag:"生活",lv:"A2",ex:"We plan to move in at the beginning of next month.",exCn:"我们计划下个月初搬进去。",tip:"move in with sb 表示搬去和某人同住。"},
+ {id:"p412",w:"move out",ph:"/muːv aʊt/",cn:"搬出；迁走",gs:"phrase",tag:"生活",lv:"A2",ex:"They had to move out before the lease ended.",exCn:"他们不得不在租约到期前搬走。",tip:"与 move in 相对；常和 of + 地方连用。"},
+ {id:"p413",w:"pass on",ph:"/pɑːs ɒn/",cn:"传递；转告",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Could you pass on this message to your manager?",exCn:"你能把这个消息转告给你的经理吗？",tip:"pass on sth to sb 把某物/话传给某人。"},
+ {id:"p414",w:"pay off",ph:"/peɪ ɒf/",cn:"还清；见效",gs:"phrase",tag:"职场",lv:"B2",ex:"He worked two jobs to pay off his student loan.",exCn:"他打两份工来还清学生贷款。",tip:"还清债务用 pay off；努力有回报也可说 It paid off。"},
+ {id:"p415",w:"put up",ph:"/pʊt ʌp/",cn:"张贴；搭建",gs:"phrase",tag:"生活",lv:"B1",ex:"They put up a tent beside the lake for the night.",exCn:"他们在湖边搭起帐篷过夜。",tip:"put up 还有“提供住宿”“容忍”等意思。"},
+ {id:"p416",w:"show off",ph:"/ʃəʊ ɒf/",cn:"炫耀；卖弄",gs:"phrase",tag:"日常口语",lv:"B1",ex:"He likes to show off his new phone to friends.",exCn:"他喜欢向朋友炫耀自己的新手机。",tip:"中性偏贬义；showoff 是名词，指爱炫耀的人。"},
+ {id:"p417",w:"stand by",ph:"/stænd baɪ/",cn:"支持；待命",gs:"phrase",tag:"职场",lv:"B2",ex:"Her colleagues promised to stand by her during the tough time.",exCn:"同事们承诺在困难时期支持她。",tip:"stand by sb 支持某人；standby 可作名词或形容词。"},
+ {id:"p418",w:"take in",ph:"/teɪk ɪn/",cn:"吸收；理解",gs:"phrase",tag:"学习",lv:"B2",ex:"It takes time to take in all this new information.",exCn:"消化吸收这些新信息需要时间。",tip:"还可表示收留、欺骗；take in 表示理解时较口语化。"},
+ {id:"p419",w:"take on",ph:"/teɪk ɒn/",cn:"承担；接受",gs:"phrase",tag:"职场",lv:"B2",ex:"She agreed to take on the new project next week.",exCn:"她同意下周接手这个新项目。",tip:"take on 还可表示雇用、呈现某种样子。"},
+ {id:"p420",w:"think over",ph:"/θɪŋk ˈəʊvə(r)/",cn:"仔细考虑",gs:"phrase",tag:"日常口语",lv:"B1",ex:"Please think over my offer before you make a decision.",exCn:"做决定前请仔细考虑我的提议。",tip:"代词作宾语放中间：think it over。"},
+ {id:"p421",w:"try out",ph:"/traɪ aʊt/",cn:"试用；参加选拔",gs:"phrase",tag:"日常口语",lv:"B1",ex:"You can try out the new headphones before buying them.",exCn:"买之前你可以先试用一下这副新耳机。",tip:"try out for + 队伍/角色，表示参加选拔。"},
+ {id:"p422",w:"look back on",ph:"/lʊk bæk ɒn/",cn:"回顾；回想",gs:"phrase",tag:"日常口语",lv:"B2",ex:"When I look back on my school days, I feel happy.",exCn:"回顾学生时代，我感到很开心。",tip:"on 后接往事、时期；look back 单独用也表示回顾。"},
+ {id:"p423",w:"put forward",ph:"/pʊt ˈfɔːwəd/",cn:"提出（建议）",gs:"phrase",tag:"职场",lv:"B2",ex:"She put forward a practical plan at the meeting.",exCn:"她在会上提出了一个切实可行的方案。",tip:"常接 suggestion、idea、proposal 等词。"},
+ {id:"p424",w:"in common",ph:"/ɪn ˈkɒmən/",cn:"共同点",gs:"phrase",tag:"日常口语",lv:"B1",ex:"We have a lot in common, especially our taste in music.",exCn:"我们有很多共同点，尤其在音乐品味上。",tip:"have sth in common (with sb) 是固定搭配。"},
+ {id:"p425",w:"for good",ph:"/fə ɡʊd/",cn:"永久地；彻底地",gs:"phrase",tag:"生活",lv:"B2",ex:"He left the small town for good last spring.",exCn:"去年春天他彻底离开了那个小镇。",tip:"等于 for good and all，不是“为了好”的意思。"},
+ {id:"p426",w:"collaborate",ph:"/kəˈlæbəreɪt/",cn:"合作；协作",gs:"word",tag:"职场",lv:"B2",ex:"Our team will collaborate with another company on this app.",exCn:"我们团队将和另一家公司合作开发这款应用。",tip:"搭配：collaborate with sb on sth。"},
+ {id:"p427",w:"delegate",ph:"/ˈdelɪɡeɪt/",cn:"分派；授权",gs:"word",tag:"职场",lv:"B2",ex:"Good managers delegate small tasks so they can focus on plans.",exCn:"优秀的管理者会把小任务分派出去，以便专注规划。",tip:"作动词重音在首音节；作名词指“代表”。"},
+ {id:"p428",w:"supervise",ph:"/ˈsuːpəvaɪz/",cn:"监督；指导",gs:"word",tag:"职场",lv:"B2",ex:"She will supervise the new interns during their first week.",exCn:"她会在新实习生入职第一周负责指导他们。",tip:"名词 supervisor 主管；supervision 监督。"},
+ {id:"p429",w:"productive",ph:"/prəˈdʌktɪv/",cn:"高效的；多产的",gs:"word",tag:"职场",lv:"B2",ex:"I feel most productive in the quiet hours of the morning.",exCn:"我在清晨安静的时段效率最高。",tip:"productive 强调有产出；efficient 强调省时省力。"},
+ {id:"p430",w:"distraction",ph:"/dɪˈstrækʃn/",cn:"分心的事物",gs:"word",tag:"学习",lv:"B2",ex:"Turn off your phone because it is a major distraction.",exCn:"把手机关掉，因为它会严重分散注意力。",tip:"动词 distract；distracted 指“分心的”。"},
+ {id:"p431",w:"concentrate",ph:"/ˈkɒnsntreɪt/",cn:"专心；集中",gs:"word",tag:"学习",lv:"B1",ex:"It is hard to concentrate when the room is noisy.",exCn:"房间很吵的时候很难专心。",tip:"concentrate on sth；名词 concentration。"},
+ {id:"p432",w:"memorize",ph:"/ˈmeməraɪz/",cn:"记住；背诵",gs:"word",tag:"学习",lv:"B1",ex:"I try to memorize ten new words every morning.",exCn:"我试着每天早上背十个新单词。",tip:"memorize 强调刻意背下来；remember 是记得。"},
+ {id:"p433",w:"practice",ph:"/ˈpræktɪs/",cn:"练习；实践",gs:"word",tag:"学习",lv:"A2",ex:"Daily practice is the key to speaking English well.",exCn:"每天练习是学好英语口语的关键。",tip:"美式 practice 名词动词同形；英式动词是 practise。"},
+ {id:"p434",w:"progress",ph:"/ˈprəʊɡres/",cn:"进步；进展",gs:"word",tag:"学习",lv:"B1",ex:"She has made great progress in her English listening.",exCn:"她的英语听力取得了很大进步。",tip:"make progress 不可数，不加 a；动词重音在后。"},
+ {id:"p435",w:"review",ph:"/rɪˈvjuː/",cn:"复习；审查",gs:"word",tag:"学习",lv:"B1",ex:"I will review these notes again before the final exam.",exCn:"期末考试前我会再复习一遍这些笔记。",tip:"复习功课常用 review；也可指评论、审查。"},
+ {id:"p436",w:"assignment",ph:"/əˈsaɪnmənt/",cn:"作业；任务",gs:"word",tag:"学习",lv:"B1",ex:"Our teacher gave us a writing assignment for the weekend.",exCn:"老师给我们布置了一份周末写作作业。",tip:"指老师或上级布置的具体任务；assign 是动词。"},
+ {id:"p437",w:"semester",ph:"/sɪˈmestə(r)/",cn:"学期",gs:"word",tag:"学习",lv:"B1",ex:"The new semester begins in the middle of September.",exCn:"新学期在九月中旬开始。",tip:"美式常用 semester；英式也常用 term。"},
+ {id:"p438",w:"scholarship",ph:"/ˈskɒləʃɪp/",cn:"奖学金",gs:"word",tag:"学习",lv:"B2",ex:"She won a full scholarship to study abroad next year.",exCn:"她获得了明年出国留学的全额奖学金。",tip:"常搭配 win / get / apply for a scholarship。"},
+ {id:"p439",w:"graduate",ph:"/ˈɡrædʒueɪt/",cn:"毕业",gs:"word",tag:"学习",lv:"B1",ex:"He will graduate from university in June next year.",exCn:"他明年六月将从大学毕业。",tip:"graduate from + 学校；名词读 /ˈɡrædʒuət/。"},
+ {id:"p440",w:"certificate",ph:"/səˈtɪfɪkət/",cn:"证书；证明",gs:"word",tag:"学习",lv:"B2",ex:"She got a language certificate after passing the test.",exCn:"通过考试后她拿到了语言证书。",tip:"发音注意 /tɪ/；动词 certify 是证明、认证。"},
+ {id:"p441",w:"application",ph:"/ˌæplɪˈkeɪʃn/",cn:"申请；应用程序",gs:"word",tag:"职场",lv:"B1",ex:"Please send your application before the end of this week.",exCn:"请在本周末前提交你的申请。",tip:"apply 是动词；app 是 application 的常用缩写。"},
+ {id:"p442",w:"password",ph:"/ˈpɑːswɜːd/",cn:"密码",gs:"word",tag:"生活",lv:"A2",ex:"Never share your password with anyone online.",exCn:"永远不要在网上把你的密码告诉任何人。",tip:"常搭配 reset / forget / enter a password。"},
+ {id:"p443",w:"upload",ph:"/ˌʌpˈləʊd/",cn:"上传",gs:"word",tag:"生活",lv:"A2",ex:"Please upload the photos to the shared folder tonight.",exCn:"请今晚把照片上传到共享文件夹。",tip:"up 表示向上传；反义词是 download。"},
+ {id:"p444",w:"download",ph:"/ˌdaʊnˈləʊd/",cn:"下载",gs:"word",tag:"生活",lv:"A2",ex:"I need to download the map before the trip starts.",exCn:"出发旅行前我需要先下载地图。",tip:"可作动词和名词；名词重音可在 down 上。"},
+ {id:"p445",w:"notification",ph:"/ˌnəʊtɪfɪˈkeɪʃn/",cn:"通知；提醒",gs:"word",tag:"生活",lv:"B2",ex:"I turned off the notification so I could sleep better.",exCn:"我关掉了通知，这样能睡得更好。",tip:"手机推送常用 notification；动词 notify。"},
+ {id:"p446",w:"battery",ph:"/ˈbætəri/",cn:"电池",gs:"word",tag:"生活",lv:"A2",ex:"My phone battery runs down quickly when I play games.",exCn:"我玩游戏时手机电池掉得很快。",tip:"battery 可指电池、电量；run out of battery 没电。"},
+ {id:"p447",w:"privacy",ph:"/ˈprɪvəsi/",cn:"隐私",gs:"word",tag:"生活",lv:"B2",ex:"We should protect our privacy when using social apps.",exCn:"使用社交软件时我们应该保护好自己的隐私。",tip:"private 是形容词；privacy 不可数。"},
+ {id:"p448",w:"device",ph:"/dɪˈvaɪs/",cn:"设备；装置",gs:"word",tag:"生活",lv:"B1",ex:"This small device can charge two phones at once.",exCn:"这个小设备可以同时给两部手机充电。",tip:"常指电子设备；mobile device 移动设备。"},
+ {id:"p449",w:"downtown",ph:"/ˌdaʊnˈtaʊn/",cn:"市中心",gs:"word",tag:"出行",lv:"B1",ex:"We took the subway downtown to meet our friends.",exCn:"我们坐地铁去市中心见朋友。",tip:"美式常用；可作副词、形容词或名词。"},
+ {id:"p450",w:"neighborhood",ph:"/ˈneɪbəhʊd/",cn:"街区；邻里",gs:"word",tag:"生活",lv:"B1",ex:"There is a quiet park in my neighborhood.",exCn:"我家附近街区有一个安静的公园。",tip:"英式拼写 neighbourhood；neighbor 是邻居。"}
 ];
 
 /* ============================================================

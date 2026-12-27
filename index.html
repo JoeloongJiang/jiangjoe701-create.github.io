@@ -7,6 +7,7 @@
 <title>十词 · 每天十个高频词</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon.ico">
 <style>
 :root{
   --paper:#faf7f0; --ink:#17241d; --muted:#6f7d74; --green:#1f6f4a; --green-d:#154d34;
@@ -65,6 +66,7 @@ html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
 .box span{font-size:10px;color:var(--muted)}
 .setrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px}
 .setrow:last-of-type{border-bottom:0}
+.set-sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
 .setrow b{font-weight:700;color:var(--muted);font-size:13px;text-align:right}
 .seg{display:flex;gap:6px}
 .seg-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer}
@@ -200,7 +202,7 @@ const WORDS = [
  {id:'p12',w:'call off',ph:'/kɔːl ɔːf/',cn:'取消',gs:'phrase',tag:'职场',lv:'B1',ex:'We had to call off the picnic because of the rain.',exCn:'因为下雨，我们只好取消野餐。',tip:'和 cancel 同义，多用于活动、会议。'},
  {id:'p13',w:'sign up',ph:'/saɪn ʌp/',cn:'报名；注册',gs:'phrase',tag:'学习',lv:'B1',ex:'I want to sign up for an English speaking class.',exCn:'我想报一个英语口语班。',tip:'sign up for + 课程、活动或服务。'},
  {id:'p14',w:'turn down',ph:'/tɜːrn daʊn/',cn:'拒绝；调低',gs:'phrase',tag:'职场',lv:'B1',ex:"It's hard to turn down a free meal.",exCn:'白吃一顿很难拒绝。',tip:'拒绝人、调低音量都用它。'},
- {id:'p15',w:'work out',ph:'/wɜːrk aʊt/',cn:'锻炼；顺利解决',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't worry, it'll work out.",exCn:'别担心，事情会顺利解决的。',tip:'健身说 work out；事情有好结果也用它。'},
+ {id:'p15',w:'work out',ph:'/wɜːrk aʊt/',cn:'锻炼；顺利解决',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't worry too much; everything will work out fine in the end.",exCn:'别太担心，最后一切都会顺利解决的。',tip:'健身说 work out；事情有好结果也用它。'},
  {id:'p16',w:'deal with',ph:'/diːl wɪð/',cn:'处理；应对',gs:'phrase',tag:'职场',lv:'B1',ex:"I'll deal with the emails after lunch.",exCn:'午饭后我来处理这些邮件。',tip:'后面直接跟要处理的事或人。'},
  {id:'p17',w:'point out',ph:'/pɔɪnt aʊt/',cn:'指出',gs:'phrase',tag:'职场',lv:'B1',ex:'Please point out any mistakes you find.',exCn:'发现任何错误请指出来。',tip:'point out + 事实、问题或错误。'},
  {id:'p18',w:'keep in touch',ph:'/kiːp ɪn tʌtʃ/',cn:'保持联系',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Let's keep in touch after the course ends.",exCn:'课程结束后我们保持联系吧。',tip:'告别万能句：Let’s keep in touch。'},
@@ -211,10 +213,10 @@ const WORDS = [
  {id:'p23',w:'take your time',ph:'/teɪk jɔːr taɪm/',cn:'慢慢来；不着急',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Take your time; there's no rush.",exCn:'慢慢来，不着急。',tip:'安慰对方别急时直接用。'},
  {id:'p24',w:'no wonder',ph:'/noʊ ˈwʌndər/',cn:'难怪',gs:'phrase',tag:'日常口语',lv:'B1',ex:"No wonder you're tired—you've been working all day.",exCn:'难怪你累，你干了一整天了。',tip:'常见结构：No wonder + 句子。'},
  {id:'p25',w:'never mind',ph:'/ˈnevər maɪnd/',cn:'没关系；算了',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Never mind, I'll do it myself.",exCn:'算了，我自己来。',tip:'别人道歉、或你不想继续说时都能用。'},
- {id:'p26',w:'it depends',ph:'/ɪt dɪˈpendz/',cn:'看情况',gs:'phrase',tag:'日常口语',lv:'B1',ex:'"Are you going?" "It depends."',exCn:'“你去吗？”“看情况。”',tip:'不想把话说死时的万能回答。'},
+ {id:'p26',w:'it depends',ph:'/ɪt dɪˈpendz/',cn:'看情况',gs:'phrase',tag:'日常口语',lv:'B1',ex:'It depends on the weather, so we have not decided yet.',exCn:'这要看天气，所以我们还没决定。',tip:'不想把话说死时的万能回答。'},
  {id:'p27',w:'take a rain check',ph:'/teɪk ə reɪn tʃek/',cn:'改天；下次再说',gs:'phrase',tag:'日常口语',lv:'B2',ex:'Can I take a rain check on dinner tonight?',exCn:'今晚的晚饭能改天吗？',tip:'婉拒邀约的地道说法。'},
  {id:'p28',w:'in the long run',ph:'/ɪn ðə lɔːŋ rʌn/',cn:'从长远看',gs:'phrase',tag:'职场',lv:'B2',ex:'In the long run, saving is easier than earning more.',exCn:'长远看，省钱比多赚容易。',tip:'和 in the long term 同义，常放句首。'},
- {id:'p29',w:'appreciate',ph:'/əˈpriːʃieɪt/',cn:'感激；欣赏',gs:'word',tag:'职场',lv:'B2',ex:'I really appreciate your help.',exCn:'非常感谢你的帮助。',tip:'比 thank you 更正式，邮件里常用。'},
+ {id:'p29',w:'appreciate',ph:'/əˈpriːʃieɪt/',cn:'感激；欣赏',gs:'word',tag:'职场',lv:'B2',ex:'I really appreciate your help with the project this week.',exCn:'非常感谢你这周在这个项目上的帮助。',tip:'比 thank you 更正式，邮件里常用。'},
  {id:'p30',w:'recommend',ph:'/ˌrekəˈmend/',cn:'推荐',gs:'word',tag:'日常口语',lv:'B1',ex:'Can you recommend a good podcast?',exCn:'你能推荐一个好播客吗？',tip:'recommend + 名词，或 recommend doing。'},
  {id:'p31',w:'convenient',ph:'/kənˈviːniənt/',cn:'方便的',gs:'word',tag:'职场',lv:'B1',ex:'Would Friday evening be convenient for you?',exCn:'周五晚上你方便吗？',tip:'主语别用“人”，说 for you 更自然。'},
  {id:'p32',w:'available',ph:'/əˈveɪləbl/',cn:'有空的；可用的',gs:'word',tag:'职场',lv:'B2',ex:'Are you available for a quick call?',exCn:'你有空快速通个电话吗？',tip:'比 free 更礼貌、更职场。'},
@@ -224,15 +226,15 @@ const WORDS = [
  {id:'p36',w:'refund',ph:'/ˈriːfʌnd/',cn:'退款',gs:'word',tag:'生活',lv:'B1',ex:"I'd like to ask for a refund.",exCn:'我想申请退款。',tip:'名词重音在前；动词 refund 重音在后。'},
  {id:'p37',w:'receipt',ph:'/rɪˈsiːt/',cn:'收据',gs:'word',tag:'生活',lv:'B1',ex:'Keep the receipt in case you need to return it.',exCn:'留着收据，万一要退货。',tip:'p 不发音，别读成 “re-seep”。'},
  {id:'p38',w:'reservation',ph:'/ˌrezərˈveɪʃn/',cn:'预订',gs:'word',tag:'出行',lv:'B1',ex:'I have a reservation for two at seven.',exCn:'我订了七点两个人的位子。',tip:'餐厅订位常说 make a reservation。'},
- {id:'p39',w:'allergy',ph:'/ˈælərdʒi/',cn:'过敏',gs:'word',tag:'出行',lv:'B2',ex:'I have a nut allergy.',exCn:'我对坚果过敏。',tip:'对某物过敏：an allergy to nuts。'},
- {id:'p40',w:'symptom',ph:'/ˈsɪmptəm/',cn:'症状',gs:'word',tag:'生活',lv:'B2',ex:'What symptoms do you have?',exCn:'你有什么症状？',tip:'看病第一句常是它。'},
+ {id:'p39',w:'allergy',ph:'/ˈælərdʒi/',cn:'过敏',gs:'word',tag:'出行',lv:'B2',ex:'I have a serious allergy to nuts and seafood.',exCn:'我对坚果和海鲜有严重过敏。',tip:'对某物过敏：an allergy to nuts。'},
+ {id:'p40',w:'symptom',ph:'/ˈsɪmptəm/',cn:'症状',gs:'word',tag:'生活',lv:'B2',ex:'A high fever is a common symptom of the flu.',exCn:'高烧是流感的常见症状。',tip:'看病第一句常是它。'},
  {id:'p41',w:'prescription',ph:'/prɪˈskrɪpʃn/',cn:'处方',gs:'word',tag:'生活',lv:'B2',ex:'You need a prescription for this medicine.',exCn:'这种药需要处方。',tip:'药房买处方药就找 prescription。'},
  {id:'p42',w:'commute',ph:'/kəˈmjuːt/',cn:'通勤',gs:'word',tag:'出行',lv:'B2',ex:'My commute takes about forty minutes.',exCn:'我通勤要四十分钟。',tip:'名词是“通勤路”，动词是“通勤”。'},
  {id:'p43',w:'landlord',ph:'/ˈlændlɔːrd/',cn:'房东',gs:'word',tag:'生活',lv:'B1',ex:'The landlord raised the rent again.',exCn:'房东又涨房租了。',tip:'女房东也可说 landlady。'},
- {id:'p44',w:'deposit',ph:'/dɪˈpɑːzɪt/',cn:'押金；订金',gs:'word',tag:'生活',lv:'B2',ex:'How much is the deposit?',exCn:'押金是多少？',tip:'租房、订酒店都用得到。'},
+ {id:'p44',w:'deposit',ph:'/dɪˈpɑːzɪt/',cn:'押金；订金',gs:'word',tag:'生活',lv:'B2',ex:'How much is the deposit for this small apartment?',exCn:'这套小公寓的押金是多少？',tip:'租房、订酒店都用得到。'},
  {id:'p45',w:'bargain',ph:'/ˈbɑːrɡɪn/',cn:'划算的东西；讲价',gs:'word',tag:'生活',lv:'B2',ex:'This jacket was a real bargain.',exCn:'这件夹克真划算。',tip:'a real bargain = 真便宜、真划算。'},
  {id:'p46',w:'complain',ph:'/kəmˈpleɪn/',cn:'投诉；抱怨',gs:'word',tag:'生活',lv:'B1',ex:"I'd like to complain about the noise.",exCn:'我想投诉噪音问题。',tip:'complain about 事；complain to 人。'},
- {id:'p47',w:'apologize',ph:'/əˈpɑːlədʒaɪz/',cn:'道歉',gs:'word',tag:'日常口语',lv:'B1',ex:'I apologize for being late.',exCn:'抱歉我迟到了。',tip:'apologize for + 事；apologize to + 人。'},
+ {id:'p47',w:'apologize',ph:'/əˈpɑːlədʒaɪz/',cn:'道歉',gs:'word',tag:'日常口语',lv:'B1',ex:'I apologize for being late to the meeting again.',exCn:'我为再次开会迟到道歉。',tip:'apologize for + 事；apologize to + 人。'},
  {id:'p48',w:'supposed to',ph:'/səˈpoʊzd tuː/',cn:'应该；按理说',gs:'phrase',tag:'日常口语',lv:'B2',ex:"You're supposed to show your ID at the gate.",exCn:'进大门按理说要出示证件。',tip:'口语里常表示“本应该”。'},
  {id:'p49',w:'end up',ph:'/end ʌp/',cn:'最后变成；最终',gs:'phrase',tag:'日常口语',lv:'B2',ex:'We always end up ordering takeout on Fridays.',exCn:'我们周五最后总是点外卖。',tip:'end up doing 是非常口语的结构。'},
  {id:'p50',w:"I'm afraid",ph:'/aɪm əˈfreɪd/',cn:'恐怕；很遗憾',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'm afraid I can't make it tonight.",exCn:'恐怕我今晚去不了。',tip:'婉拒或说坏消息前的客气开场。'},
@@ -331,7 +333,7 @@ const WORDS = [
  {id:'p143',w:'confident',ph:'/ˈkɑːnfɪdənt/',cn:'自信的',gs:'word',tag:'日常口语',lv:'B1',ex:'She feels confident about the interview.',exCn:'她对面试很有信心。',tip:'be confident about/of + 事；名词是 confidence。'},
  {id:'p144',w:'patient',ph:'/ˈpeɪʃnt/',cn:'有耐心的；病人',gs:'word',tag:'日常口语',lv:'B1',ex:'Please be patient with new learners.',exCn:'请对初学者有耐心。',tip:'be patient with + 人；作名词是“病人”。'},
  {id:'p145',w:'curious',ph:'/ˈkjʊriəs/',cn:'好奇的',gs:'word',tag:'日常口语',lv:'B1',ex:'Kids are naturally curious about the world.',exCn:'孩子天生对世界充满好奇。',tip:'be curious about + 事；curious 不是“奇怪”。'},
- {id:'p146',w:'grateful',ph:'/ˈɡreɪtfl/',cn:'感激的',gs:'word',tag:'日常口语',lv:'B2',ex:"I'm grateful for your support.",exCn:'我很感激你的支持。',tip:'be grateful to 人 / for 事；比 thankful 稍正式。'},
+ {id:'p146',w:'grateful',ph:'/ˈɡreɪtfl/',cn:'感激的',gs:'word',tag:'日常口语',lv:'B2',ex:"I'm very grateful for your support during this difficult time.",exCn:'我非常感激你在这段困难时期的支持。',tip:'be grateful to 人 / for 事；比 thankful 稍正式。'},
  {id:'p147',w:'anxious',ph:'/ˈæŋkʃəs/',cn:'焦虑的；担心的',gs:'word',tag:'日常口语',lv:'B2',ex:'I always feel anxious before a big exam.',exCn:'大考前我总是很焦虑。',tip:'be anxious about + 事；也有“渴望”的意思。'},
  {id:'p148',w:'embarrassed',ph:'/ɪmˈbærəst/',cn:'尴尬的',gs:'word',tag:'日常口语',lv:'B2',ex:'I felt embarrassed when I forgot his name.',exCn:'我忘了他名字时觉得很尴尬。',tip:'人感到尴尬用 embarrassed；事物令人尴尬用 embarrassing。'},
  {id:'p149',w:'disappointed',ph:'/ˌdɪsəˈpɔɪntɪd/',cn:'失望的',gs:'word',tag:'日常口语',lv:'B1',ex:'She was disappointed with the test results.',exCn:'她对考试结果很失望。',tip:'be disappointed with/in 人/事；disappointing 是“令人失望的”。'},
@@ -363,13 +365,13 @@ const WORDS = [
  {id:'p175',w:'wake up',ph:'/weɪk ʌp/',cn:'醒来；叫醒',gs:'phrase',tag:'生活',lv:'B1',ex:'I wake up at seven every morning.',exCn:'我每天早上七点醒。',tip:'wake up 醒来；wake sb up 叫醒某人。'},
  {id:'p176',w:'speak up',ph:'/spiːk ʌp/',cn:'大声说；直言',gs:'phrase',tag:'日常口语',lv:'B2',ex:"Could you speak up? I can't hear you.",exCn:'你能大声点吗？我听不见。',tip:'speak up 说大声点；也指“大胆说出想法”。'},
  {id:'p177',w:'break up',ph:'/breɪk ʌp/',cn:'分手；解散',gs:'phrase',tag:'日常口语',lv:'B2',ex:'They decided to break up after three years.',exCn:'三年后他们决定分手。',tip:'break up with 人（分手）；会议/人群解散也用。'},
- {id:'p178',w:'cheer up',ph:'/tʃɪr ʌp/',cn:'振作起来；使高兴',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Cheer up—tomorrow will be better.',exCn:'振作起来，明天会更好。',tip:'cheer up 可用来鼓励；cheer sb up 让某人振作。'},
+ {id:'p178',w:'cheer up',ph:'/tʃɪr ʌp/',cn:'振作起来；使高兴',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Cheer up and smile, because tomorrow will be a better day.',exCn:'振作起来笑一笑，因为明天会更好。',tip:'cheer up 可用来鼓励；cheer sb up 让某人振作。'},
  {id:'p179',w:'clean up',ph:'/kliːn ʌp/',cn:'清理；打扫',gs:'phrase',tag:'生活',lv:'B1',ex:"Let's clean up the kitchen together.",exCn:'我们一起把厨房收拾干净吧。',tip:'clean up 收拾干净；clean out 清空。'},
  {id:'p180',w:'wrap up',ph:'/ræp ʌp/',cn:'收尾；包裹',gs:'phrase',tag:'职场',lv:'B2',ex:"Let's wrap up the meeting in ten minutes.",exCn:'我们十分钟内把会议收尾吧。',tip:'wrap up 收尾/结束；也指把东西包起来。'},
  {id:'p181',w:'solve',ph:'/sɑːlv/',cn:'解决；解答',gs:'word',tag:'日常口语',lv:'B1',ex:'We need to solve this problem together.',exCn:'我们需要一起解决这个问题。',tip:'solve a problem/mystery；名词 solution。'},
  {id:'p182',w:'cause',ph:'/kɔːz/',cn:'原因；导致',gs:'word',tag:'日常口语',lv:'B1',ex:'Heavy rain was the cause of the delay.',exCn:'大雨是延误的原因。',tip:'the cause of + 结果；cause sb to do（导致某人做）。'},
  {id:'p183',w:'affect',ph:'/əˈfekt/',cn:'影响；感动',gs:'word',tag:'日常口语',lv:'B2',ex:'Lack of sleep can affect your memory.',exCn:'睡眠不足会影响你的记忆力。',tip:'affect 是动词“影响”；名词 effect（have an effect on）。'},
- {id:'p184',w:'prevent',ph:'/prɪˈvent/',cn:'预防；阻止',gs:'word',tag:'生活',lv:'B2',ex:'Washing hands helps prevent disease.',exCn:'洗手有助于预防疾病。',tip:'prevent sb from doing（阻止某人做）；prevent sth。'},
+ {id:'p184',w:'prevent',ph:'/prɪˈvent/',cn:'预防；阻止',gs:'word',tag:'生活',lv:'B2',ex:'Washing your hands often can help prevent many common diseases.',exCn:'经常洗手有助于预防许多常见疾病。',tip:'prevent sb from doing（阻止某人做）；prevent sth。'},
  {id:'p185',w:'protect',ph:'/prəˈtekt/',cn:'保护；防护',gs:'word',tag:'生活',lv:'B1',ex:'We should protect our personal information online.',exCn:'我们在网上应该保护个人信息。',tip:'protect + 人/物 from/against 伤害。'},
  {id:'p186',w:'support',ph:'/səˈpɔːrt/',cn:'支持；支撑',gs:'word',tag:'职场',lv:'B1',ex:'My friends support my decision to study abroad.',exCn:'朋友们支持我出国留学的决定。',tip:'support sb in sth / support a plan；名词也是 support。'},
  {id:'p187',w:'encourage',ph:'/ɪnˈkɜːrɪdʒ/',cn:'鼓励；促进',gs:'word',tag:'日常口语',lv:'B1',ex:'Teachers should encourage students to ask questions.',exCn:'老师应该鼓励学生提问。',tip:'encourage sb to do sth；名词 encouragement。'},
@@ -465,7 +467,7 @@ const WORDS = [
  {id:'p277',w:'interpret',ph:'/ɪnˈtɜːrprɪt/',cn:'解释；口译',gs:'word',tag:'职场',lv:'B2',ex:"It's hard to interpret his silence.",exCn:'很难解读他的沉默。',tip:'interpret 解释/口译；名词 interpreter（口译员）。'},
  {id:'p278',w:'assume',ph:'/əˈsuːm/',cn:'假定；认为',gs:'word',tag:'日常口语',lv:'B2',ex:'I assume the meeting starts at nine.',exCn:'我猜会议九点开始。',tip:'assume + 从句；assume 是“假定”，不是“确定”。'},
  {id:'p279',w:'consume',ph:'/kənˈsuːm/',cn:'消耗；消费',gs:'word',tag:'生活',lv:'B2',ex:'This machine can consume a lot of energy.',exCn:'这台机器很耗能。',tip:'consume 消耗（时间/能量）；consumer 消费者。'},
- {id:'p280',w:'consequence',ph:'/ˈkɑːnsɪkwens/',cn:'结果；后果',gs:'word',tag:'学习',lv:'B2',ex:'Every choice has its consequence.',exCn:'每个选择都有其后果。',tip:'as a consequence = 结果；consequence of + 事。'},
+ {id:'p280',w:'consequence',ph:'/ˈkɑːnsɪkwens/',cn:'结果；后果',gs:'word',tag:'学习',lv:'B2',ex:'Every choice you make has a consequence for the future.',exCn:'你做的每个选择都会对未来产生后果。',tip:'as a consequence = 结果；consequence of + 事。'},
  {id:'p281',w:'circumstance',ph:'/ˈsɜːrkəmstæns/',cn:'情况；环境',gs:'word',tag:'职场',lv:'B2',ex:'Under these circumstances, we should wait.',exCn:'在这种情况下，我们应该等一等。',tip:'under/in the circumstances 在这种情况下；常用复数。'},
  {id:'p282',w:'phenomenon',ph:'/fəˈnɑːmɪnən/',cn:'现象',gs:'word',tag:'学习',lv:'B2',ex:'Online shopping is a global phenomenon.',exCn:'网购是一种全球现象。',tip:'复数 phenomena；口语里也指“奇人奇事”。'},
  {id:'p283',w:'strategy',ph:'/ˈstrætədʒi/',cn:'策略；战略',gs:'word',tag:'职场',lv:'B2',ex:'We need a better strategy to save time.',exCn:'我们需要一个更好的策略来省时间。',tip:'strategy for + 目标；形容词 strategic。'},
@@ -718,6 +720,10 @@ function dueList() {
     .sort((a, b) => st.learned[a.id].due - st.learned[b.id].due);
 }
 function dueCount() { return dueList().length; }
+function tomorrowDueCount() {
+  const t = dayNum() + 1;
+  return WORDS.filter(w => st.learned[w.id] && st.learned[w.id].due === t).length;
+}
 function newCount() { return Math.min(topN(), newList().length); }
 
 function touchDay() {
@@ -727,12 +733,17 @@ function touchDay() {
   else st.streak = 1;
   st.lastDay = t;
 }
-function grade(id, ok) {
+function grade(id, ok, isRetry) {
   touchDay();
   const L = st.learned[id] || { box: 0, right: 0, wrong: 0, first: dayNum() };
-  if (ok) { L.box = Math.min(INTERVALS.length - 1, (L.box || 0) + 1); L.right = (L.right || 0) + 1; }
+  if (ok) {
+    if (isRetry) L.box = 0;
+    else L.box = Math.min(INTERVALS.length - 1, (L.box || 0) + 1);
+    L.right = (L.right || 0) + 1;
+  }
   else { L.box = 0; L.wrong = (L.wrong || 0) + 1; }
-  L.due = dayNum() + INTERVALS[L.box];
+  const t = dayNum();
+  L.due = (isRetry && ok) ? t : t + INTERVALS[L.box];
   st.learned[id] = L;
   st.answered = (st.answered || 0) + 1;
   if (ok) st.correct = (st.correct || 0) + 1;
@@ -823,11 +834,10 @@ function answer(opt) {
     session.combo = 0;                 // 答错，连击归零
   }
   if (session.mode !== 'test') {
-    grade(cur.q.word.id, cur.ok);
-    if (!cur.ok) {
-      const item = session.queue[session.idx];
-      if (!item.retried) session.queue.push({ id: item.id, retried: true });
-    }
+    const item = session.queue[session.idx];
+    const isRetry = !!(item && item.retried);
+    grade(cur.q.word.id, cur.ok, isRetry);
+    if (!cur.ok && !isRetry) session.queue.push({ id: item.id, retried: true });
   }
   render();
   if (praise) {
@@ -1007,8 +1017,9 @@ function viewReview() {
       '<div class="list card">' + due.slice(0, 30).map(w => '<div class="wrow"><span class="w">' + esc(w.w) + '</span><span class="cn">' + esc(w.cn) + '</span></div>').join('') + '</div>' +
       '<button class="btn primary big" onclick="startSession(\'review\')">开始复习</button>';
   } else {
+    const tmrw = tomorrowDueCount();
     body = '<div class="empty card"><div class="empty-ico">🌿</div><h2>今天没有要复习的词</h2>' +
-      '<p>先去学几个新词吧。学过的词会按遗忘曲线（0/1/2/4/7/15/30 天）自动回来找你。</p>' +
+      '<p>先去学几个新词吧。学过的词会按遗忘曲线（0/1/2/4/7/15/30 天）自动回来找你。' + (tmrw ? '明天有 ' + tmrw + ' 个词到期复习。' : '') + '</p>' +
       '<button class="btn primary" onclick="go(\'#home\')">去今日学习</button></div>';
   }
   return '<header class="top"><div><div class="brand">复习</div><div class="brand-sub">SPACED REPETITION</div></div></header>' +
@@ -1034,7 +1045,7 @@ function viewMe() {
       '</section>' +
       '<section class="card pad"><div class="tipcard-t">设置</div>' +
         '<div class="setrow"><span>每天新词数</span><div class="seg">' + TOP_OPTIONS.map(n => '<button class="seg-btn' + (topN() === n ? ' on' : '') + '" onclick="setTopN(' + n + ')">' + n + ' 个</button>').join('') + '</div></div>' +
-        '<div class="setrow"><span>发音</span><button class="linkbtn" onclick="sayEl(this)" data-say="Hello! This is your ten-word app.">🔊 试听</button></div>' +
+        '<div class="setrow"><span>发音试听<small class="set-sub">测试系统英语语音</small></span><button class="linkbtn" onclick="sayEl(this)" data-say="Hello! This app helps you learn ten words a day.">🔊 试听</button></div>' +
         '<div class="setrow"><span>词库</span><b>' + WORDS.length + ' 词（50 种子 + ' + (WORDS.length - 50) + ' 扩展）</b></div>' +
         '<button class="btn ghost danger" onclick="resetAll()">清空学习记录</button>' +
       '</section>' +

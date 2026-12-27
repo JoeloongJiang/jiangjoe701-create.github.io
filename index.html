@@ -1,0 +1,1146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f0">
+<title>十词 · 每天十个高频词</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{
+  --paper:#faf7f0; --ink:#17241d; --muted:#6f7d74; --green:#1f6f4a; --green-d:#154d34;
+  --orange:#ff8a3d; --soft:#e9f1ea; --line:#e3ddcf; --card:#ffffff;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"MiSans","HarmonyOS Sans SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased}
+#app{position:relative;max-width:440px;min-height:100vh;margin:0 auto;background:var(--paper);
+  padding-bottom:calc(86px + env(safe-area-inset-bottom));box-shadow:0 0 40px rgba(23,36,29,.08)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 22px 6px}
+.brand{font-size:26px;font-weight:900;letter-spacing:2px;color:var(--green)}
+.brand-sub{font-size:10px;letter-spacing:2.4px;color:var(--muted);margin-top:2px}
+.streak{background:#fff3e6;color:#c25a12;font-weight:800;font-size:14px;padding:8px 14px;border-radius:99px;border:1px solid #ffd8b5}
+.wrap{padding:10px 22px 30px}
+.hello{margin:10px 0 4px;color:var(--muted);font-size:14px}
+.h1{margin:0 0 18px;font-size:30px;line-height:1.25;letter-spacing:-.5px;font-weight:900}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 6px 20px rgba(23,36,29,.05)}
+.today{padding:22px}
+.today-row{display:flex;align-items:center;justify-content:space-around;padding:6px 0 18px}
+.today-num{display:flex;flex-direction:column;align-items:center;gap:2px}
+.today-num b{font-size:52px;font-weight:900;line-height:1;color:var(--green)}
+.today-num span{font-size:13px;color:var(--muted)}
+.today-div{width:1px;height:46px;background:var(--line)}
+.btn{border:0;border-radius:16px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;padding:12px 18px;transition:transform .08s}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--green);color:#fff;box-shadow:0 8px 18px rgba(31,111,74,.28)}
+.btn.primary:disabled{background:#b9c6bd;box-shadow:none}
+.btn.big{width:100%;padding:17px 18px;font-size:17px;border-radius:18px}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn.danger{color:#b8403c;width:100%;margin-top:10px}
+.today-links{display:flex;justify-content:center;gap:18px;margin-top:12px}
+.linkbtn{background:none;border:0;font:inherit;font-size:13px;color:var(--green);font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.stats{display:flex;gap:10px;margin:16px 0}
+.stat{flex:1;background:var(--soft);border-radius:18px;padding:14px 8px;text-align:center}
+.stat b{display:block;font-size:24px;font-weight:900;color:var(--green-d)}
+.stat span{font-size:12px;color:var(--muted)}
+.tipcard{background:#fff8ec;border:1px dashed #ecd7b4;border-radius:20px;padding:16px 18px;margin-top:6px}
+.tipcard-t{font-weight:900;font-size:15px;margin-bottom:6px}
+.tipcard p{margin:0;font-size:13px;line-height:1.7;color:#6c5a3d}
+.pad{margin-bottom:14px}
+.mut{color:var(--muted);font-size:13px;margin:4px 0 12px;line-height:1.6}
+.list{padding:4px 16px;margin-bottom:16px}
+.wrow{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+.wrow:last-child{border-bottom:0}
+.wrow .w{font-weight:800}
+.wrow .cn{color:var(--muted);font-size:13px;text-align:right}
+.empty{text-align:center;padding:36px 20px}
+.empty-ico{font-size:44px}
+.empty h2{margin:10px 0 6px;font-size:20px}
+.empty p{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 18px}
+.boxes{display:flex;gap:6px}
+.box{flex:1;background:var(--soft);border-radius:12px;padding:10px 2px;text-align:center}
+.box b{display:block;font-size:17px;font-weight:900;color:var(--green-d)}
+.box span{font-size:10px;color:var(--muted)}
+.setrow{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px;gap:10px}
+.setrow:last-of-type{border-bottom:0}
+.setrow b{font-weight:700;color:var(--muted);font-size:13px;text-align:right}
+.seg{display:flex;gap:6px}
+.seg-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer}
+.seg-btn.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 10px rgba(31,111,74,.25)}
+.backup-row{display:flex;gap:10px;margin-top:4px}
+.backup-row .btn{flex:1;padding:12px 8px;font-size:14px}
+.foot{font-size:12px;color:var(--muted);line-height:1.7;text-align:center;margin:16px 6px}
+/* session */
+.session{min-height:100vh;display:flex;flex-direction:column;padding:0 20px 40px}
+.s-top{display:flex;align-items:center;gap:12px;padding:20px 2px 8px}
+.s-close{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:15px;cursor:pointer;color:var(--muted)}
+.s-bar{flex:1;height:8px;border-radius:99px;background:#e6e0d2;overflow:hidden}
+.s-bar i{display:block;height:100%;background:var(--orange);border-radius:99px;transition:width .25s}
+.s-count{font-size:12px;color:var(--muted);font-weight:700;min-width:42px;text-align:right}
+.s-mode{display:flex;justify-content:space-between;align-items:center;min-height:26px;font-size:12px;letter-spacing:2px;color:var(--orange);font-weight:800;margin:14px 4px 10px}
+.combo{display:inline-flex;align-items:center;gap:3px;background:#fff3e6;border:1px solid #ffd8b5;color:#c25a12;border-radius:99px;padding:4px 11px;font-size:12px;font-weight:900;letter-spacing:0;animation:comboIn .35s cubic-bezier(.34,1.56,.64,1)}
+@keyframes comboIn{0%{transform:scale(.55);opacity:.2}60%{transform:scale(1.18)}100%{transform:scale(1);opacity:1}}
+.q-card{background:#fff;border:1px solid var(--line);border-radius:24px;padding:26px 20px;min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 8px 22px rgba(23,36,29,.05)}
+.q-sub{font-size:12px;color:var(--muted);letter-spacing:1px;margin-bottom:8px}
+.q-text{font-size:22px;font-weight:800;line-height:1.45;word-break:break-word}
+.q-en .q-text{font-size:40px;font-weight:900;letter-spacing:-.5px;color:var(--green-d)}
+.speak{margin-top:12px;border:0;background:#eef5ef;color:var(--green);border-radius:99px;padding:9px 16px;font-family:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.opts{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.opt{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:15px 16px;font-family:inherit;font-size:16px;font-weight:600;text-align:left;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt:active{transform:scale(.99)}
+.opt.right{border-color:#2f9e6a;background:#eaf7ef;color:#17603f;font-weight:800}
+.opt.wrong{border-color:#e07a72;background:#fdf0ee;color:#b8403c}
+.opt.dim{opacity:.45}
+.fb{margin-top:16px;border-radius:22px;padding:18px;background:#fff;border:1px solid var(--line)}
+.fb.ok{border-color:#bfe3cd;background:#f4fbf6}
+.fb.no{border-color:#f0c7c2;background:#fff8f7}
+.fb-head{font-weight:900;font-size:16px;margin-bottom:12px}
+.fb.ok .fb-head{color:#1c7a50}
+.fb.no .fb-head{color:#b8403c}
+.wd-img{display:block;width:100%;aspect-ratio:16/10;height:auto;object-fit:cover;border-radius:16px;margin:0 0 12px;background:#f1ece0;border:1px solid var(--line)}
+.wd-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wd-w{font-size:24px;font-weight:900;color:var(--green-d)}
+.ph{font-size:13px;font-weight:500;color:var(--muted);margin-left:6px;font-family:Georgia,"Times New Roman",serif}
+.wd-top .speak{margin-top:0}
+.wd-cn{margin-top:4px;font-size:15px;font-weight:700}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--green);background:var(--soft);border-radius:99px;padding:2px 8px;margin-left:6px;vertical-align:middle}
+.wd-ex{display:flex;gap:8px;align-items:flex-start;margin-top:12px;font-size:14px;line-height:1.6}
+.wd-ex .speak{margin-top:0;flex:none;padding:6px 10px}
+.wd-ex i{color:var(--muted);font-style:normal}
+.wd-tip{margin-top:10px;font-size:13px;line-height:1.6;color:#6c5a3d;background:#fff8ec;border-radius:12px;padding:10px 12px}
+/* 跟读录音（只在本机处理，不上传） */
+.read-along{margin-top:12px;background:#f1f7f2;border:1px solid #cfe4d5;border-radius:16px;padding:12px 14px}
+.ra-title{font-size:13px;font-weight:900;color:var(--green-d);display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.ra-title span{font-size:11px;font-weight:600;color:var(--muted)}
+.ra-main,.ra-stop{width:100%;padding:11px 12px;font-size:14px;border-radius:12px}
+.ra-rec{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:#b8403c;margin-bottom:8px}
+.ra-dot{width:10px;height:10px;border-radius:50%;background:#e0554e;display:inline-block;animation:raPulse 1s infinite}
+@keyframes raPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.45}}
+.ra-msg{font-size:12px;line-height:1.7;color:#6c5a3d;margin-bottom:8px}
+.ra-listen{display:flex;gap:8px;margin-bottom:8px}
+.ra-btn{flex:1;padding:10px 8px;font-size:13px;border-radius:12px}
+.ra-self{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);flex-wrap:wrap}
+.ra-good,.ra-again{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;color:var(--ink);transition:transform .12s ease,background-color .18s ease,border-color .18s ease}
+.ra-good{border-color:#bfe3cd;color:#1c7a50}
+.ra-good:active,.ra-again:active{transform:scale(.95)}
+@media (hover:hover) and (pointer:fine){
+  .ra-good:hover{background:#eaf7ef;border-color:#8fcca9}
+  .ra-again:hover{background:#f4f1e8;border-color:#cfc8b8}
+}
+.ra-done{font-size:13px;font-weight:800;color:#1c7a50;margin-bottom:8px;line-height:1.6}
+.result{justify-content:center;align-items:center;text-align:center;padding-top:80px}
+.res-emoji{font-size:64px}
+.res-h{font-size:28px;margin:14px 0 6px}
+.res-p{color:var(--muted);margin:0 0 22px;font-size:14px}
+.res-combo{display:inline-block;margin:-8px 0 20px;font-size:14px;font-weight:900;color:#c25a12;background:#fff3e6;border:1px solid #ffd8b5;border-radius:99px;padding:5px 15px}
+.test-card{width:100%;background:#fff8ec;border:1px dashed #ecd7b4;border-radius:18px;padding:14px 16px;margin:0 0 20px;text-align:left}
+.test-tips{font-size:13px;line-height:1.7;color:#6c5a3d}
+.test-card .btn{width:100%}
+.test-ok{margin-top:10px;font-size:13px;font-weight:800;color:var(--green)}
+/* combo 弹层特效 */
+.combo-banner{position:fixed;left:50%;top:36%;transform:translate(-50%,-50%);z-index:99;pointer-events:none;text-align:center;animation:cbPop 1.25s cubic-bezier(.22,1,.36,1) forwards}
+.cb-text{font:900 clamp(40px,14vw,66px)/1 "Arial Black",Impact,"Segoe UI",sans-serif;color:#ff8a3d;-webkit-text-stroke:2.5px #fff;text-shadow:0 6px 0 rgba(31,111,74,.22),0 0 34px rgba(255,138,61,.65);letter-spacing:.5px;white-space:nowrap}
+.cb-sub{margin-top:8px;display:inline-block;background:#fff;border:1px solid #ffd8b5;color:#1f6f4a;font-size:16px;font-weight:900;border-radius:99px;padding:4px 14px;box-shadow:0 6px 18px rgba(23,36,29,.12)}
+@keyframes cbPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.45) rotate(-5deg)}18%{opacity:1;transform:translate(-50%,-50%) scale(1.12) rotate(2deg)}30%{transform:translate(-50%,-50%) scale(1) rotate(0)}72%{opacity:1}100%{opacity:0;transform:translate(-50%,-64%) scale(1)}}
+.res-stats{display:flex;gap:10px;width:100%;margin-bottom:24px}
+.res-stats>div{flex:1;background:var(--soft);border-radius:16px;padding:14px 6px}
+.res-stats b{display:block;font-size:24px;font-weight:900;color:var(--green-d)}
+.res-stats span{font-size:12px;color:var(--muted)}
+/* ===== 全局交互反馈：悬停 / 按下 / 聚焦 ===== */
+button{cursor:pointer}
+button:disabled{cursor:default}
+.btn,.opt,.linkbtn,.speak,.s-close,.tabbar button,.tabbar button .ico,.seg-btn{transition:transform .12s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,filter .18s ease,opacity .18s ease}
+.btn:active:not(:disabled),.opt:active:not(:disabled),.speak:active,.s-close:active{transform:scale(.96)}
+.linkbtn:active{transform:scale(.95)}
+.seg-btn:active{transform:scale(.94)}
+.tabbar button:active{transform:scale(.93)}
+button:focus-visible{outline:3px solid rgba(255,138,61,.55);outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .btn.primary:not(:disabled):hover{filter:brightness(1.07);transform:translateY(-1px);box-shadow:0 12px 24px rgba(31,111,74,.34)}
+  .btn.ghost:not(:disabled):hover{background:#f4f1e8;border-color:#cfc8b8;transform:translateY(-1px)}
+  .btn.danger:hover{background:#fdf0ee;border-color:#f0c7c2}
+  .opt:not(:disabled):hover{border-color:var(--green);background:#f3faf5;transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,111,74,.14)}
+  .linkbtn:hover{background:rgba(31,111,74,.09);border-radius:10px;color:var(--green-d)}
+  .seg-btn:not(.on):hover{border-color:var(--green);color:var(--green);background:#f3faf5}
+  .speak:hover{background:#dcecdf;transform:translateY(-1px)}
+  .s-close:hover{background:#f4f1e8;border-color:#cfc8b8;color:var(--ink);transform:scale(1.06)}
+  .tabbar button:hover{color:var(--green);background:rgba(31,111,74,.06)}
+  .tabbar button:hover .ico{filter:none;opacity:1;transform:scale(1.12)}
+}
+/* tabbar */
+.tabbar{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:440px;display:flex;background:rgba(250,247,240,.95);backdrop-filter:blur(12px);border-top:1px solid var(--line);z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.tabbar button{position:relative;flex:1;border:0;background:none;font-family:inherit;font-size:11px;font-weight:700;color:#9aa69e;padding:9px 0 8px;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.tabbar button .ico{font-size:19px;line-height:1.1;filter:grayscale(1);opacity:.65}
+.tabbar button.on{color:var(--green)}
+.tabbar button.on .ico{filter:none;opacity:1}
+.badge{position:absolute;top:5px;left:calc(50% + 6px);background:var(--orange);color:#fff;font-style:normal;font-size:10px;font-weight:800;min-width:17px;height:17px;line-height:17px;border-radius:99px;padding:0 4px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ============================================================
+   1) 词库：300 个高频词（p01–p300 已齐）
+   字段：id / w 词 / ph 音标 / cn 中文 / gs 类型 / tag 分类 / lv 等级 / ex 例句 / exCn 例句翻译 / tip 用法提示
+   ============================================================ */
+const WORDS = [
+ {id:'p01',w:'figure out',ph:'/ˈfɪɡjər aʊt/',cn:'弄明白；想出',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I can't figure out why the app won't open.",exCn:'我弄不明白这个 App 为什么打不开。',tip:'比 understand 更口语，带“费点劲才想出来”的感觉。'},
+ {id:'p02',w:'run into',ph:'/rʌn ˈɪntuː/',cn:'偶遇；撞上',gs:'phrase',tag:'日常口语',lv:'B1',ex:'I always run into old friends at that coffee shop.',exCn:'我总在那家咖啡店偶遇老朋友。',tip:'偶遇某人、碰上麻烦都能用。'},
+ {id:'p03',w:'catch up',ph:'/kætʃ ʌp/',cn:'叙旧；赶上',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Let's grab coffee and catch up sometime.",exCn:'改天一起喝杯咖啡叙叙旧。',tip:'朋友好久不见，用 catch up 最自然。'},
+ {id:'p04',w:'take off',ph:'/teɪk ɔːf/',cn:'请假；起飞',gs:'phrase',tag:'职场',lv:'B1',ex:"I'll take off Friday to visit my parents.",exCn:'我周五要请假去看我爸妈。',tip:'请假说 take + 时间 + off，别说 ask a holiday。'},
+ {id:'p05',w:'look forward to',ph:'/lʊk ˈfɔːrwərd tuː/',cn:'期待',gs:'phrase',tag:'职场',lv:'B1',ex:'I look forward to hearing from you.',exCn:'我期待收到你的回复。',tip:'to 是介词，后面接名词或 doing。'},
+ {id:'p06',w:'put off',ph:'/pʊt ɔːf/',cn:'推迟',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't put off the dentist appointment again.",exCn:'别再推迟牙医预约了。',tip:'和 postpone 同义，口语更常用。'},
+ {id:'p07',w:'come up with',ph:'/kʌm ʌp wɪð/',cn:'想出（主意、办法）',gs:'phrase',tag:'职场',lv:'B2',ex:'We need to come up with a better plan by Friday.',exCn:'我们得在周五前想出一个更好的方案。',tip:'宾语是主意、办法、名字这类“想出来的东西”。'},
+ {id:'p08',w:'get used to',ph:'/ɡet juːst tuː/',cn:'逐渐习惯',gs:'phrase',tag:'日常口语',lv:'B1',ex:'It takes time to get used to a new routine.',exCn:'适应新的作息需要时间。',tip:'to 后面接名词或 doing；be used to 强调状态。'},
+ {id:'p09',w:'give up',ph:'/ɡɪv ʌp/',cn:'放弃',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't give up just because it's hard.",exCn:'别因为难就放弃。',tip:'give up doing 表示放弃做某事。'},
+ {id:'p10',w:'hang out',ph:'/hæŋ aʊt/',cn:'闲逛；一起玩',gs:'phrase',tag:'日常口语',lv:'B1',ex:'We usually hang out at the park on weekends.',exCn:'我们周末通常去公园玩。',tip:'朋友之间“一起待着”就说 hang out。'},
+ {id:'p11',w:'show up',ph:'/ʃoʊ ʌp/',cn:'出现；露面',gs:'phrase',tag:'日常口语',lv:'B1',ex:"He didn't show up until ten o'clock.",exCn:'他直到十点才露面。',tip:'口语里比 appear 更常用。'},
+ {id:'p12',w:'call off',ph:'/kɔːl ɔːf/',cn:'取消',gs:'phrase',tag:'职场',lv:'B1',ex:'We had to call off the picnic because of the rain.',exCn:'因为下雨，我们只好取消野餐。',tip:'和 cancel 同义，多用于活动、会议。'},
+ {id:'p13',w:'sign up',ph:'/saɪn ʌp/',cn:'报名；注册',gs:'phrase',tag:'学习',lv:'B1',ex:'I want to sign up for an English speaking class.',exCn:'我想报一个英语口语班。',tip:'sign up for + 课程、活动或服务。'},
+ {id:'p14',w:'turn down',ph:'/tɜːrn daʊn/',cn:'拒绝；调低',gs:'phrase',tag:'职场',lv:'B1',ex:"It's hard to turn down a free meal.",exCn:'白吃一顿很难拒绝。',tip:'拒绝人、调低音量都用它。'},
+ {id:'p15',w:'work out',ph:'/wɜːrk aʊt/',cn:'锻炼；顺利解决',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't worry, it'll work out.",exCn:'别担心，事情会顺利解决的。',tip:'健身说 work out；事情有好结果也用它。'},
+ {id:'p16',w:'deal with',ph:'/diːl wɪð/',cn:'处理；应对',gs:'phrase',tag:'职场',lv:'B1',ex:"I'll deal with the emails after lunch.",exCn:'午饭后我来处理这些邮件。',tip:'后面直接跟要处理的事或人。'},
+ {id:'p17',w:'point out',ph:'/pɔɪnt aʊt/',cn:'指出',gs:'phrase',tag:'职场',lv:'B1',ex:'Please point out any mistakes you find.',exCn:'发现任何错误请指出来。',tip:'point out + 事实、问题或错误。'},
+ {id:'p18',w:'keep in touch',ph:'/kiːp ɪn tʌtʃ/',cn:'保持联系',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Let's keep in touch after the course ends.",exCn:'课程结束后我们保持联系吧。',tip:'告别万能句：Let’s keep in touch。'},
+ {id:'p19',w:'on purpose',ph:'/ɑːn ˈpɜːrpəs/',cn:'故意地',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Sorry, I didn't do it on purpose.",exCn:'抱歉，我不是故意的。',tip:'否定句 I didn’t do it on purpose 超常用。'},
+ {id:'p20',w:'by accident',ph:'/baɪ ˈæksɪdənt/',cn:'不小心；偶然',gs:'phrase',tag:'日常口语',lv:'B1',ex:'I deleted the file by accident.',exCn:'我不小心把文件删了。',tip:'和 on purpose 正好相反。'},
+ {id:'p21',w:'as a matter of fact',ph:'/æz ə ˈmætər əv fækt/',cn:'事实上',gs:'phrase',tag:'日常口语',lv:'B2',ex:"As a matter of fact, I've never been there.",exCn:'事实上，我从没去过那里。',tip:'比 actually 稍正式，用来补充或纠正。'},
+ {id:'p22',w:'make sense',ph:'/meɪk sens/',cn:'讲得通；有道理',gs:'phrase',tag:'日常口语',lv:'B1',ex:"His explanation doesn't make sense to me.",exCn:'他的解释我听着没道理。',tip:'回应别人常说：That makes sense. 有道理。'},
+ {id:'p23',w:'take your time',ph:'/teɪk jɔːr taɪm/',cn:'慢慢来；不着急',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Take your time; there's no rush.",exCn:'慢慢来，不着急。',tip:'安慰对方别急时直接用。'},
+ {id:'p24',w:'no wonder',ph:'/noʊ ˈwʌndər/',cn:'难怪',gs:'phrase',tag:'日常口语',lv:'B1',ex:"No wonder you're tired—you've been working all day.",exCn:'难怪你累，你干了一整天了。',tip:'常见结构：No wonder + 句子。'},
+ {id:'p25',w:'never mind',ph:'/ˈnevər maɪnd/',cn:'没关系；算了',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Never mind, I'll do it myself.",exCn:'算了，我自己来。',tip:'别人道歉、或你不想继续说时都能用。'},
+ {id:'p26',w:'it depends',ph:'/ɪt dɪˈpendz/',cn:'看情况',gs:'phrase',tag:'日常口语',lv:'B1',ex:'"Are you going?" "It depends."',exCn:'“你去吗？”“看情况。”',tip:'不想把话说死时的万能回答。'},
+ {id:'p27',w:'take a rain check',ph:'/teɪk ə reɪn tʃek/',cn:'改天；下次再说',gs:'phrase',tag:'日常口语',lv:'B2',ex:'Can I take a rain check on dinner tonight?',exCn:'今晚的晚饭能改天吗？',tip:'婉拒邀约的地道说法。'},
+ {id:'p28',w:'in the long run',ph:'/ɪn ðə lɔːŋ rʌn/',cn:'从长远看',gs:'phrase',tag:'职场',lv:'B2',ex:'In the long run, saving is easier than earning more.',exCn:'长远看，省钱比多赚容易。',tip:'和 in the long term 同义，常放句首。'},
+ {id:'p29',w:'appreciate',ph:'/əˈpriːʃieɪt/',cn:'感激；欣赏',gs:'word',tag:'职场',lv:'B2',ex:'I really appreciate your help.',exCn:'非常感谢你的帮助。',tip:'比 thank you 更正式，邮件里常用。'},
+ {id:'p30',w:'recommend',ph:'/ˌrekəˈmend/',cn:'推荐',gs:'word',tag:'日常口语',lv:'B1',ex:'Can you recommend a good podcast?',exCn:'你能推荐一个好播客吗？',tip:'recommend + 名词，或 recommend doing。'},
+ {id:'p31',w:'convenient',ph:'/kənˈviːniənt/',cn:'方便的',gs:'word',tag:'职场',lv:'B1',ex:'Would Friday evening be convenient for you?',exCn:'周五晚上你方便吗？',tip:'主语别用“人”，说 for you 更自然。'},
+ {id:'p32',w:'available',ph:'/əˈveɪləbl/',cn:'有空的；可用的',gs:'word',tag:'职场',lv:'B2',ex:'Are you available for a quick call?',exCn:'你有空快速通个电话吗？',tip:'比 free 更礼貌、更职场。'},
+ {id:'p33',w:'schedule',ph:'/ˈskedʒuːl/',cn:'日程；安排',gs:'word',tag:'职场',lv:'B1',ex:"Let's check the schedule before booking.",exCn:'订之前我们先看下日程。',tip:'美音读 /ˈskedʒuːl/，英音读 /ˈʃedjuːl/。'},
+ {id:'p34',w:'deadline',ph:'/ˈdedlaɪn/',cn:'截止时间',gs:'word',tag:'职场',lv:'B1',ex:'The deadline is Friday at noon.',exCn:'截止时间是周五中午。',tip:'meet / miss a deadline：赶上、错过截止。'},
+ {id:'p35',w:'budget',ph:'/ˈbʌdʒɪt/',cn:'预算',gs:'word',tag:'生活',lv:'B1',ex:"We're on a tight budget this month.",exCn:'我们这个月预算很紧。',tip:'on a tight budget 预算紧，很好用。'},
+ {id:'p36',w:'refund',ph:'/ˈriːfʌnd/',cn:'退款',gs:'word',tag:'生活',lv:'B1',ex:"I'd like to ask for a refund.",exCn:'我想申请退款。',tip:'名词重音在前；动词 refund 重音在后。'},
+ {id:'p37',w:'receipt',ph:'/rɪˈsiːt/',cn:'收据',gs:'word',tag:'生活',lv:'B1',ex:'Keep the receipt in case you need to return it.',exCn:'留着收据，万一要退货。',tip:'p 不发音，别读成 “re-seep”。'},
+ {id:'p38',w:'reservation',ph:'/ˌrezərˈveɪʃn/',cn:'预订',gs:'word',tag:'出行',lv:'B1',ex:'I have a reservation for two at seven.',exCn:'我订了七点两个人的位子。',tip:'餐厅订位常说 make a reservation。'},
+ {id:'p39',w:'allergy',ph:'/ˈælərdʒi/',cn:'过敏',gs:'word',tag:'出行',lv:'B2',ex:'I have a nut allergy.',exCn:'我对坚果过敏。',tip:'对某物过敏：an allergy to nuts。'},
+ {id:'p40',w:'symptom',ph:'/ˈsɪmptəm/',cn:'症状',gs:'word',tag:'生活',lv:'B2',ex:'What symptoms do you have?',exCn:'你有什么症状？',tip:'看病第一句常是它。'},
+ {id:'p41',w:'prescription',ph:'/prɪˈskrɪpʃn/',cn:'处方',gs:'word',tag:'生活',lv:'B2',ex:'You need a prescription for this medicine.',exCn:'这种药需要处方。',tip:'药房买处方药就找 prescription。'},
+ {id:'p42',w:'commute',ph:'/kəˈmjuːt/',cn:'通勤',gs:'word',tag:'出行',lv:'B2',ex:'My commute takes about forty minutes.',exCn:'我通勤要四十分钟。',tip:'名词是“通勤路”，动词是“通勤”。'},
+ {id:'p43',w:'landlord',ph:'/ˈlændlɔːrd/',cn:'房东',gs:'word',tag:'生活',lv:'B1',ex:'The landlord raised the rent again.',exCn:'房东又涨房租了。',tip:'女房东也可说 landlady。'},
+ {id:'p44',w:'deposit',ph:'/dɪˈpɑːzɪt/',cn:'押金；订金',gs:'word',tag:'生活',lv:'B2',ex:'How much is the deposit?',exCn:'押金是多少？',tip:'租房、订酒店都用得到。'},
+ {id:'p45',w:'bargain',ph:'/ˈbɑːrɡɪn/',cn:'划算的东西；讲价',gs:'word',tag:'生活',lv:'B2',ex:'This jacket was a real bargain.',exCn:'这件夹克真划算。',tip:'a real bargain = 真便宜、真划算。'},
+ {id:'p46',w:'complain',ph:'/kəmˈpleɪn/',cn:'投诉；抱怨',gs:'word',tag:'生活',lv:'B1',ex:"I'd like to complain about the noise.",exCn:'我想投诉噪音问题。',tip:'complain about 事；complain to 人。'},
+ {id:'p47',w:'apologize',ph:'/əˈpɑːlədʒaɪz/',cn:'道歉',gs:'word',tag:'日常口语',lv:'B1',ex:'I apologize for being late.',exCn:'抱歉我迟到了。',tip:'apologize for + 事；apologize to + 人。'},
+ {id:'p48',w:'supposed to',ph:'/səˈpoʊzd tuː/',cn:'应该；按理说',gs:'phrase',tag:'日常口语',lv:'B2',ex:"You're supposed to show your ID at the gate.",exCn:'进大门按理说要出示证件。',tip:'口语里常表示“本应该”。'},
+ {id:'p49',w:'end up',ph:'/end ʌp/',cn:'最后变成；最终',gs:'phrase',tag:'日常口语',lv:'B2',ex:'We always end up ordering takeout on Fridays.',exCn:'我们周五最后总是点外卖。',tip:'end up doing 是非常口语的结构。'},
+ {id:'p50',w:"I'm afraid",ph:'/aɪm əˈfreɪd/',cn:'恐怕；很遗憾',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'm afraid I can't make it tonight.",exCn:'恐怕我今晚去不了。',tip:'婉拒或说坏消息前的客气开场。'},
+ {id:'p51',w:'get along with',ph:'/ɡet əˈlɔːŋ wɪð/',cn:'和…相处融洽',gs:'phrase',tag:'日常口语',lv:'B1',ex:'I get along with my new roommate.',exCn:'我和新室友相处得很好。',tip:'get along with + 人；想说“相处得好”加 well：get along well with。'},
+ {id:'p52',w:'drop by',ph:'/drɑːp baɪ/',cn:'顺路拜访',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'll drop by your office after lunch.",exCn:'午饭后我顺路去你办公室一趟。',tip:'顺路、短暂拜访，比 visit 更随口；后面直接跟地点或人。'},
+ {id:'p53',w:'check out',ph:'/tʃek aʊt/',cn:'查看；结账退房',gs:'phrase',tag:'出行',lv:'B1',ex:'We need to check out before noon.',exCn:'我们需要在中午前退房。',tip:'结账退房；口语里也常说“看看这个”：Check out this view!'},
+ {id:'p54',w:'pick up',ph:'/pɪk ʌp/',cn:'接（人）；顺路买',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Can you pick up the kids after school?',exCn:'放学后你能去接孩子吗？',tip:'开车接人、顺路买东西都能用；pick up 还有“学会（语言）”的意思。'},
+ {id:'p55',w:'turn out',ph:'/tɜːrn aʊt/',cn:'结果是；原来是',gs:'phrase',tag:'日常口语',lv:'B1',ex:'It may turn out to be easier than you think.',exCn:'结果可能比你想的容易。',tip:'结果“居然是…”，常跟 to be 或 that 从句。'},
+ {id:'p56',w:'run out of',ph:'/rʌn aʊt əv/',cn:'用完；耗尽',gs:'phrase',tag:'生活',lv:'B1',ex:"We've run out of milk again.",exCn:'我们的牛奶又喝完了。',tip:'run out of + 东西；东西用完了。'},
+ {id:'p57',w:'look up',ph:'/lʊk ʌp/',cn:'查阅；查找',gs:'phrase',tag:'学习',lv:'B1',ex:'I often look up new words in this dictionary.',exCn:'我常在这本词典里查新词。',tip:'look up + 单词/信息；查人也可以说 look someone up。'},
+ {id:'p58',w:'take care of',ph:'/teɪk ker əv/',cn:'照顾；处理',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Can you take care of my cat this weekend?',exCn:'这个周末你能帮我照顾我的猫吗？',tip:'take care of + 人/宠物/事情，口语里比 look after 更常用。'},
+ {id:'p59',w:'set up',ph:'/set ʌp/',cn:'设置；安排',gs:'phrase',tag:'生活',lv:'B1',ex:"Let's set up the new printer together.",exCn:'我们一起把新打印机设置好吧。',tip:'set up + 设备/会议/账号，指把东西准备到能用。'},
+ {id:'p60',w:'break down',ph:'/breɪk daʊn/',cn:'出故障；情绪崩溃',gs:'phrase',tag:'生活',lv:'B1',ex:'Cars can break down at the worst time.',exCn:'汽车偏偏在最糟糕的时候出故障。',tip:'机器“坏了”、人“情绪崩溃”都能说 break down。'},
+ {id:'p61',w:'give in',ph:'/ɡɪv ɪn/',cn:'让步；屈服',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't give in just because they ask again.",exCn:'别因为他们再求一次就让步。',tip:'give in to + 人/要求；别和 give up（放弃）混了。'},
+ {id:'p62',w:'carry on',ph:'/ˈkæri ɑːn/',cn:'继续',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Please carry on with your work.',exCn:'请继续你的工作。',tip:'carry on (with sth / doing sth) = keep going，更口语。'},
+ {id:'p63',w:'hold on',ph:'/hoʊld ɑːn/',cn:'稍等；坚持住',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Hold on, I need to check my calendar.',exCn:'稍等，我得查一下日历。',tip:'电话里“别挂”也用 hold on；比 wait a moment 自然。'},
+ {id:'p64',w:'hang up',ph:'/hæŋ ʌp/',cn:'挂断电话',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Please hang up and try again later.',exCn:'请挂断，稍后再拨。',tip:'挂电话；反义是 pick up（接电话）。'},
+ {id:'p65',w:'call back',ph:'/kɔːl bæk/',cn:'回电话',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'll call back after the meeting.",exCn:'我开完会再回电话。',tip:'call sb back 或 call back later。'},
+ {id:'p66',w:'get back to',ph:'/ɡet bæk tuː/',cn:'回复（某人）',gs:'phrase',tag:'职场',lv:'B1',ex:"I'll get back to you before Friday.",exCn:'周五前我会回复你。',tip:'get back to + 人 = 回头回复你，邮件、消息里超常用。'},
+ {id:'p67',w:'look into',ph:'/lʊk ˈɪntuː/',cn:'调查；了解',gs:'phrase',tag:'职场',lv:'B2',ex:'We will look into the problem right away.',exCn:'我们会马上调查这个问题。',tip:'look into + 问题/事件，比 check 更正式一点。'},
+ {id:'p68',w:'go over',ph:'/ɡoʊ ˈoʊvər/',cn:'检查；复习',gs:'phrase',tag:'学习',lv:'B1',ex:"Let's go over the notes before the exam.",exCn:'考前我们把笔记再过一遍。',tip:'把材料从头看一遍、复习一遍。'},
+ {id:'p69',w:'go through',ph:'/ɡoʊ θruː/',cn:'经历；翻找',gs:'phrase',tag:'日常口语',lv:'B1',ex:'I need to go through these old boxes.',exCn:'我得把这些旧箱子翻一遍。',tip:'翻箱倒柜找东西用 go through；也有“经历（难事）”的意思。'},
+ {id:'p70',w:'go ahead',ph:'/ɡoʊ əˈhed/',cn:'开始吧；请便',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Go ahead and open the window.',exCn:'请便，把窗户打开吧。',tip:'同意对方做某事，或请对方先走、先说。'},
+ {id:'p71',w:'come across',ph:'/kʌm əˈkrɔːs/',cn:'偶然遇见；给人…印象',gs:'phrase',tag:'日常口语',lv:'B2',ex:'You might come across some useful ideas.',exCn:'你可能会偶然发现一些有用的点子。',tip:'偶然遇到人或物；也有“给人…印象”的用法。'},
+ {id:'p72',w:'get over',ph:'/ɡet ˈoʊvər/',cn:'克服；从…恢复',gs:'phrase',tag:'日常口语',lv:'B2',ex:'It took her a week to get over the flu.',exCn:'她花了一周才从流感中恢复过来。',tip:'get over + 病/失恋/困难，指好起来、走出来。'},
+ {id:'p73',w:'get rid of',ph:'/ɡet rɪd əv/',cn:'摆脱；扔掉',gs:'phrase',tag:'日常口语',lv:'B1',ex:"It's time to get rid of these old shoes.",exCn:'是时候把这些旧鞋扔掉了。',tip:'get rid of + 不想要的东西或人。'},
+ {id:'p74',w:'take part in',ph:'/teɪk pɑːrt ɪn/',cn:'参加',gs:'phrase',tag:'日常口语',lv:'B1',ex:'I want to take part in the weekend hike.',exCn:'我想参加周末的徒步活动。',tip:'take part in + 活动/比赛，比 join 更强调参与其中。'},
+ {id:'p75',w:'take place',ph:'/teɪk pleɪs/',cn:'发生；举行',gs:'phrase',tag:'职场',lv:'B1',ex:'The meeting will take place on Friday.',exCn:'会议将在周五举行。',tip:'take place 后面不能直接接宾语；事件作主语。'},
+ {id:'p76',w:'make up',ph:'/meɪk ʌp/',cn:'编造；弥补',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't make up excuses for being late.",exCn:'别为迟到编借口。',tip:'make up an excuse/story（编造）；make up for（弥补）。'},
+ {id:'p77',w:'hold back',ph:'/hoʊld bæk/',cn:'忍住；阻挡',gs:'phrase',tag:'日常口语',lv:'B2',ex:'She could not hold back her tears.',exCn:'她忍不住流下了眼泪。',tip:'hold back tears/anger 忍住眼泪、怒火；也能表示“挡着不让走”。'},
+ {id:'p78',w:'fall behind',ph:'/fɔːl bɪˈhaɪnd/',cn:'落后；跟不上',gs:'phrase',tag:'学习',lv:'B1',ex:'If you miss class, you may fall behind.',exCn:'如果你缺课，可能会跟不上。',tip:'fall behind (sb / in sth) 落后于人或进度。'},
+ {id:'p79',w:'keep up with',ph:'/kiːp ʌp wɪð/',cn:'跟上；保持同步',gs:'phrase',tag:'学习',lv:'B1',ex:'I run every day to keep up with my friends.',exCn:'我每天跑步，为了能跟上朋友们。',tip:'keep up with + 人/进度/新闻，跟得上。'},
+ {id:'p80',w:'bring up',ph:'/brɪŋ ʌp/',cn:'提出；抚养',gs:'phrase',tag:'职场',lv:'B2',ex:'Feel free to bring up any questions at the meeting.',exCn:'会上有任何问题都可以提出来。',tip:'bring up a topic/question（提出）；bring up a child（养大孩子）。'},
+ {id:'p81',w:'achieve',ph:'/əˈtʃiːv/',cn:'实现；达到',gs:'word',tag:'职场',lv:'B1',ex:'She worked hard to achieve her goal.',exCn:'她努力工作实现了目标。',tip:'achieve a goal/dream/success；比 reach 更强调努力达成。'},
+ {id:'p82',w:'improve',ph:'/ɪmˈpruːv/',cn:'提高；改善',gs:'word',tag:'学习',lv:'B1',ex:'Reading every day will improve your English.',exCn:'每天阅读会提高你的英语。',tip:'improve + 技能/状况；也可说 improve on sth。'},
+ {id:'p83',w:'suggest',ph:'/səˈdʒest/',cn:'建议；暗示',gs:'word',tag:'日常口语',lv:'B1',ex:'I suggest taking a short break now.',exCn:'我建议现在短暂休息一下。',tip:'suggest doing sth；不能说 suggest sb to do。'},
+ {id:'p84',w:'consider',ph:'/kənˈsɪdər/',cn:'考虑；认为',gs:'word',tag:'职场',lv:'B1',ex:'We should consider all the options first.',exCn:'我们应该先考虑所有选择。',tip:'consider + doing / 名词；表示“考虑”时最常用。'},
+ {id:'p85',w:'avoid',ph:'/əˈvɔɪd/',cn:'避免；避开',gs:'word',tag:'生活',lv:'B1',ex:'Try to avoid the busy roads at rush hour.',exCn:'高峰期尽量避开拥堵的道路。',tip:'avoid + doing / 名词；不能说 avoid to do。'},
+ {id:'p86',w:'afford',ph:'/əˈfɔːrd/',cn:'负担得起',gs:'word',tag:'生活',lv:'B2',ex:"I can't afford a new phone right now.",exCn:'我现在负担不起一部新手机。',tip:"can't afford + 名词 / to do；常指钱或时间不够。"},
+ {id:'p87',w:'remind',ph:'/rɪˈmaɪnd/',cn:'提醒；使想起',gs:'word',tag:'日常口语',lv:'B1',ex:'Please remind me to call my mom tonight.',exCn:'请提醒我今晚给妈妈打电话。',tip:'remind sb to do / remind sb of sth。'},
+ {id:'p88',w:'realize',ph:'/ˈriːəlaɪz/',cn:'意识到；认识到',gs:'word',tag:'日常口语',lv:'B1',ex:"I didn't realize how late it was.",exCn:'我没意识到已经这么晚了。',tip:"realize + 从句 / 名词；口语里常说 I didn't realize…"},
+ {id:'p89',w:'expect',ph:'/ɪkˈspekt/',cn:'预料；期待',gs:'word',tag:'职场',lv:'B1',ex:'I expect the package to arrive tomorrow.',exCn:'我预计包裹明天到。',tip:'expect sb to do / expect + 从句；口语里常表示“以为会…”。'},
+ {id:'p90',w:'explain',ph:'/ɪkˈspleɪn/',cn:'解释；说明',gs:'word',tag:'学习',lv:'B1',ex:'Could you explain this rule again?',exCn:'你能再解释一遍这条规则吗？',tip:'explain sth to sb；不能说 explain sb sth。'},
+ {id:'p91',w:'describe',ph:'/dɪˈskraɪb/',cn:'描述；形容',gs:'word',tag:'日常口语',lv:'B1',ex:'Can you describe what the man was wearing?',exCn:'你能描述一下那个男人穿什么吗？',tip:'describe + 人/物/场景；describe sb as…（把某人描述成）。'},
+ {id:'p92',w:'imagine',ph:'/ɪˈmædʒɪn/',cn:'想象；设想',gs:'word',tag:'日常口语',lv:'B1',ex:'Imagine living by the sea for a year.',exCn:'想象一下在海边住一年。',tip:'imagine + doing / 从句；Imagine that! 表示“真没想到”。'},
+ {id:'p93',w:'relax',ph:'/rɪˈlæks/',cn:'放松；休息',gs:'word',tag:'生活',lv:'B1',ex:'I like to relax with a cup of tea after work.',exCn:'下班后我喜欢喝杯茶放松一下。',tip:'relax 是动词，relaxing 是形容词“令人放松的”。'},
+ {id:'p94',w:'prefer',ph:'/prɪˈfɜːr/',cn:'更喜欢',gs:'word',tag:'日常口语',lv:'B1',ex:'I prefer tea to coffee in the morning.',exCn:'早上我更喜欢喝茶而不是咖啡。',tip:'prefer A to B；prefer doing / prefer to do 都可以。'},
+ {id:'p95',w:'prepare',ph:'/prɪˈper/',cn:'准备；预备',gs:'word',tag:'生活',lv:'B1',ex:'We need to prepare for the interview tonight.',exCn:'今晚我们需要为面试做准备。',tip:'prepare for + 事；prepare to do；口语里常说 get ready for。'},
+ {id:'p96',w:'manage',ph:'/ˈmænɪdʒ/',cn:'管理；设法做到',gs:'word',tag:'职场',lv:'B1',ex:"Can you manage the project while I'm away?",exCn:'我出差期间你能管好这个项目吗？',tip:'manage a team/project（管理）；manage to do（设法做成）。'},
+ {id:'p97',w:'provide',ph:'/prəˈvaɪd/',cn:'提供；供应',gs:'word',tag:'职场',lv:'B2',ex:'The hotel will provide free breakfast.',exCn:'酒店会免费提供早餐。',tip:'provide sb with sth / provide sth for sb；正式邮件常用。'},
+ {id:'p98',w:'announce',ph:'/əˈnaʊns/',cn:'宣布；通知',gs:'word',tag:'职场',lv:'B2',ex:'They will announce the results tomorrow.',exCn:'他们明天会公布结果。',tip:'announce + 消息/结果；比 tell everyone 更正式。'},
+ {id:'p99',w:'hesitate',ph:'/ˈhezɪteɪt/',cn:'犹豫；顾虑',gs:'word',tag:'日常口语',lv:'B2',ex:"Don't hesitate to ask if you need help.",exCn:'如果需要帮助，尽管开口别犹豫。',tip:"hesitate to do；don't hesitate to do 常用来礼貌鼓励别人。"},
+ {id:'p100',w:'pay attention to',ph:'/peɪ əˈtenʃn tuː/',cn:'注意；留意',gs:'phrase',tag:'学习',lv:'B1',ex:'Please pay attention to the road signs.',exCn:'请注意路边的标志。',tip:'pay attention to + 名词/doing；to 是介词，别加动词原形。'},
+ {id:'p101',w:'put up with',ph:'/pʊt ʌp wɪð/',cn:'忍受；容忍',gs:'phrase',tag:'日常口语',lv:'B2',ex:"I can't put up with the noise any longer.",exCn:'我再也没法忍受这种噪音了。',tip:"put up with + 让人烦的人/事；口语常说 I can't put up with it。"},
+ {id:'p102',w:'look after',ph:'/lʊk ˈæftər/',cn:'照看；照料',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Can you look after my dog while I'm away?",exCn:'我出门期间你能帮我照看狗吗？',tip:'look after + 人/宠物；比 take care of 更口语。'},
+ {id:'p103',w:'get in touch',ph:'/ɡet ɪn tʌtʃ/',cn:'取得联系',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Get in touch if you need any help.',exCn:'如果需要任何帮助，请联系我。',tip:'get in touch with + 人；keep in touch 是“保持联系”。'},
+ {id:'p104',w:'in charge of',ph:'/ɪn tʃɑːrdʒ əv/',cn:'负责；掌管',gs:'phrase',tag:'职场',lv:'B1',ex:'She is in charge of the new project.',exCn:'她负责这个新项目。',tip:'in charge of + 事/团队；主语是人。'},
+ {id:'p105',w:'follow up',ph:'/ˈfɑːloʊ ʌp/',cn:'跟进；后续联系',gs:'phrase',tag:'职场',lv:'B2',ex:"I'll follow up with the client next week.",exCn:'我下周会跟进这位客户。',tip:'follow up with + 人 / on + 事，职场邮件高频。'},
+ {id:'p106',w:'touch base',ph:'/tʌtʃ beɪs/',cn:'简短沟通；碰个头',gs:'phrase',tag:'职场',lv:'B2',ex:"Let's touch base on Monday morning.",exCn:'我们周一早上碰一下、简短沟通吧。',tip:'touch base with + 人；比 have a meeting 更轻。'},
+ {id:'p107',w:'take over',ph:'/teɪk ˈoʊvər/',cn:'接管；接手',gs:'phrase',tag:'职场',lv:'B1',ex:'Who will take over the team next month?',exCn:'下个月谁来接手这个团队？',tip:'take over + 工作/公司；也可说 take over from 某人。'},
+ {id:'p108',w:'hand over',ph:'/hænd ˈoʊvər/',cn:'移交；交出',gs:'phrase',tag:'职场',lv:'B2',ex:'Please hand over the keys before you leave.',exCn:'离开前请把钥匙交出来。',tip:'hand over + 东西/工作 to 人。'},
+ {id:'p109',w:'turn in',ph:'/tɜːrn ɪn/',cn:'上交；提交',gs:'phrase',tag:'学习',lv:'B1',ex:'Turn in your report by Friday.',exCn:'周五前交上你的报告。',tip:'turn in homework/report；口语里也有“上床睡觉”。'},
+ {id:'p110',w:'hand out',ph:'/hænd aʊt/',cn:'分发',gs:'phrase',tag:'日常口语',lv:'B1',ex:'We will hand out the books at the door.',exCn:'我们会在门口分发这些书。',tip:'hand out + 东西 to 人；= give out。'},
+ {id:'p111',w:'turn into',ph:'/tɜːrn ˈɪntuː/',cn:'变成',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Small talks can turn into big arguments.',exCn:'小谈话可能变成大争吵。',tip:'turn into + 名词；强调变化的结果。'},
+ {id:'p112',w:'focus on',ph:'/ˈfoʊkəs ɑːn/',cn:'专注于',gs:'phrase',tag:'学习',lv:'B1',ex:"Let's focus on one problem at a time.",exCn:'我们一次专注解决一个问题吧。',tip:'focus on + 名词/doing；比 concentrate on 更口语。'},
+ {id:'p113',w:'depend on',ph:'/dɪˈpend ɑːn/',cn:'依靠；取决于',gs:'phrase',tag:'日常口语',lv:'B1',ex:'The answer may depend on the weather.',exCn:'答案可能要看天气。',tip:'depend on + 人/事；口语常说 It depends（看情况）。'},
+ {id:'p114',w:'in time',ph:'/ɪn taɪm/',cn:'及时',gs:'phrase',tag:'日常口语',lv:'B1',ex:'We got to the station just in time.',exCn:'我们刚好及时赶到车站。',tip:'in time 是“及时”；on time 是“准时”，别弄混。'},
+ {id:'p115',w:'on time',ph:'/ɑːn taɪm/',cn:'准时',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Please arrive on time for the interview.',exCn:'面试请准时到。',tip:'on time = 不早不晚；in time = 赶上了。'},
+ {id:'p116',w:'by the way',ph:'/baɪ ðə weɪ/',cn:'顺便说一下',gs:'phrase',tag:'日常口语',lv:'B1',ex:'By the way, I met your brother yesterday.',exCn:'顺便说一下，我昨天碰到你哥哥了。',tip:'突然想起补充一句时用，聊天缩写 BTW。'},
+ {id:'p117',w:'after all',ph:'/ˈæftər ɔːl/',cn:'毕竟；终究',gs:'phrase',tag:'日常口语',lv:'B2',ex:"Don't be too hard on him—he's a kid after all.",exCn:'别对他太严厉，他毕竟还是个孩子。',tip:'用来给出理由（毕竟），也可表示“结果还是”。'},
+ {id:'p118',w:'in advance',ph:'/ɪn ədˈvæns/',cn:'提前；预先',gs:'phrase',tag:'出行',lv:'B1',ex:'Please book the tickets in advance.',exCn:'请提前订票。',tip:'in advance = beforehand，常放在句末。'},
+ {id:'p119',w:'as soon as',ph:'/æz suːn æz/',cn:'一…就…',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'll call you as soon as I arrive.",exCn:'我一到就给你打电话。',tip:'as soon as 引导时间状语从句，讲将来时从句用一般现在时。'},
+ {id:'p120',w:'as long as',ph:'/æz lɔːŋ æz/',cn:'只要',gs:'phrase',tag:'日常口语',lv:'B1',ex:'You can borrow it as long as you return it on time.',exCn:'只要你按时还，就可以借走。',tip:'as long as = 只要（条件）；也有“和…一样久”。'},
+ {id:'p121',w:'take a break',ph:'/teɪk ə breɪk/',cn:'休息一下',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Let's take a break and grab some coffee.",exCn:'我们休息一下，去喝杯咖啡吧。',tip:'take a short break；break 在这里作名词。'},
+ {id:'p122',w:'take notes',ph:'/teɪk noʊts/',cn:'做笔记',gs:'phrase',tag:'学习',lv:'B1',ex:'It helps to take notes during the lecture.',exCn:'听讲座时做笔记很有帮助。',tip:'take notes 记笔记；write down 更强调“写下”。'},
+ {id:'p123',w:'make a difference',ph:'/meɪk ə ˈdɪfərəns/',cn:'产生影响；起作用',gs:'phrase',tag:'日常口语',lv:'B2',ex:'A small kindness can make a difference.',exCn:'一点小小的善意也能带来改变。',tip:'make a difference to + 人/事。'},
+ {id:'p124',w:'keep an eye on',ph:'/kiːp ən aɪ ɑːn/',cn:'留意；照看',gs:'phrase',tag:'日常口语',lv:'B2',ex:'Please keep an eye on my bag for a minute.',exCn:'请帮我留意一下包，就一分钟。',tip:'keep an eye on + 人/物；= watch carefully。'},
+ {id:'p125',w:'get ready for',ph:'/ɡet ˈredi fɔːr/',cn:'为…做好准备',gs:'phrase',tag:'生活',lv:'B1',ex:'We need to get ready for the trip tonight.',exCn:'今晚我们得为旅行做好准备。',tip:'get ready for + 名词；get ready to do。'},
+ {id:'p126',w:'feel like',ph:'/fiːl laɪk/',cn:'想要；感觉像',gs:'phrase',tag:'日常口语',lv:'B1',ex:'I feel like staying home tonight.',exCn:'今晚我想待在家里。',tip:'feel like doing sth（想做）；feel like + 名词（感觉像）。'},
+ {id:'p127',w:'come true',ph:'/kʌm truː/',cn:'实现（梦想）',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Dreams can come true if you keep trying.',exCn:'只要坚持努力，梦想就能实现。',tip:'主语通常是 dream / wish，不用人作主语。'},
+ {id:'p128',w:'fall asleep',ph:'/fɔːl əˈsliːp/',cn:'入睡',gs:'phrase',tag:'生活',lv:'B1',ex:'I usually fall asleep before eleven.',exCn:'我通常十一点前就睡着了。',tip:'fall asleep 强调“睡着的那一下”；be asleep 表状态。'},
+ {id:'p129',w:'stay up',ph:'/steɪ ʌp/',cn:'熬夜',gs:'phrase',tag:'生活',lv:'B1',ex:"Don't stay up too late before the exam.",exCn:'考试前别熬太晚。',tip:'stay up late 熬夜；stay up 也有“不睡觉等着”的意思。'},
+ {id:'p130',w:'calm down',ph:'/kɑːm daʊn/',cn:'冷静下来',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Take a deep breath and calm down.',exCn:'深呼吸，冷静下来。',tip:'calm down 可用于自己冷静，也可让别人冷静。'},
+ {id:'p131',w:'require',ph:'/rɪˈkwaɪər/',cn:'需要；要求',gs:'word',tag:'职场',lv:'B2',ex:'Most jobs require good communication skills.',exCn:'大多数工作需要良好的沟通能力。',tip:'require + 名词/doing；比 need 更正式。'},
+ {id:'p132',w:'benefit',ph:'/ˈbenɪfɪt/',cn:'好处；受益',gs:'word',tag:'职场',lv:'B2',ex:'Regular exercise can benefit your health.',exCn:'经常锻炼有益健康。',tip:'benefit from（从…受益）；名词是“好处”。'},
+ {id:'p133',w:'issue',ph:'/ˈɪʃuː/',cn:'问题；议题',gs:'word',tag:'职场',lv:'B2',ex:'We need to solve this issue before lunch.',exCn:'午饭前我们得解决这个问题。',tip:'issue 比 problem 更中性，职场里很常用。'},
+ {id:'p134',w:'approach',ph:'/əˈproʊtʃ/',cn:'方法；接近',gs:'word',tag:'职场',lv:'B2',ex:'We need a new approach to this problem.',exCn:'这个问题我们需要新的方法。',tip:'approach to + 名词/doing；动词是“走近”。'},
+ {id:'p135',w:'significant',ph:'/sɪɡˈnɪfɪkənt/',cn:'重要的；显著的',gs:'word',tag:'职场',lv:'B2',ex:'There has been a significant change in the plan.',exCn:'计划有了显著的变化。',tip:'比 important 更正式，常修饰 change/difference。'},
+ {id:'p136',w:'essential',ph:'/ɪˈsenʃl/',cn:'必不可少的；本质的',gs:'word',tag:'生活',lv:'B2',ex:'Water is essential for all living things.',exCn:'水对所有生物都必不可少。',tip:'essential for/to + 名词；It is essential to do。'},
+ {id:'p137',w:'opportunity',ph:'/ˌɑːpərˈtuːnəti/',cn:'机会',gs:'word',tag:'职场',lv:'B2',ex:"Don't miss this opportunity to learn.",exCn:'别错过这个学习的机会。',tip:'opportunity to do / for sth；比 chance 正式。'},
+ {id:'p138',w:'experience',ph:'/ɪkˈspɪriəns/',cn:'经验；经历',gs:'word',tag:'职场',lv:'B1',ex:'She has years of experience in teaching.',exCn:'她有多年的教学经验。',tip:'不可数表“经验”，可数表“经历”。'},
+ {id:'p139',w:'responsibility',ph:'/rɪˌspɑːnsəˈbɪləti/',cn:'责任',gs:'word',tag:'职场',lv:'B2',ex:'It is your responsibility to lock the door.',exCn:'锁门是你的责任。',tip:'take responsibility for + 事（对…负责）。'},
+ {id:'p140',w:'environment',ph:'/ɪnˈvaɪrənmənt/',cn:'环境',gs:'word',tag:'生活',lv:'B1',ex:'We should protect the environment together.',exCn:'我们应该一起保护环境。',tip:'指自然环境或工作环境；形容词 environmental。'},
+ {id:'p141',w:'efficient',ph:'/ɪˈfɪʃnt/',cn:'高效的',gs:'word',tag:'职场',lv:'B2',ex:'This new app makes studying more efficient.',exCn:'这个新 App 让学习更高效。',tip:'形容人或工具“效率高”；名词是 efficiency。'},
+ {id:'p142',w:'flexible',ph:'/ˈfleksəbl/',cn:'灵活的',gs:'word',tag:'职场',lv:'B2',ex:'My schedule is flexible this week.',exCn:'我这周日程比较灵活。',tip:'flexible working hours 弹性工作时间。'},
+ {id:'p143',w:'confident',ph:'/ˈkɑːnfɪdənt/',cn:'自信的',gs:'word',tag:'日常口语',lv:'B1',ex:'She feels confident about the interview.',exCn:'她对面试很有信心。',tip:'be confident about/of + 事；名词是 confidence。'},
+ {id:'p144',w:'patient',ph:'/ˈpeɪʃnt/',cn:'有耐心的；病人',gs:'word',tag:'日常口语',lv:'B1',ex:'Please be patient with new learners.',exCn:'请对初学者有耐心。',tip:'be patient with + 人；作名词是“病人”。'},
+ {id:'p145',w:'curious',ph:'/ˈkjʊriəs/',cn:'好奇的',gs:'word',tag:'日常口语',lv:'B1',ex:'Kids are naturally curious about the world.',exCn:'孩子天生对世界充满好奇。',tip:'be curious about + 事；curious 不是“奇怪”。'},
+ {id:'p146',w:'grateful',ph:'/ˈɡreɪtfl/',cn:'感激的',gs:'word',tag:'日常口语',lv:'B2',ex:"I'm grateful for your support.",exCn:'我很感激你的支持。',tip:'be grateful to 人 / for 事；比 thankful 稍正式。'},
+ {id:'p147',w:'anxious',ph:'/ˈæŋkʃəs/',cn:'焦虑的；担心的',gs:'word',tag:'日常口语',lv:'B2',ex:'I always feel anxious before a big exam.',exCn:'大考前我总是很焦虑。',tip:'be anxious about + 事；也有“渴望”的意思。'},
+ {id:'p148',w:'embarrassed',ph:'/ɪmˈbærəst/',cn:'尴尬的',gs:'word',tag:'日常口语',lv:'B2',ex:'I felt embarrassed when I forgot his name.',exCn:'我忘了他名字时觉得很尴尬。',tip:'人感到尴尬用 embarrassed；事物令人尴尬用 embarrassing。'},
+ {id:'p149',w:'disappointed',ph:'/ˌdɪsəˈpɔɪntɪd/',cn:'失望的',gs:'word',tag:'日常口语',lv:'B1',ex:'She was disappointed with the test results.',exCn:'她对考试结果很失望。',tip:'be disappointed with/in 人/事；disappointing 是“令人失望的”。'},
+ {id:'p150',w:'exhausted',ph:'/ɪɡˈzɔːstɪd/',cn:'筋疲力尽的',gs:'word',tag:'日常口语',lv:'B2',ex:'After the long flight, I felt completely exhausted.',exCn:'长途飞行之后，我觉得筋疲力尽。',tip:'比 tired 强烈得多；动词 exhaust 是“使疲惫”。'},
+ {id:'p151',w:'check in',ph:'/tʃek ɪn/',cn:'办理入住；签到',gs:'phrase',tag:'出行',lv:'B1',ex:'We should check in at the hotel before noon.',exCn:'我们应该中午前到酒店办入住。',tip:'酒店入住、机场值机、活动签到都用 check in。'},
+ {id:'p152',w:'set off',ph:'/set ɔːf/',cn:'出发；动身',gs:'phrase',tag:'出行',lv:'B1',ex:'We set off early to avoid the traffic.',exCn:'我们早早出发以避开堵车。',tip:'set off = start a journey；set off for + 地点。'},
+ {id:'p153',w:'get on',ph:'/ɡet ɑːn/',cn:'上（车、船）；进展',gs:'phrase',tag:'出行',lv:'B1',ex:"Let's get on the bus before it leaves.",exCn:'我们在车开走前上车吧。',tip:'get on 上车；get off 下车；get on with 与…相处。'},
+ {id:'p154',w:'get off',ph:'/ɡet ɔːf/',cn:'下（车）；下班',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Please get off at the next stop.',exCn:'请在下一站下车。',tip:'下车/下飞机用 get off；下班说 get off work。'},
+ {id:'p155',w:'get lost',ph:'/ɡet lɔːst/',cn:'迷路',gs:'phrase',tag:'出行',lv:'B1',ex:"Don't worry if you get lost—call me.",exCn:'如果你迷路了别担心，给我打电话。',tip:'get lost = 迷路；不礼貌地叫人“走开”也用它。'},
+ {id:'p156',w:'eat out',ph:'/iːt aʊt/',cn:'出去吃饭',gs:'phrase',tag:'生活',lv:'B1',ex:"Let's eat out tonight—I'm too tired to cook.",exCn:'今晚出去吃吧，我太累了不想做饭。',tip:'eat out 下馆子；eat in 在家吃。'},
+ {id:'p157',w:'try on',ph:'/traɪ ɑːn/',cn:'试穿',gs:'phrase',tag:'生活',lv:'B1',ex:'Can I try on these shoes?',exCn:'我可以试穿一下这双鞋吗？',tip:'try on + 衣服/鞋；试穿后再决定买不买。'},
+ {id:'p158',w:'put on',ph:'/pʊt ɑːn/',cn:'穿上；戴上',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Put on your coat—it's cold outside.",exCn:'穿上外套，外面很冷。',tip:'put on 强调动作；wear 强调状态。'},
+ {id:'p159',w:'make sure',ph:'/meɪk ʃʊr/',cn:'确保；查明',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Make sure the door is locked before you leave.',exCn:'离开前确保门锁好了。',tip:'make sure + 从句 / of sth。'},
+ {id:'p160',w:'make it',ph:'/meɪk ɪt/',cn:'赶到；成功',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'm late—I hope I can still make it.",exCn:'我迟到了，希望还能赶上。',tip:'make it 口语里表示赶上了、做到了、能来。'},
+ {id:'p161',w:'take it easy',ph:'/teɪk ɪt ˈiːzi/',cn:'放轻松；别紧张',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Take it easy—the exam is only next week.',exCn:'放轻松，考试在下周呢。',tip:'安慰别人“别紧张”；也可表示“别累着、慢慢来”。'},
+ {id:'p162',w:'check on',ph:'/tʃek ɑːn/',cn:'查看；关心',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Can you check on the baby while I cook?',exCn:'我做饭时你能去看看宝宝吗？',tip:'check on + 人/情况 = 去看看是否安好。'},
+ {id:'p163',w:'look out',ph:'/lʊk aʊt/',cn:'当心；留神',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Look out! There's a car coming.",exCn:'当心！有辆车开过来了。',tip:'look out (for sth) = 当心；比 be careful 更口语。'},
+ {id:'p164',w:'turn up',ph:'/tɜːrn ʌp/',cn:'出现；调大',gs:'phrase',tag:'日常口语',lv:'B1',ex:"He didn't turn up until nine.",exCn:'他直到九点才出现。',tip:'turn up 指人/事出现；turn up the music 调大音量。'},
+ {id:'p165',w:'turn off',ph:'/tɜːrn ɔːf/',cn:'关掉（灯、电器）',gs:'phrase',tag:'生活',lv:'B1',ex:'Please turn off the lights when you leave.',exCn:'离开时请关灯。',tip:'turn off 关灯/关电器；turn on 是打开。'},
+ {id:'p166',w:'turn on',ph:'/tɜːrn ɑːn/',cn:'打开（灯、电器）',gs:'phrase',tag:'生活',lv:'B1',ex:'Can you turn on the air conditioner?',exCn:'你能把空调打开吗？',tip:'和 turn off 成对；口语里也指“让我兴奋”。'},
+ {id:'p167',w:'come over',ph:'/kʌm ˈoʊvər/',cn:'过来；顺便来访',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Why don't you come over for dinner tonight?",exCn:'今晚来我们家吃晚饭怎么样？',tip:'come over (to + 地点) 过来；比 come here 更自然。'},
+ {id:'p168',w:'get together',ph:'/ɡet təˈɡeðər/',cn:'聚会；相聚',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Let's get together for lunch next week.",exCn:'我们下周聚一聚吃午饭吧。',tip:'get together (with + 人)；名词 get-together 指小聚会。'},
+ {id:'p169',w:'keep away from',ph:'/kiːp əˈweɪ frəm/',cn:'远离',gs:'phrase',tag:'日常口语',lv:'B2',ex:'Keep away from the hot stove.',exCn:'离滚烫的炉子远一点。',tip:'keep away from + 人/物；keep sb away from 让某人远离。'},
+ {id:'p170',w:'look like',ph:'/lʊk laɪk/',cn:'看起来像',gs:'phrase',tag:'日常口语',lv:'B1',ex:'You look like you need some sleep.',exCn:'你看起来需要睡一觉。',tip:'look like + 名词/从句；It looks like rain 要下雨了。'},
+ {id:'p171',w:'bring back',ph:'/brɪŋ bæk/',cn:'带回；使回忆起',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Please bring back the book when you finish.',exCn:'看完请把书带回来。',tip:'bring back 带回；bring sth back 使想起。'},
+ {id:'p172',w:'find out',ph:'/faɪnd aʊt/',cn:'查明；发现',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'll find out the answer for you.",exCn:'我帮你查一下答案。',tip:'find out + 事实/信息；比 discover 更口语。'},
+ {id:'p173',w:'work on',ph:'/wɜːrk ɑːn/',cn:'从事；致力于',gs:'phrase',tag:'职场',lv:'B1',ex:'I need to work on my pronunciation.',exCn:'我需要练练我的发音。',tip:'work on + 项目/问题/能力，表示持续改进。'},
+ {id:'p174',w:'grow up',ph:'/ɡroʊ ʌp/',cn:'长大',gs:'phrase',tag:'日常口语',lv:'B1',ex:'What do you want to be when you grow up?',exCn:'你长大了想做什么？',tip:'grow up 长大（不及物）；bring up 是养大。'},
+ {id:'p175',w:'wake up',ph:'/weɪk ʌp/',cn:'醒来；叫醒',gs:'phrase',tag:'生活',lv:'B1',ex:'I wake up at seven every morning.',exCn:'我每天早上七点醒。',tip:'wake up 醒来；wake sb up 叫醒某人。'},
+ {id:'p176',w:'speak up',ph:'/spiːk ʌp/',cn:'大声说；直言',gs:'phrase',tag:'日常口语',lv:'B2',ex:"Could you speak up? I can't hear you.",exCn:'你能大声点吗？我听不见。',tip:'speak up 说大声点；也指“大胆说出想法”。'},
+ {id:'p177',w:'break up',ph:'/breɪk ʌp/',cn:'分手；解散',gs:'phrase',tag:'日常口语',lv:'B2',ex:'They decided to break up after three years.',exCn:'三年后他们决定分手。',tip:'break up with 人（分手）；会议/人群解散也用。'},
+ {id:'p178',w:'cheer up',ph:'/tʃɪr ʌp/',cn:'振作起来；使高兴',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Cheer up—tomorrow will be better.',exCn:'振作起来，明天会更好。',tip:'cheer up 可用来鼓励；cheer sb up 让某人振作。'},
+ {id:'p179',w:'clean up',ph:'/kliːn ʌp/',cn:'清理；打扫',gs:'phrase',tag:'生活',lv:'B1',ex:"Let's clean up the kitchen together.",exCn:'我们一起把厨房收拾干净吧。',tip:'clean up 收拾干净；clean out 清空。'},
+ {id:'p180',w:'wrap up',ph:'/ræp ʌp/',cn:'收尾；包裹',gs:'phrase',tag:'职场',lv:'B2',ex:"Let's wrap up the meeting in ten minutes.",exCn:'我们十分钟内把会议收尾吧。',tip:'wrap up 收尾/结束；也指把东西包起来。'},
+ {id:'p181',w:'solve',ph:'/sɑːlv/',cn:'解决；解答',gs:'word',tag:'日常口语',lv:'B1',ex:'We need to solve this problem together.',exCn:'我们需要一起解决这个问题。',tip:'solve a problem/mystery；名词 solution。'},
+ {id:'p182',w:'cause',ph:'/kɔːz/',cn:'原因；导致',gs:'word',tag:'日常口语',lv:'B1',ex:'Heavy rain was the cause of the delay.',exCn:'大雨是延误的原因。',tip:'the cause of + 结果；cause sb to do（导致某人做）。'},
+ {id:'p183',w:'affect',ph:'/əˈfekt/',cn:'影响；感动',gs:'word',tag:'日常口语',lv:'B2',ex:'Lack of sleep can affect your memory.',exCn:'睡眠不足会影响你的记忆力。',tip:'affect 是动词“影响”；名词 effect（have an effect on）。'},
+ {id:'p184',w:'prevent',ph:'/prɪˈvent/',cn:'预防；阻止',gs:'word',tag:'生活',lv:'B2',ex:'Washing hands helps prevent disease.',exCn:'洗手有助于预防疾病。',tip:'prevent sb from doing（阻止某人做）；prevent sth。'},
+ {id:'p185',w:'protect',ph:'/prəˈtekt/',cn:'保护；防护',gs:'word',tag:'生活',lv:'B1',ex:'We should protect our personal information online.',exCn:'我们在网上应该保护个人信息。',tip:'protect + 人/物 from/against 伤害。'},
+ {id:'p186',w:'support',ph:'/səˈpɔːrt/',cn:'支持；支撑',gs:'word',tag:'职场',lv:'B1',ex:'My friends support my decision to study abroad.',exCn:'朋友们支持我出国留学的决定。',tip:'support sb in sth / support a plan；名词也是 support。'},
+ {id:'p187',w:'encourage',ph:'/ɪnˈkɜːrɪdʒ/',cn:'鼓励；促进',gs:'word',tag:'日常口语',lv:'B1',ex:'Teachers should encourage students to ask questions.',exCn:'老师应该鼓励学生提问。',tip:'encourage sb to do sth；名词 encouragement。'},
+ {id:'p188',w:'allow',ph:'/əˈlaʊ/',cn:'允许；准许',gs:'word',tag:'日常口语',lv:'B1',ex:'Please allow me to introduce myself.',exCn:'请允许我自我介绍一下。',tip:'allow sb to do / allow doing；不能 allow sb do。'},
+ {id:'p189',w:'promise',ph:'/ˈprɑːmɪs/',cn:'承诺；答应',gs:'word',tag:'日常口语',lv:'B1',ex:'I promise to call you as soon as I land.',exCn:'我保证一落地就给你打电话。',tip:'promise to do / promise (that)；名词“承诺”可数。'},
+ {id:'p190',w:'admit',ph:'/ədˈmɪt/',cn:'承认；准许进入',gs:'word',tag:'日常口语',lv:'B2',ex:'I have to admit I was wrong.',exCn:'我得承认我错了。',tip:'admit doing / admit (that)；admit to sth。'},
+ {id:'p191',w:'refuse',ph:'/rɪˈfjuːz/',cn:'拒绝；回绝',gs:'word',tag:'日常口语',lv:'B1',ex:'He refused to answer the question.',exCn:'他拒绝回答这个问题。',tip:'refuse to do；refuse + 名词；名词 refusal。'},
+ {id:'p192',w:'accept',ph:'/əkˈsept/',cn:'接受；同意',gs:'word',tag:'日常口语',lv:'B1',ex:'She accepted the job offer with a big smile.',exCn:'她笑着接受了这份工作。',tip:'accept + 礼物/邀请/建议；别和 except（除…之外）混。'},
+ {id:'p193',w:'discuss',ph:'/dɪˈskʌs/',cn:'讨论；商议',gs:'word',tag:'职场',lv:'B1',ex:"Let's discuss the plan after lunch.",exCn:'午饭后我们讨论一下这个计划吧。',tip:'discuss sth with sb；不能说 discuss about。'},
+ {id:'p194',w:'mention',ph:'/ˈmenʃn/',cn:'提到；提及',gs:'word',tag:'日常口语',lv:'B1',ex:'Did she mention anything about the meeting?',exCn:'她提到关于会议的事了吗？',tip:"mention sth to sb；Don't mention it 不客气。"},
+ {id:'p195',w:'compare',ph:'/kəmˈper/',cn:'比较；对比',gs:'word',tag:'学习',lv:'B1',ex:"Don't compare yourself with others all the time.",exCn:'别总是拿自己和别人比较。',tip:'compare A with B（比较）；compare A to B（比作）。'},
+ {id:'p196',w:'reduce',ph:'/rɪˈduːs/',cn:'减少；降低',gs:'word',tag:'生活',lv:'B2',ex:'Walking more can reduce your stress.',exCn:'多走路可以减轻压力。',tip:'reduce + 数量/程度；reduce sth by/to。'},
+ {id:'p197',w:'expand',ph:'/ɪkˈspænd/',cn:'扩大；扩展',gs:'word',tag:'职场',lv:'B2',ex:'The company plans to expand its team next year.',exCn:'公司计划明年扩充团队。',tip:'expand 扩大规模/业务；名词 expansion。'},
+ {id:'p198',w:'confirm',ph:'/kənˈfɜːrm/',cn:'确认；证实',gs:'word',tag:'职场',lv:'B2',ex:'Please confirm your booking by email.',exCn:'请通过邮件确认你的预订。',tip:'confirm + 名词/that 从句；名词 confirmation。'},
+ {id:'p199',w:'deliver',ph:'/dɪˈlɪvər/',cn:'递送；交付',gs:'word',tag:'生活',lv:'B2',ex:'The restaurant will deliver your food in thirty minutes.',exCn:'餐厅会在三十分钟内把你的食物送到。',tip:'deliver + 东西 to 人/地点；名词 delivery。'},
+ {id:'p200',w:'explore',ph:'/ɪkˈsplɔːr/',cn:'探索；探究',gs:'word',tag:'出行',lv:'B1',ex:"Let's explore the old town this afternoon.",exCn:'今天下午我们去探索老城吧。',tip:'explore + 地方/想法；名词 exploration。'},
+ {id:'p201',w:'take up',ph:'/teɪk ʌp/',cn:'开始从事；占用',gs:'phrase',tag:'日常口语',lv:'B2',ex:'I want to take up photography this year.',exCn:'今年我想开始学摄影。',tip:'take up a hobby（开始学）；take up time/space（占用）。'},
+ {id:'p202',w:'put away',ph:'/pʊt əˈweɪ/',cn:'收好；放回原处',gs:'phrase',tag:'生活',lv:'B1',ex:'Please put away your clothes after the laundry.',exCn:'洗完衣服请把衣服收好。',tip:'put away + 东西 = 收拾到原来的地方。'},
+ {id:'p203',w:'throw away',ph:'/θroʊ əˈweɪ/',cn:'扔掉；丢弃',gs:'phrase',tag:'生活',lv:'B1',ex:"Don't throw away the receipt—you may need it.",exCn:'别扔小票，你可能会用到。',tip:'throw away + 东西；throw out 也有“扔掉、赶走”。'},
+ {id:'p204',w:'look through',ph:'/lʊk θruː/',cn:'浏览；翻阅',gs:'phrase',tag:'学习',lv:'B1',ex:'Let me look through the report before you send it.',exCn:'你发之前让我先翻一下报告。',tip:'look through + 文件/名单，快速看一遍。'},
+ {id:'p205',w:'run after',ph:'/rʌn ˈæftər/',cn:'追赶；追求',gs:'phrase',tag:'日常口语',lv:'B1',ex:'The dog likes to run after the ball.',exCn:'那只狗喜欢追着球跑。',tip:'run after + 人/物；追人也指“追求”。'},
+ {id:'p206',w:'get through',ph:'/ɡet θruː/',cn:'通过；完成；熬过',gs:'phrase',tag:'日常口语',lv:'B2',ex:'We will get through this busy week together.',exCn:'我们会一起熬过这繁忙的一周。',tip:'get through 熬过/完成；打电话打通也用 get through。'},
+ {id:'p207',w:'go off',ph:'/ɡoʊ ɔːf/',cn:'（闹钟）响；变质',gs:'phrase',tag:'生活',lv:'B1',ex:'My alarm clock will go off at six.',exCn:'我的闹钟六点会响。',tip:'闹钟/警报响用 go off；食物变质也用。'},
+ {id:'p208',w:'go on',ph:'/ɡoʊ ɑːn/',cn:'继续；发生',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Please go on with your story.',exCn:'请继续讲你的故事。',tip:"go on 继续；What's going on? 发生什么事了？"},
+ {id:'p209',w:'go out',ph:'/ɡoʊ aʊt/',cn:'外出；熄灭',gs:'phrase',tag:'日常口语',lv:'B1',ex:'We usually go out for a walk after dinner.',exCn:'我们晚饭后通常出去散步。',tip:'go out 外出、约会；灯/火熄灭也用它。'},
+ {id:'p210',w:'come back',ph:'/kʌm bæk/',cn:'回来；被想起',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'll come back in ten minutes.",exCn:'我十分钟后回来。',tip:'come back 回来；sth comes back to sb 回忆浮现。'},
+ {id:'p211',w:'take back',ph:'/teɪk bæk/',cn:'收回；退货',gs:'phrase',tag:'生活',lv:'B1',ex:"You can take back the shoes if they don't fit.",exCn:'鞋子不合适的话可以退。',tip:'take back 退回、收回；take sb back 也指“原谅某人”。'},
+ {id:'p212',w:'take care',ph:'/teɪk ker/',cn:'保重',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Take care on your way home.',exCn:'回家路上保重。',tip:'告别时单独用 Take care!；后面接 of 才是“照顾”。'},
+ {id:'p213',w:'put down',ph:'/pʊt daʊn/',cn:'放下；写下',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Put down your phone and look at the road.',exCn:'放下手机，看路。',tip:'put down 放下；put down 也有“贬低、写下”。'},
+ {id:'p214',w:'pick out',ph:'/pɪk aʊt/',cn:'挑出；挑选',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Can you pick out a gift for my mom?',exCn:'你能帮我给我妈挑个礼物吗？',tip:'pick out + 人/物 = 从多个里挑出。'},
+ {id:'p215',w:'look around',ph:'/lʊk əˈraʊnd/',cn:'环顾；四处看看',gs:'phrase',tag:'出行',lv:'B1',ex:'Feel free to look around the store.',exCn:'请随意逛逛这家店。',tip:'look around 四处看看；look around for 是“到处找”。'},
+ {id:'p216',w:'wait for',ph:'/weɪt fɔːr/',cn:'等待',gs:'phrase',tag:'日常口语',lv:'B1',ex:"I'll wait for you at the coffee shop.",exCn:'我在咖啡店等你。',tip:'wait for + 人/物；wait for sb to do。'},
+ {id:'p217',w:'ask for',ph:'/æsk fɔːr/',cn:'要求；请求',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't be afraid to ask for help.",exCn:'别怕开口求助。',tip:'ask for + 东西/帮助；ask sb for sth。'},
+ {id:'p218',w:'look for',ph:'/lʊk fɔːr/',cn:'寻找',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Can you help me look for my keys?',exCn:'你能帮我找钥匙吗？',tip:'look for 表示寻找的过程；find 是找到。'},
+ {id:'p219',w:'worry about',ph:'/ˈwɜːri əˈbaʊt/',cn:'担心',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Don't worry about the test results too much.",exCn:'别太担心考试结果。',tip:'worry about + 人/事；形容词是 worried about。'},
+ {id:'p220',w:'care about',ph:'/ker əˈbaʊt/',cn:'关心；在意',gs:'phrase',tag:'日常口语',lv:'B1',ex:'I care about what you think.',exCn:'我在意你的想法。',tip:'care about + 人/事 = 在乎；care for 更正式。'},
+ {id:'p221',w:'write down',ph:'/raɪt daʊn/',cn:'写下；记下',gs:'phrase',tag:'学习',lv:'B1',ex:'Write down the key points during the lecture.',exCn:'上课时把重点记下来。',tip:'write down + 信息；和 take notes 差在“写下来”这个动作。'},
+ {id:'p222',w:'fill in',ph:'/fɪl ɪn/',cn:'填写；补上',gs:'phrase',tag:'生活',lv:'B1',ex:'Please fill in this form with a blue pen.',exCn:'请用蓝笔填写这张表。',tip:'fill in a form（英式常用）；fill in for sb 代班。'},
+ {id:'p223',w:'leave out',ph:'/liːv aʊt/',cn:'遗漏；忽略',gs:'phrase',tag:'日常口语',lv:'B1',ex:"Make sure you don't leave out any details.",exCn:'确保别漏掉任何细节。',tip:'leave out + 人/物 = 不包括；反义 include。'},
+ {id:'p224',w:'pass by',ph:'/pæs baɪ/',cn:'路过；经过',gs:'phrase',tag:'出行',lv:'B1',ex:'I pass by that bakery every morning.',exCn:'我每天早上都会路过那家面包店。',tip:'pass by 经过；口语句末常接时间/地点。'},
+ {id:'p225',w:'move on',ph:'/muːv ɑːn/',cn:'继续前进；放下过去',gs:'phrase',tag:'日常口语',lv:'B2',ex:"It's time to move on and try something new.",exCn:'是时候往前走，尝试新东西了。',tip:'move on to + 下一件事；也指感情上“放下”。'},
+ {id:'p226',w:'carry out',ph:'/ˈkæri aʊt/',cn:'执行；实施',gs:'phrase',tag:'职场',lv:'B2',ex:'The team will carry out the plan next week.',exCn:'团队下周会执行这个计划。',tip:'carry out + 计划/调查/任务；比 do 正式。'},
+ {id:'p227',w:'set aside',ph:'/set əˈsaɪd/',cn:'留出；搁置',gs:'phrase',tag:'职场',lv:'B2',ex:'Set aside thirty minutes for reading every day.',exCn:'每天留出三十分钟阅读。',tip:'set aside + 时间/钱；也指把争议“搁置”。'},
+ {id:'p228',w:'stand for',ph:'/stænd fɔːr/',cn:'代表；象征',gs:'phrase',tag:'日常口语',lv:'B2',ex:"The letters 'VIP' stand for very important person.",exCn:'字母 VIP 代表非常重要的人。',tip:'stand for + 含义；也指“忍受”（否定句）。'},
+ {id:'p229',w:'stand out',ph:'/stænd aʊt/',cn:'突出；显眼',gs:'phrase',tag:'职场',lv:'B2',ex:'To stand out in a crowd, wear something bright.',exCn:'想在人群中显眼，就穿点亮色。',tip:'stand out from 人群/同行；形容词 outstanding。'},
+ {id:'p230',w:'let down',ph:'/let daʊn/',cn:'让…失望',gs:'phrase',tag:'日常口语',lv:'B2',ex:"I won't let down the people who trust me.",exCn:'我不会让信任我的人失望。',tip:'let sb down（也可说 let down sb）；letdown（名词）指“令人失望的事”。'},
+ {id:'p231',w:'reveal',ph:'/rɪˈviːl/',cn:'揭示；透露',gs:'word',tag:'职场',lv:'B2',ex:'The survey revealed some surprising results.',exCn:'调查揭示了一些惊人的结果。',tip:'reveal + 信息/秘密；名词 revelation（揭露）。'},
+ {id:'p232',w:'ignore',ph:'/ɪɡˈnɔːr/',cn:'忽视；不理会',gs:'word',tag:'日常口语',lv:'B1',ex:"Don't ignore the warning signs on the road.",exCn:'别忽视路上的警示标志。',tip:'ignore + 人/事 = 故意不理；ignorant 是“无知的”。'},
+ {id:'p233',w:'blame',ph:'/bleɪm/',cn:'责怪；归咎于',gs:'word',tag:'日常口语',lv:'B2',ex:"Don't blame others for your own mistakes.",exCn:'别把自己的错误怪到别人头上。',tip:'blame sb for sth；be to blame（该受责备）。'},
+ {id:'p234',w:'forgive',ph:'/fərˈɡɪv/',cn:'原谅；宽恕',gs:'word',tag:'日常口语',lv:'B2',ex:'I can forgive a small mistake, but not a lie.',exCn:'小错我可以原谅，但谎言不行。',tip:'forgive sb for doing；名词 forgiveness。'},
+ {id:'p235',w:'purchase',ph:'/ˈpɜːrtʃəs/',cn:'购买',gs:'word',tag:'生活',lv:'B2',ex:'You can purchase the tickets online in advance.',exCn:'你可以提前在网上购买门票。',tip:'purchase 比 buy 正式，常见于合同和收据。'},
+ {id:'p236',w:'assist',ph:'/əˈsɪst/',cn:'协助；帮助',gs:'word',tag:'职场',lv:'B2',ex:'A staff member will assist you with your luggage.',exCn:'会有工作人员协助你搬运行李。',tip:'assist sb with sth / assist in doing；比 help 正式。'},
+ {id:'p237',w:'arrange',ph:'/əˈreɪndʒ/',cn:'安排；布置',gs:'word',tag:'职场',lv:'B2',ex:'Could you arrange a meeting with the client?',exCn:'你能安排和客户开个会吗？',tip:'arrange + 活动/计划；arrange for sb to do。'},
+ {id:'p238',w:'release',ph:'/rɪˈliːs/',cn:'发布；释放',gs:'word',tag:'职场',lv:'B2',ex:'The band will release a new album next month.',exCn:'乐队下个月会发布新专辑。',tip:'release 发布/释放；名词也是 release。'},
+ {id:'p239',w:'discover',ph:'/dɪˈskʌvər/',cn:'发现；发觉',gs:'word',tag:'日常口语',lv:'B1',ex:'We discovered a lovely café near the river.',exCn:'我们在河边发现了一家很棒的咖啡馆。',tip:'discover + 地方/事实；名词 discovery。'},
+ {id:'p240',w:'prove',ph:'/pruːv/',cn:'证明；证实',gs:'word',tag:'学习',lv:'B2',ex:'The test results prove that he was right.',exCn:'测试结果证明他是对的。',tip:'prove + 从句 / prove to be；名词 proof。'},
+ {id:'p241',w:'doubt',ph:'/daʊt/',cn:'怀疑；疑问',gs:'word',tag:'日常口语',lv:'B2',ex:'I doubt he will come this late.',exCn:'我怀疑他这么晚不会来了。',tip:'doubt + 从句；There is no doubt that… 毫无疑问。'},
+ {id:'p242',w:'estimate',ph:'/ˈestɪmeɪt/',cn:'估计；估算',gs:'word',tag:'职场',lv:'B2',ex:'We estimate the trip will take about two hours.',exCn:'我们估计这趟行程要两小时左右。',tip:'estimate + 数量/从句；名词 estimate。'},
+ {id:'p243',w:'contribute',ph:'/kənˈtrɪbjuːt/',cn:'贡献；促成',gs:'word',tag:'职场',lv:'B2',ex:'Everyone can contribute ideas at the meeting.',exCn:'会上每个人都可以贡献想法。',tip:'contribute to + 事（促成）；名词 contribution。'},
+ {id:'p244',w:'demonstrate',ph:'/ˈdemənstreɪt/',cn:'演示；证明',gs:'word',tag:'职场',lv:'B2',ex:'The teacher will demonstrate how to use the machine.',exCn:'老师会演示怎么用这台机器。',tip:'demonstrate + 做法；也有“游行示威”的意思。'},
+ {id:'p245',w:'establish',ph:'/ɪˈstæblɪʃ/',cn:'建立；确立',gs:'word',tag:'职场',lv:'B2',ex:'The company was established in 2010.',exCn:'这家公司成立于 2010 年。',tip:'establish + 公司/关系/规则；名词 establishment。'},
+ {id:'p246',w:'identify',ph:'/aɪˈdentɪfaɪ/',cn:'识别；确认',gs:'word',tag:'职场',lv:'B2',ex:'Can you identify the man in this photo?',exCn:'你能认出这张照片里的男人吗？',tip:'identify + 人/问题；identify with 认同。'},
+ {id:'p247',w:'motivate',ph:'/ˈmoʊtɪveɪt/',cn:'激励；激发',gs:'word',tag:'职场',lv:'B2',ex:'Good goals can motivate students to study harder.',exCn:'好的目标能激励学生更努力地学习。',tip:'motivate sb to do；名词 motivation。'},
+ {id:'p248',w:'negotiate',ph:'/nɪˈɡoʊʃieɪt/',cn:'谈判；协商',gs:'word',tag:'职场',lv:'B2',ex:'We need to negotiate the price with the seller.',exCn:'我们需要和卖家谈价格。',tip:'negotiate with + 人 / about + 事；名词 negotiation。'},
+ {id:'p249',w:'organize',ph:'/ˈɔːrɡənaɪz/',cn:'组织；整理',gs:'word',tag:'职场',lv:'B1',ex:"Let's organize the files before the meeting.",exCn:'开会前我们把文件整理一下吧。',tip:'organize 组织/整理；英式也写 organise。'},
+ {id:'p250',w:'adapt',ph:'/əˈdæpt/',cn:'适应；改编',gs:'word',tag:'日常口语',lv:'B2',ex:'It takes time to adapt to a new job.',exCn:'适应新工作需要时间。',tip:'adapt to + 新环境；adapt sth for 改编。'},
+ {id:'p251',w:'bring about',ph:'/brɪŋ əˈbaʊt/',cn:'引起；导致',gs:'phrase',tag:'职场',lv:'B2',ex:'New technology can bring about big changes in our lives.',exCn:'新技术能给我们的生活带来巨大变化。',tip:'bring about + 变化/结果；比 cause 更正式。'},
+ {id:'p252',w:'account for',ph:'/əˈkaʊnt fɔːr/',cn:'解释；（比例）占',gs:'phrase',tag:'职场',lv:'B2',ex:'How do you account for the missing money?',exCn:'你怎么解释这笔不见的钱？',tip:'account for 解释原因；也指“占（比例）”：make up 40%。'},
+ {id:'p253',w:'result in',ph:'/rɪˈzʌlt ɪn/',cn:'导致；造成',gs:'phrase',tag:'学习',lv:'B2',ex:'Heavy snow may result in flight delays.',exCn:'大雪可能导致航班延误。',tip:'result in + 结果（导致）；result from + 原因（由…造成）。'},
+ {id:'p254',w:'lead to',ph:'/liːd tuː/',cn:'导致；通向',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Too little sleep can lead to health problems.',exCn:'睡眠太少会导致健康问题。',tip:'lead to + 名词/doing；lead sb to do 让某人做。'},
+ {id:'p255',w:'due to',ph:'/duː tuː/',cn:'由于；因为',gs:'phrase',tag:'职场',lv:'B1',ex:'The match was canceled due to heavy rain.',exCn:'比赛因大雨取消了。',tip:'due to + 名词 = because of，常放句首或句末。'},
+ {id:'p256',w:'thanks to',ph:'/θæŋks tuː/',cn:'多亏；幸亏',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Thanks to your help, we finished on time.',exCn:'多亏你的帮忙，我们按时完成了。',tip:'thanks to = 多亏了（好事）；坏原因多用 because of。'},
+ {id:'p257',w:'apart from',ph:'/əˈpɑːrt frəm/',cn:'除了…之外',gs:'phrase',tag:'日常口语',lv:'B1',ex:'Apart from English, she speaks Japanese.',exCn:'除了英语，她还会说日语。',tip:'apart from 可表“除…之外（都）”也可表“除…之外（还）”，看语境。'},
+ {id:'p258',w:'in addition to',ph:'/ɪn əˈdɪʃn tuː/',cn:'除…之外（还）',gs:'phrase',tag:'学习',lv:'B2',ex:'In addition to reading, I like listening to podcasts.',exCn:'除了看书，我还喜欢听播客。',tip:'in addition to + 名词/doing = besides；后面要接“还包括”。'},
+ {id:'p259',w:'in spite of',ph:'/ɪn spaɪt əv/',cn:'尽管；不管',gs:'phrase',tag:'日常口语',lv:'B2',ex:'We went hiking in spite of the cold weather.',exCn:'尽管天气寒冷，我们还是去徒步了。',tip:'in spite of + 名词 = despite；不能接句子，接句子用 although。'},
+ {id:'p260',w:'on behalf of',ph:'/ɑːn bɪˈhɑːf əv/',cn:'代表；为了',gs:'phrase',tag:'职场',lv:'B2',ex:"I'm speaking on behalf of the whole team.",exCn:'我代表整个团队发言。',tip:'on behalf of + 人/组织 = 代表；邮件开头常用。'},
+ {id:'p261',w:'in terms of',ph:'/ɪn tɜːrmz əv/',cn:'就…而言',gs:'phrase',tag:'职场',lv:'B2',ex:'The city is great in terms of public transport.',exCn:'就公共交通而言，这座城市很棒。',tip:'in terms of + 名词 = 在…方面；写作文很好用。'},
+ {id:'p262',w:'as a result',ph:'/æz ə rɪˈzʌlt/',cn:'结果；因此',gs:'phrase',tag:'学习',lv:'B1',ex:'It rained heavily; as a result, we stayed home.',exCn:'雨下得很大，结果我们待在了家里。',tip:'as a result 单独作副词；as a result of + 名词 = 由于。'},
+ {id:'p263',w:'rather than',ph:'/ˈræðər ðæn/',cn:'而不是；宁可',gs:'phrase',tag:'日常口语',lv:'B2',ex:"Let's walk rather than take a taxi.",exCn:'我们走路吧，别打车了。',tip:'rather than + 动词原形/doing；表示“而不是”。'},
+ {id:'p264',w:'on average',ph:'/ɑːn ˈævərɪdʒ/',cn:'平均来看',gs:'phrase',tag:'学习',lv:'B1',ex:'On average, I read for half an hour every day.',exCn:'平均来看，我每天读半小时书。',tip:'on average 平均而言；average 也可作形容词“平均的”。'},
+ {id:'p265',w:'in general',ph:'/ɪn ˈdʒenrəl/',cn:'总的来说；通常',gs:'phrase',tag:'日常口语',lv:'B1',ex:'In general, the app is easy to use.',exCn:'总的来说，这个 App 很好用。',tip:'in general = 总的来说/通常；反义 in particular（尤其）。'},
+ {id:'p266',w:'in particular',ph:'/ɪn pərˈtɪkjələr/',cn:'尤其；特别是',gs:'phrase',tag:'学习',lv:'B2',ex:'I enjoy outdoor sports, running in particular.',exCn:'我喜欢户外运动，尤其是跑步。',tip:'in particular = especially，常放在句末强调。'},
+ {id:'p267',w:'take advantage of',ph:'/teɪk ədˈvæntɪdʒ əv/',cn:'利用；占便宜',gs:'phrase',tag:'日常口语',lv:'B2',ex:'Take advantage of the free lessons while they last.',exCn:'趁免费课程还在，好好利用。',tip:'take advantage of + 机会/优惠；也可指“占某人便宜”。'},
+ {id:'p268',w:'make up for',ph:'/meɪk ʌp fɔːr/',cn:'弥补；补偿',gs:'phrase',tag:'日常口语',lv:'B2',ex:'I want to make up for the time I lost.',exCn:'我想弥补失去的时间。',tip:'make up for + 损失/过错；make up 是“编造/弥补”。'},
+ {id:'p269',w:'stick to',ph:'/stɪk tuː/',cn:'坚持；遵循',gs:'phrase',tag:'日常口语',lv:'B2',ex:"Stick to your plan and don't give up.",exCn:'坚持你的计划，别放弃。',tip:'stick to + 计划/决定；stick to doing 坚持做。'},
+ {id:'p270',w:'live up to',ph:'/lɪv ʌp tuː/',cn:'不辜负；符合',gs:'phrase',tag:'职场',lv:'B2',ex:"The movie didn't live up to my expectations.",exCn:'这部电影没有达到我的预期。',tip:"live up to one's expectations 不辜负期待；live up to + 标准。"},
+ {id:'p271',w:'maintain',ph:'/meɪnˈteɪn/',cn:'维持；保养',gs:'word',tag:'职场',lv:'B2',ex:'It is important to maintain a healthy routine.',exCn:'保持健康的作息很重要。',tip:'maintain 维持/保养；名词 maintenance。'},
+ {id:'p272',w:'obtain',ph:'/əbˈteɪn/',cn:'获得；取得',gs:'word',tag:'职场',lv:'B2',ex:'You need to obtain a visa before you travel.',exCn:'出行前你需要取得签证。',tip:'obtain 比 get 正式，常接许可/证书/信息。'},
+ {id:'p273',w:'involve',ph:'/ɪnˈvɑːlv/',cn:'涉及；使参与',gs:'word',tag:'职场',lv:'B2',ex:'The job involves a lot of travel.',exCn:'这份工作需要经常出差。',tip:'involve doing；be involved in（参与）。'},
+ {id:'p274',w:'conduct',ph:'/kənˈdʌkt/',cn:'进行；实施',gs:'word',tag:'职场',lv:'B2',ex:'The school will conduct a survey next week.',exCn:'学校下周会做一项调查。',tip:'conduct a survey/experiment/meeting；名词重音在前。'},
+ {id:'p275',w:'evaluate',ph:'/ɪˈvæljueɪt/',cn:'评估；评价',gs:'word',tag:'职场',lv:'B2',ex:"Teachers evaluate students' progress every term.",exCn:'老师每学期评估学生的进步。',tip:'evaluate + 表现/效果；名词 evaluation。'},
+ {id:'p276',w:'analyze',ph:'/ˈænəlaɪz/',cn:'分析；解析',gs:'word',tag:'学习',lv:'B2',ex:"Let's analyze the data before making a decision.",exCn:'做决定前我们先分析数据。',tip:'analyze 分析（英式 analyse）；名词 analysis。'},
+ {id:'p277',w:'interpret',ph:'/ɪnˈtɜːrprɪt/',cn:'解释；口译',gs:'word',tag:'职场',lv:'B2',ex:"It's hard to interpret his silence.",exCn:'很难解读他的沉默。',tip:'interpret 解释/口译；名词 interpreter（口译员）。'},
+ {id:'p278',w:'assume',ph:'/əˈsuːm/',cn:'假定；认为',gs:'word',tag:'日常口语',lv:'B2',ex:'I assume the meeting starts at nine.',exCn:'我猜会议九点开始。',tip:'assume + 从句；assume 是“假定”，不是“确定”。'},
+ {id:'p279',w:'consume',ph:'/kənˈsuːm/',cn:'消耗；消费',gs:'word',tag:'生活',lv:'B2',ex:'This machine can consume a lot of energy.',exCn:'这台机器很耗能。',tip:'consume 消耗（时间/能量）；consumer 消费者。'},
+ {id:'p280',w:'consequence',ph:'/ˈkɑːnsɪkwens/',cn:'结果；后果',gs:'word',tag:'学习',lv:'B2',ex:'Every choice has its consequence.',exCn:'每个选择都有其后果。',tip:'as a consequence = 结果；consequence of + 事。'},
+ {id:'p281',w:'circumstance',ph:'/ˈsɜːrkəmstæns/',cn:'情况；环境',gs:'word',tag:'职场',lv:'B2',ex:'Under these circumstances, we should wait.',exCn:'在这种情况下，我们应该等一等。',tip:'under/in the circumstances 在这种情况下；常用复数。'},
+ {id:'p282',w:'phenomenon',ph:'/fəˈnɑːmɪnən/',cn:'现象',gs:'word',tag:'学习',lv:'B2',ex:'Online shopping is a global phenomenon.',exCn:'网购是一种全球现象。',tip:'复数 phenomena；口语里也指“奇人奇事”。'},
+ {id:'p283',w:'strategy',ph:'/ˈstrætədʒi/',cn:'策略；战略',gs:'word',tag:'职场',lv:'B2',ex:'We need a better strategy to save time.',exCn:'我们需要一个更好的策略来省时间。',tip:'strategy for + 目标；形容词 strategic。'},
+ {id:'p284',w:'potential',ph:'/pəˈtenʃl/',cn:'潜力；潜在的',gs:'word',tag:'职场',lv:'B2',ex:'She has great potential as a writer.',exCn:'她作为作家很有潜力。',tip:'potential 可作名词“潜力”也可作形容词“潜在的”。'},
+ {id:'p285',w:'substantial',ph:'/səbˈstænʃl/',cn:'大量的；实质的',gs:'word',tag:'学习',lv:'B2',ex:'The new plan brought substantial savings.',exCn:'新方案带来了可观的节省。',tip:'substantial = 大量的/实质的；比 big 正式。'},
+ {id:'p286',w:'apparent',ph:'/əˈpærənt/',cn:'明显的；表面上的',gs:'word',tag:'学习',lv:'B2',ex:'It soon became apparent that he was right.',exCn:'很快就能明显看出他是对的。',tip:'It is apparent that… 很明显；apparently 据说/显然。'},
+ {id:'p287',w:'appropriate',ph:'/əˈproʊpriət/',cn:'适当的；合适的',gs:'word',tag:'职场',lv:'B2',ex:'Please wear appropriate clothes for the interview.',exCn:'面试请穿得体的衣服。',tip:'appropriate for/to + 场合；反义 inappropriate。'},
+ {id:'p288',w:'complex',ph:'/kəmˈpleks/',cn:'复杂的；综合体',gs:'word',tag:'学习',lv:'B2',ex:'This is a complex problem with no easy answer.',exCn:'这是个没有简单答案的复杂问题。',tip:'complex 复杂；名词“综合体”；名词 complexity。'},
+ {id:'p289',w:'crucial',ph:'/ˈkruːʃl/',cn:'至关重要的',gs:'word',tag:'职场',lv:'B2',ex:'Sleep is crucial for your health.',exCn:'睡眠对健康至关重要。',tip:'crucial for/to + 事；It is crucial to do。'},
+ {id:'p290',w:'diverse',ph:'/daɪˈvɜːrs/',cn:'多样的；不同的',gs:'word',tag:'学习',lv:'B2',ex:'The city has a diverse food culture.',exCn:'这座城市有多元的饮食文化。',tip:'diverse = 多样的；名词 diversity。'},
+ {id:'p291',w:'temporary',ph:'/ˈtempəreri/',cn:'暂时的；临时的',gs:'word',tag:'日常口语',lv:'B2',ex:'This is only a temporary solution.',exCn:'这只是个临时的解决办法。',tip:'temporary 暂时 → permanent 永久，成对记。'},
+ {id:'p292',w:'permanent',ph:'/ˈpɜːrmənənt/',cn:'永久的；长期的',gs:'word',tag:'职场',lv:'B2',ex:'She found a permanent job in Shanghai.',exCn:'她在上海找到了一份长期工作。',tip:'permanent 永久的、长期的；副词 permanently。'},
+ {id:'p293',w:'primary',ph:'/ˈpraɪmeri/',cn:'主要的；初级的',gs:'word',tag:'学习',lv:'B2',ex:'Our primary goal is to save time.',exCn:'我们的首要目标是节省时间。',tip:'primary = 主要的；也指“小学的/初级的”。'},
+ {id:'p294',w:'sufficient',ph:'/səˈfɪʃnt/',cn:'足够的；充分的',gs:'word',tag:'学习',lv:'B2',ex:"We don't have sufficient time to finish it.",exCn:'我们没有足够的时间完成它。',tip:'sufficient for + 事；反义 insufficient；比 enough 正式。'},
+ {id:'p295',w:'accurate',ph:'/ˈækjərət/',cn:'准确的；精确的',gs:'word',tag:'学习',lv:'B2',ex:'Please give me an accurate number.',exCn:'请给我一个准确的数字。',tip:'accurate 准确的；名词 accuracy。'},
+ {id:'p296',w:'consistent',ph:'/kənˈsɪstənt/',cn:'一致的；始终如一的',gs:'word',tag:'职场',lv:'B2',ex:'Her effort is consistent from day to day.',exCn:'她每天的努力都始终如一。',tip:'be consistent with（与…一致）；名词 consistency。'},
+ {id:'p297',w:'relevant',ph:'/ˈreləvənt/',cn:'相关的；切题的',gs:'word',tag:'学习',lv:'B2',ex:'Please keep your answer relevant to the question.',exCn:'回答请紧扣问题。',tip:'relevant to + 事；反义 irrelevant。'},
+ {id:'p298',w:'alternative',ph:'/ɔːlˈtɜːrnətɪv/',cn:'替代的；选择',gs:'word',tag:'日常口语',lv:'B2',ex:'Is there an alternative way to get there?',exCn:'还有别的路可以去那里吗？',tip:'alternative to + 事；作名词指“替代方案”。'},
+ {id:'p299',w:'inevitable',ph:'/ɪnˈevɪtəbl/',cn:'不可避免的',gs:'word',tag:'学习',lv:'B2',ex:'Some change is inevitable as we grow older.',exCn:'随着年龄增长，有些变化不可避免。',tip:'inevitable 不可避免；it is inevitable that…'},
+ {id:'p300',w:'sustainable',ph:'/səˈsteɪnəbl/',cn:'可持续的',gs:'word',tag:'生活',lv:'B2',ex:'We need a more sustainable way of living.',exCn:'我们需要更可持续的生活方式。',tip:'sustainable 可持续的；名词 sustainability。'}
+];
+
+/* ============================================================
+   2) 状态与遗忘曲线（SM-2 简化版：7 个盒子）
+   ============================================================ */
+const KEY = 'shici_v1';
+const TOP_OPTIONS = [10, 15, 20];       // 每天新词数可选档位（在「我的」页切换）
+function topN() { return TOP_OPTIONS.includes(st && st.topN) ? st.topN : 10; }
+const DAY = 86400000;
+const INTERVALS = [0, 1, 2, 4, 7, 15, 30]; // 盒子 0~6 对应的复习间隔（天）
+
+function dayNum(d = new Date()) {
+  return Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / DAY);
+}
+function loadState() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) { const s = JSON.parse(raw); s.learned = s.learned || {}; return s; }
+  } catch (e) {}
+  return { learned: {}, streak: 0, lastDay: 0, answered: 0, correct: 0, topN: 10 };
+}
+let st = loadState();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+
+function byId(id) { return WORDS.find(w => w.id === id); }
+function newList() { return WORDS.filter(w => !st.learned[w.id]); }
+function dueList() {
+  const t = dayNum();
+  return WORDS.filter(w => st.learned[w.id] && st.learned[w.id].due <= t)
+    .sort((a, b) => st.learned[a.id].due - st.learned[b.id].due);
+}
+function dueCount() { return dueList().length; }
+function newCount() { return Math.min(topN(), newList().length); }
+
+function touchDay() {
+  const t = dayNum();
+  if (st.lastDay === t) return;
+  if (st.lastDay === t - 1) st.streak = (st.streak || 0) + 1;
+  else st.streak = 1;
+  st.lastDay = t;
+}
+function grade(id, ok) {
+  touchDay();
+  const L = st.learned[id] || { box: 0, right: 0, wrong: 0, first: dayNum() };
+  if (ok) { L.box = Math.min(INTERVALS.length - 1, (L.box || 0) + 1); L.right = (L.right || 0) + 1; }
+  else { L.box = 0; L.wrong = (L.wrong || 0) + 1; }
+  L.due = dayNum() + INTERVALS[L.box];
+  st.learned[id] = L;
+  st.answered = (st.answered || 0) + 1;
+  if (ok) st.correct = (st.correct || 0) + 1;
+  save();
+}
+
+/* ============================================================
+   3) 出题与答题会话
+   ============================================================ */
+function shuffle(a) {
+  const b = a.slice();
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]];
+  }
+  return b;
+}
+function esc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+function makeQuestion(word) {
+  const others = shuffle(WORDS.filter(x => x.id !== word.id));
+  const types = ['en2cn', 'cn2en', 'cloze'];
+  let type = types[Math.floor(Math.random() * types.length)];
+  let prompt = '';
+  if (type === 'cloze') {
+    const re = new RegExp(word.w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+    if (!re.test(word.ex)) type = 'en2cn';
+    else prompt = word.ex.replace(re, '_____');
+  }
+  let sub = '', options = [];
+  if (type === 'en2cn') {
+    sub = '选出正确的意思'; prompt = word.w;
+    options = shuffle([word.cn, ...others.slice(0, 3).map(x => x.cn)]);
+  } else if (type === 'cn2en') {
+    sub = '选出对应的英文'; prompt = word.cn;
+    options = shuffle([word.w, ...others.slice(0, 3).map(x => x.w)]);
+  } else {
+    sub = '选词填空';
+    options = shuffle([word.w, ...others.slice(0, 3).map(x => x.w)]);
+  }
+  return { word, type, prompt, sub, options, answer: type === 'en2cn' ? word.cn : word.w };
+}
+
+let session = null;
+/* 连击表扬阶梯：连对 3 / 5 / 7 题触发。想加档位或改词，直接在这里增减 */
+const COMBO_PRAISE = [
+  { n: 3, text: 'Good!' },
+  { n: 5, text: 'Great!' },
+  { n: 7, text: 'Excellent!' }
+];
+
+function startSession(mode) {
+  let ids = [];
+  if (mode === 'learn') ids = newList().slice(0, topN()).map(w => w.id);
+  else if (mode === 'review') ids = dueList().map(w => w.id).slice(0, 30);
+  else if (mode === 'test') {
+    // 20 题定级测：B1 / B2 各抽 10 题，打乱顺序
+    const b1 = shuffle(WORDS.filter(w => w.lv === 'B1')).slice(0, 10);
+    const b2 = shuffle(WORDS.filter(w => w.lv === 'B2')).slice(0, 10);
+    ids = shuffle(b1.concat(b2)).map(w => w.id);
+    if (ids.length < 20) ids = shuffle(WORDS).slice(0, 20).map(w => w.id);
+  }
+  if (!ids.length) { alert(mode === 'review' ? '今天没有要复习的词' : '词库已经学完啦'); return; }
+  session = { mode, queue: ids.map(id => ({ id, retried: false })), idx: 0, correct: 0, total: 0, cur: null, done: false, combo: 0, maxCombo: 0 };
+  nextQuestion();
+  if (location.hash === '#session') render(); else location.hash = '#session';
+}
+function nextQuestion() {
+  if (session.idx >= session.queue.length) { session.done = true; return; }
+  session.cur = { q: makeQuestion(byId(session.queue[session.idx].id)), answered: false, chosen: null, ok: false };
+}
+function answer(opt) {
+  const cur = session && session.cur;
+  if (!cur || cur.answered) return;
+  cur.answered = true;
+  cur.chosen = opt;
+  cur.ok = (opt === cur.q.answer);
+  session.total++;
+  let praise = '';
+  if (cur.ok) {
+    session.correct++;
+    session.combo = (session.combo || 0) + 1;
+    session.maxCombo = Math.max(session.maxCombo || 0, session.combo);
+    const tier = COMBO_PRAISE.find(p => p.n === session.combo);
+    if (tier) praise = tier.text;
+  } else {
+    session.combo = 0;                 // 答错，连击归零
+  }
+  if (session.mode !== 'test') {
+    grade(cur.q.word.id, cur.ok);
+    if (!cur.ok) {
+      const item = session.queue[session.idx];
+      if (!item.retried) session.queue.push({ id: item.id, retried: true });
+    }
+  }
+  render();
+  if (praise) {
+    playComboSfx(session.combo);
+    showComboBanner(praise, session.combo);
+    praiseSay(praise);
+  }
+  setTimeout(() => {
+    const fb = document.querySelector('.fb');
+    if (fb && fb.scrollIntoView) fb.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }, 80);
+}
+function goNext() {
+  if (!session) return;
+  const banner = document.getElementById('comboBanner');
+  if (banner) banner.remove();          // 换题时收起表扬弹层，别挡住下一题/结果页
+  raCleanup();                          // 换题时停掉正在进行的跟读录音
+  session.idx++;
+  if (session.idx >= session.queue.length) session.done = true;
+  else nextQuestion();
+  render();
+}
+function finishSession() { session = null; go('#home'); }
+function quitSession() {
+  if (session && !session.done && session.total > 0 && !confirm('退出本次学习？已答的会保存。')) return;
+  session = null; go('#home');
+}
+
+/* ============================================================
+   4) 发音（浏览器自带 TTS，不花钱、不联网也能试）
+   ============================================================ */
+let voices = [];
+function loadVoices() { try { voices = speechSynthesis.getVoices() || []; } catch (e) {} }
+if ('speechSynthesis' in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+function say(text, rate, pitch) {
+  try {
+    if (!('speechSynthesis' in window)) { alert('这个浏览器不支持语音朗读'); return; }
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; u.rate = rate || 1; u.pitch = pitch || 1;
+    const v = voices.find(v => /^en-US/i.test(v.lang) && /Google|Samantha|Microsoft/i.test(v.name)) || voices.find(v => /^en/i.test(v.lang));
+    if (v) u.voice = v;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+function sayEl(btn) { say(btn.dataset.say, Number(btn.dataset.rate) || 1); }
+
+/* 连击表扬：英文语音（音调略高、语速轻快）+ 居中大字弹层 + 音效 */
+function praiseSay(text) { say(text, 1.02, 1.25); }
+
+/* 连击音效：Web Audio 现场合成，不用下载音频文件、断网也能响
+   3 = 叮咚两声；5 = 四音上行；7 = 小号角式 fanfare + 和弦 */
+let audioCtx = null;
+function getAudioCtx() {
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  } catch (e) { return null; }
+}
+function tone(ctx, freq, start, dur, type, vol) {
+  try {
+    const t0 = ctx.currentTime + start;
+    const osc = ctx.createOscillator();
+    const g = ctx.createGain();
+    osc.type = type || 'triangle';
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(vol || 0.15, t0 + 0.015);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g).connect(ctx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.03);
+  } catch (e) {}
+}
+const COMBO_SFX = {
+  3: [[659.25, 0, .16, 'triangle', .16], [880.0, .11, .28, 'triangle', .17], [1760.0, .11, .22, 'sine', .05]],
+  5: [[523.25, 0, .15, 'triangle', .15], [659.25, .09, .15, 'triangle', .15], [783.99, .18, .18, 'triangle', .16], [1046.5, .27, .42, 'triangle', .18], [1568.0, .27, .35, 'sine', .05]],
+  7: [[523.25, 0, .13, 'triangle', .14], [659.25, .08, .13, 'triangle', .14], [783.99, .16, .13, 'triangle', .15], [1046.5, .24, .13, 'triangle', .16],
+      [1306.8, .34, .16, 'triangle', .17], [1568.0, .42, .16, 'triangle', .18], [2093.0, .5, .55, 'triangle', .17],
+      [1046.5, .5, .55, 'triangle', .1], [1306.8, .5, .55, 'triangle', .09], [1568.0, .5, .55, 'triangle', .08]]
+};
+function playComboSfx(combo) {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  const seq = COMBO_SFX[combo] || COMBO_SFX[3];
+  for (const [f, s, d, type, v] of seq) tone(ctx, f, s, d, type, v);
+}
+
+/* 点击音效：所有按钮 / 选项 / 链接 / 底部 Tab 按下都有一声轻“嗒” */
+function playClickSfx(kind) {
+  const ctx = getAudioCtx();
+  if (!ctx) return;
+  if (kind === 'primary') {
+    tone(ctx, 620, 0, .09, 'triangle', .09);
+    tone(ctx, 930, .02, .07, 'sine', .045);
+  } else if (kind === 'tab') {
+    tone(ctx, 900, 0, .05, 'triangle', .065);
+  } else {
+    tone(ctx, 780, 0, .055, 'triangle', .07);
+  }
+}
+
+let comboBannerTimer = null;
+function showComboBanner(text, combo) {
+  const old = document.getElementById('comboBanner');
+  if (old) old.remove();
+  if (comboBannerTimer) clearTimeout(comboBannerTimer);
+  const el = document.createElement('div');
+  el.id = 'comboBanner';
+  el.className = 'combo-banner';
+  el.innerHTML = '<div class="cb-text">' + esc(text) + '</div><div class="cb-sub">🔥 连击 ×' + combo + '</div>';
+  document.body.appendChild(el);
+  comboBannerTimer = setTimeout(() => {
+    const n = document.getElementById('comboBanner');
+    if (n) n.remove();
+  }, 1300);
+}
+
+/* ============================================================
+   5) 页面渲染
+   ============================================================ */
+function go(h) { if (location.hash === h) render(); else location.hash = h; }
+
+function tabbar(active) {
+  const dc = dueCount();
+  return '<nav class="tabbar">' +
+    '<button class="' + (active === 'home' ? 'on' : '') + '" onclick="go(\'#home\')"><span class="ico">🏠</span>今日</button>' +
+    '<button class="' + (active === 'review' ? 'on' : '') + '" onclick="go(\'#review\')"><span class="ico">🔁</span>复习' + (dc ? '<i class="badge">' + dc + '</i>' : '') + '</button>' +
+    '<button class="' + (active === 'me' ? 'on' : '') + '" onclick="go(\'#me\')"><span class="ico">📊</span>我的</button>' +
+    '</nav>';
+}
+
+function viewHome() {
+  const nc = newCount(), dc = dueCount();
+  const learnedCount = Object.keys(st.learned).length;
+  const acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+  const hour = new Date().getHours();
+  const hi = hour < 11 ? '早上好' : hour < 18 ? '下午好' : '晚上好';
+  const canLearn = nc > 0, canReview = dc > 0;
+  let mainBtn = '';
+  if (canLearn) mainBtn = '<button class="btn primary big" onclick="startSession(\'learn\')">' + (canReview ? '开始今天的学习' : '开始学习新词') + '</button>';
+  else if (canReview) mainBtn = '<button class="btn primary big" onclick="startSession(\'review\')">去复习 ' + dc + ' 个词</button>';
+  else mainBtn = '<button class="btn primary big" disabled>今日已完成 🎉</button>';
+  let extra = '<button class="linkbtn" onclick="startSession(\'test\')">定级测（20 题）</button>';
+  if (canLearn && canReview) extra += '<button class="linkbtn" onclick="startSession(\'review\')">只复习</button>';
+  return '<header class="top">' +
+      '<div><div class="brand">十词</div><div class="brand-sub">10 WORDS A DAY</div></div>' +
+      '<div class="streak">🔥 ' + (st.streak || 0) + ' 天</div></header>' +
+    '<main class="wrap">' +
+      '<p class="hello">' + hi + '</p>' +
+      '<h1 class="h1">' + ((nc + dc) > 0 ? '今天也学 ' + topN() + ' 个词。' : '今天已经学完啦 🎉') + '</h1>' +
+      '<section class="today card">' +
+        '<div class="today-row"><div class="today-num"><b>' + nc + '</b><span>今日新词</span></div>' +
+        '<div class="today-div"></div><div class="today-num"><b>' + dc + '</b><span>待复习</span></div></div>' +
+        mainBtn + '<div class="today-links">' + extra + '</div>' +
+      '</section>' +
+      '<section class="stats">' +
+        '<div class="stat"><b>' + learnedCount + '</b><span>已学词</span></div>' +
+        '<div class="stat"><b>' + (st.streak || 0) + '</b><span>连续天数</span></div>' +
+        '<div class="stat"><b>' + acc + '%</b><span>正确率</span></div>' +
+      '</section>' +
+      '<section class="tipcard"><div class="tipcard-t">怎么用最省力</div><p>每天 ' + topN() + ' 个新词 + 到期复习，5–8 分钟。拿不准的词先点 🔊 听一遍再选。</p></section>' +
+    '</main>' + tabbar('home');
+}
+
+function viewReview() {
+  const due = dueList();
+  let body = '';
+  if (due.length) {
+    body = '<h1 class="h1">今天有 ' + due.length + ' 个词等你。</h1>' +
+      '<div class="list card">' + due.slice(0, 30).map(w => '<div class="wrow"><span class="w">' + esc(w.w) + '</span><span class="cn">' + esc(w.cn) + '</span></div>').join('') + '</div>' +
+      '<button class="btn primary big" onclick="startSession(\'review\')">开始复习</button>';
+  } else {
+    body = '<div class="empty card"><div class="empty-ico">🌿</div><h2>今天没有要复习的词</h2>' +
+      '<p>先去学几个新词吧。学过的词会按遗忘曲线（0/1/2/4/7/15/30 天）自动回来找你。</p>' +
+      '<button class="btn primary" onclick="go(\'#home\')">去今日学习</button></div>';
+  }
+  return '<header class="top"><div><div class="brand">复习</div><div class="brand-sub">SPACED REPETITION</div></div></header>' +
+    '<main class="wrap">' + body + '</main>' + tabbar('review');
+}
+
+function viewMe() {
+  const learned = Object.keys(st.learned).length;
+  const acc = st.answered ? Math.round(st.correct / st.answered * 100) : 0;
+  const boxes = [0, 0, 0, 0, 0, 0, 0];
+  Object.values(st.learned).forEach(L => { boxes[L.box || 0]++; });
+  const boxLabels = ['当天', '1天', '2天', '4天', '7天', '15天', '30天'];
+  return '<header class="top"><div><div class="brand">我的</div><div class="brand-sub">LOCAL ONLY</div></div></header>' +
+    '<main class="wrap">' +
+      '<section class="stats" style="margin-top:6px">' +
+        '<div class="stat"><b>' + learned + '</b><span>已学词</span></div>' +
+        '<div class="stat"><b>' + (st.streak || 0) + '</b><span>连续天数</span></div>' +
+        '<div class="stat"><b>' + acc + '%</b><span>总正确率</span></div>' +
+      '</section>' +
+      '<section class="card pad"><div class="tipcard-t">记忆盒子</div>' +
+        '<p class="mut">共 7 层：答对升一层，答错回第 0 层。每个盒子里的数字就是当前词数。</p>' +
+        '<div class="boxes">' + boxes.map((n, i) => '<div class="box"><b>' + n + '</b><span>' + boxLabels[i] + '</span></div>').join('') + '</div>' +
+      '</section>' +
+      '<section class="card pad"><div class="tipcard-t">设置</div>' +
+        '<div class="setrow"><span>每天新词数</span><div class="seg">' + TOP_OPTIONS.map(n => '<button class="seg-btn' + (topN() === n ? ' on' : '') + '" onclick="setTopN(' + n + ')">' + n + ' 个</button>').join('') + '</div></div>' +
+        '<div class="setrow"><span>发音</span><button class="linkbtn" onclick="sayEl(this)" data-say="Hello! This is your ten-word app.">🔊 试听</button></div>' +
+        '<div class="setrow"><span>词库</span><b>' + WORDS.length + ' 词（50 种子 + ' + (WORDS.length - 50) + ' 扩展）</b></div>' +
+        '<button class="btn ghost danger" onclick="resetAll()">清空学习记录</button>' +
+      '</section>' +
+      '<section class="card pad"><div class="tipcard-t">备份学习记录</div>' +
+        '<p class="mut">换手机或清缓存前先导出一份；导入会覆盖当前进度。</p>' +
+        '<div class="backup-row">' +
+          '<button class="btn ghost" onclick="exportData()">⬇ 导出备份</button>' +
+          '<button class="btn ghost" onclick="pickImportFile()">⬆ 导入备份</button>' +
+        '</div>' +
+        '<input type="file" id="importFile" accept=".json,application/json" style="display:none" onchange="importFileChange(this)">' +
+      '</section>' +
+      '<p class="foot">数据只保存在本机浏览器里，不上传。换手机前记得先导出备份。</p>' +
+    '</main>' + tabbar('me');
+}
+
+function viewSession() {
+  if (!session) return '';
+  if (session.done || session.idx >= session.queue.length) return viewResult();
+  const cur = session.cur;
+  const q = cur.q;
+  const n = session.queue.length;
+  const pct = Math.round(session.idx / n * 100);
+  const modeMap = { learn: '学新词', review: '复习', test: '定级测' };
+  const combo = session.combo || 0;
+  const comboHtml = combo > 0 ? '<span class="combo">🔥 连击 ×' + combo + '</span>' : '';
+  let opts = '';
+  for (const opt of q.options) {
+    let cls = 'opt';
+    if (cur.answered) {
+      if (opt === q.answer) cls += ' right';
+      else if (opt === cur.chosen) cls += ' wrong';
+      else cls += ' dim';
+    }
+    opts += '<button class="' + cls + '"' + (cur.answered ? ' disabled' : '') + ' data-opt="' + esc(opt) + '" onclick="answer(this.dataset.opt)">' + esc(opt) + '</button>';
+  }
+  let fb = '';
+  if (cur.answered) {
+    const w = q.word;
+    const rightText = q.type === 'en2cn' ? w.cn : w.w;
+    fb = '<div class="fb ' + (cur.ok ? 'ok' : 'no') + '">' +
+      '<div class="fb-head">' + (cur.ok ? '✓ 答对了' : '✕ 正确答案：' + esc(rightText)) + '</div>' +
+      '<div class="wd">' +
+        '<img class="wd-img" src="img/' + w.id + '.jpg" alt="' + esc(w.w) + ' 记忆插画" loading="lazy" onerror="this.remove()">' +
+        '<div class="wd-top"><div class="wd-w">' + esc(w.w) + ' <span class="ph">' + esc(w.ph) + '</span></div>' +
+        '<button class="speak" data-say="' + esc(w.w) + '" data-rate="1" onclick="sayEl(this)">🔊</button></div>' +
+        '<div class="wd-cn">' + esc(w.cn) + '<span class="tag">' + esc(w.tag) + '</span></div>' +
+        '<div class="wd-ex"><button class="speak" data-say="' + esc(w.ex) + '" data-rate="0.92" onclick="sayEl(this)">🔊 例句</button><span>' + esc(w.ex) + '<br><i>' + esc(w.exCn) + '</i></span></div>' +
+        '<div class="wd-tip">💡 ' + esc(w.tip) + '</div>' +
+        '<div class="read-along" id="readAlong"><div class="ra-title">🎤 跟读一下 <span>读 3 秒，回放听听像不像</span></div>' +
+          '<div class="ra-body" id="raBody"><button class="btn ghost ra-main" onclick="startReadAloud()">🎤 开始跟读（3 秒）</button></div></div>' +
+      '</div>' +
+      '<button class="btn primary big" style="margin-top:14px" onclick="goNext()">' + (session.idx + 1 >= session.queue.length ? '看结果' : '下一个') + '</button>' +
+    '</div>';
+  }
+  return '<div class="session">' +
+    '<div class="s-top"><button class="s-close" onclick="quitSession()">✕</button>' +
+      '<div class="s-bar"><i style="width:' + pct + '%"></i></div><div class="s-count">' + (session.idx + 1) + '/' + n + '</div></div>' +
+    '<div class="s-mode"><span>' + modeMap[session.mode] + '</span>' + comboHtml + '</div>' +
+    '<div class="q-card ' + (q.type === 'en2cn' ? 'q-en' : '') + '">' +
+      '<div class="q-sub">' + esc(q.sub) + '</div>' +
+      '<div class="q-text">' + esc(q.prompt) + '</div>' +
+      (q.type === 'en2cn' ? '<button class="speak" data-say="' + esc(q.word.w) + '" data-rate="1" onclick="sayEl(this)">🔊 听发音</button>' : '') +
+    '</div>' +
+    '<div class="opts">' + opts + '</div>' + fb +
+  '</div>';
+}
+
+/* ============================================================
+   跟读录音（MediaRecorder，只在本机浏览器里处理，不上传）
+   3 秒自动停 → 回放 → 自评「读对了 / 再练一次」
+   ============================================================ */
+const RA_SECONDS = 3;
+let ra = { state: 'idle', rec: null, stream: null, chunks: [], url: null, audio: null, timer: null, tick: null, mime: '' };
+
+function raRender(html) { const b = document.getElementById('raBody'); if (b) b.innerHTML = html; }
+function raStopTracks() {
+  try { if (ra.stream) ra.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+  ra.stream = null;
+}
+function raClearTimer() {
+  if (ra.timer) { clearTimeout(ra.timer); ra.timer = null; }
+  if (ra.tick) { clearInterval(ra.tick); ra.tick = null; }
+}
+function raCleanup() {
+  raClearTimer();
+  try { if (ra.rec && ra.rec.state !== 'inactive') ra.rec.stop(); } catch (e) {}
+  try { if (ra.audio) ra.audio.pause(); } catch (e) {}
+  raStopTracks();
+  if (ra.url) { try { URL.revokeObjectURL(ra.url); } catch (e) {} }
+  ra = { state: 'idle', rec: null, stream: null, chunks: [], url: null, audio: null, timer: null, tick: null, mime: '' };
+}
+function raError(msg) {
+  raCleanup();
+  raRender('<div class="ra-msg">' + msg + '</div><button class="btn ghost ra-main" onclick="startReadAloud()">🎤 重新试试</button>');
+}
+async function startReadAloud() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+    raError('这个浏览器不支持录音，换 Chrome / Edge 再试。'); return;
+  }
+  if (!window.isSecureContext) {
+    raError('当前页面不是 HTTPS，浏览器不让录音。手机用局域网 http 扫码打开时会这样——把 App 部署到 GitHub Pages（https）后就能用，或先在电脑上试。'); return;
+  }
+  raCleanup();
+  raRender('<div class="ra-rec"><span class="ra-dot"></span>正在准备麦克风…</div>');
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+  catch (e) { raError('没拿到麦克风权限：请在地址栏允许麦克风后点下面重试。'); return; }
+  // 等授权的时候可能已经切到下一题/结果页了
+  if (!document.getElementById('raBody')) { try { stream.getTracks().forEach(t => t.stop()); } catch (e) {} return; }
+  ra.stream = stream;
+  const types = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+  ra.mime = types.find(t => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } }) || '';
+  try {
+    ra.rec = ra.mime ? new MediaRecorder(stream, { mimeType: ra.mime }) : new MediaRecorder(stream);
+  } catch (e) { raError('录音初始化失败：' + (e.message || '未知错误')); return; }
+  ra.chunks = [];
+  ra.rec.ondataavailable = ev => { if (ev.data && ev.data.size) ra.chunks.push(ev.data); };
+  ra.rec.onstop = () => {
+    raStopTracks(); raClearTimer();
+    if (!document.getElementById('raBody')) return;   // 已切题，丢弃本次录音
+    if (!ra.chunks.length) { raError('没录到声音，再试一次。'); return; }
+    try {
+      const blob = new Blob(ra.chunks, { type: ra.mime || 'audio/webm' });
+      ra.url = URL.createObjectURL(blob);
+      ra.audio = new Audio(ra.url);
+      ra.audio.preload = 'auto';
+      ra.state = 'recorded';
+      raRender('<div class="ra-listen"><button class="btn ghost ra-btn" onclick="raPlay()">▶ 回放</button><button class="btn ghost ra-btn" onclick="startReadAloud()">🔁 重录</button></div>' +
+        '<div class="ra-self"><span>像不像？</span><button class="ra-good" onclick="raJudge(true)">✅ 读对了</button><button class="ra-again" onclick="raJudge(false)">🔁 再练一次</button></div>');
+    } catch (e) { raError('回放准备失败：' + (e.message || '未知错误')); }
+  };
+  try { ra.rec.start(); } catch (e) { raError('录音启动失败：' + (e.message || '未知错误')); return; }
+  ra.state = 'recording';
+  let left = RA_SECONDS;
+  raRender('<div class="ra-rec"><span class="ra-dot"></span>正在录音… <b id="raLeft">' + left + '</b> 秒（自动停）</div><button class="btn ghost ra-stop" onclick="raStop()">⏹ 读完了，提前停</button>');
+  ra.tick = setInterval(() => { left -= 1; const el = document.getElementById('raLeft'); if (el) el.textContent = Math.max(0, left); }, 1000);
+  ra.timer = setTimeout(() => raStop(), RA_SECONDS * 1000);
+}
+function raStop() {
+  raClearTimer();
+  if (ra.rec && ra.rec.state !== 'inactive') { try { ra.rec.stop(); } catch (e) {} }
+}
+function raPlay() {
+  if (!ra.audio) return;
+  try { ra.audio.currentTime = 0; ra.audio.play(); } catch (e) {}
+}
+function raJudge(ok) {
+  if (ok) {
+    ra.state = 'done';
+    if (session) session.readAloud = (session.readAloud || 0) + 1;   // 只记本次会话次数，音频不保存、不上传
+    raRender('<div class="ra-done">👍 已记下：读对了！想再稳一点可以再录一遍。</div><button class="btn ghost ra-main" onclick="startReadAloud()">🎤 再录一遍</button>');
+  } else {
+    startReadAloud();
+  }
+}
+
+/* 20 题定级测：按答对比例给出粗略 CEFR 等级 + 每日新词建议 */
+function testLevel(correct, total) {
+  const p = total ? correct / total : 0;
+  if (p < 0.25) return { code: 'A2', name: '起步', emoji: '🌱', suggest: 10, tips: '先把每天 10 个新词学稳，重点练日常口语短语，别急着加量。' };
+  if (p < 0.50) return { code: 'B1', name: '基础', emoji: '🌿', suggest: 10, tips: '日常表达能应付；保持每天 10–15 个词，答完多听例句发音。' };
+  if (p < 0.70) return { code: 'B1+', name: '稳', emoji: '🌿', suggest: 15, tips: '基础不错，可以试试每天 15 个新词，B2 词不要跳过。' };
+  if (p < 0.90) return { code: 'B2', name: '进阶', emoji: '🌳', suggest: 20, tips: '词汇量扎实，每天 20 个新词 + 到期复习，重点靠长间隔巩固。' };
+  return { code: 'B2+', name: '熟练', emoji: '🏆', suggest: 20, tips: '大部分词已掌握；保持每天 20 词，把时间多留给口语输出。' };
+}
+function applyTestSuggest(n) {
+  setTopN(n);
+  finishSession();
+}
+
+function viewResult() {
+  const isTest = session.mode === 'test';
+  const acc = session.total ? Math.round(session.correct / session.total * 100) : 0;
+  let title, sub, emoji, testRec = null;
+  if (isTest) {
+    testRec = testLevel(session.correct, session.total);
+    title = '定级结果：' + testRec.code + '（' + testRec.name + '）';
+    sub = session.total + ' 题答对 ' + session.correct + ' 题 · 正确率 ' + acc + '%';
+    emoji = testRec.emoji;
+  } else {
+    title = (session.total > 0 && session.correct === session.total) ? '全对，漂亮！' : '今天的任务完成了';
+    sub = '答对 ' + session.correct + ' / ' + session.total + ' 题 · 正确率 ' + acc + '%';
+    emoji = '🌱';
+  }
+  return '<div class="session result">' +
+    '<div class="res-emoji">' + emoji + '</div>' +
+    '<h1 class="res-h">' + title + '</h1>' +
+    '<p class="res-p">' + sub + '</p>' +
+    (session.maxCombo ? '<div class="res-combo">🔥 最高连击 ×' + session.maxCombo + '</div>' : '') +
+    '<div class="res-stats"><div><b>' + session.correct + '</b><span>答对</span></div>' +
+      '<div><b>' + (session.total - session.correct) + '</b><span>答错</span></div>' +
+      '<div><b>' + acc + '%</b><span>正确率</span></div></div>' +
+    (testRec ? '<div class="test-card"><div class="test-tips">💡 ' + testRec.tips + '</div>' +
+      (topN() !== testRec.suggest
+        ? '<button class="btn ghost" style="margin-top:12px" onclick="applyTestSuggest(' + testRec.suggest + ')">按建议设为每天 ' + testRec.suggest + ' 个词</button>'
+        : '<div class="test-ok">当前每天 ' + topN() + ' 个新词，正合适 ✓</div>') +
+      '</div>' : '') +
+    '<button class="btn primary big" onclick="finishSession()">回到今日</button></div>';
+}
+
+function setTopN(n) {
+  if (!TOP_OPTIONS.includes(n)) return;
+  st.topN = n;
+  save();
+  render();
+}
+
+/* 备份：导出 JSON 文件 / 从 JSON 文件导入（换手机或清缓存前用） */
+function exportData() {
+  try {
+    const data = Object.assign({ app: 'shici', version: 1, exportedAt: new Date().toISOString() }, st);
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const d = new Date(), pad = v => String(v).padStart(2, '0');
+    a.href = url;
+    a.download = '十词备份_' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 500);
+  } catch (e) { alert('导出失败：' + e.message); }
+}
+function pickImportFile() {
+  const inp = document.getElementById('importFile');
+  if (inp) inp.click();
+}
+function importDataText(text) {
+  let data;
+  try { data = JSON.parse(text); } catch (e) { alert('这个文件不是有效的备份（不是 JSON）'); return false; }
+  if (!data || typeof data !== 'object' || !data.learned || typeof data.learned !== 'object' || Array.isArray(data.learned)) {
+    alert('这个文件不像「十词」的备份文件'); return false;
+  }
+  if (!confirm('导入会覆盖当前的学习记录，继续吗？')) return false;
+  st = {
+    learned: data.learned || {},
+    streak: Number(data.streak) || 0,
+    lastDay: Number(data.lastDay) || 0,
+    answered: Number(data.answered) || 0,
+    correct: Number(data.correct) || 0,
+    topN: TOP_OPTIONS.includes(data.topN) ? data.topN : topN()
+  };
+  save();
+  render();
+  alert('导入成功：已学 ' + Object.keys(st.learned).length + ' 词，连续 ' + st.streak + ' 天');
+  return true;
+}
+function importFileChange(input) {
+  const f = input && input.files && input.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { importDataText(String(r.result || '')); input.value = ''; };
+  r.onerror = () => { alert('读取文件失败'); input.value = ''; };
+  r.readAsText(f);
+}
+
+function resetAll() {
+  if (!confirm('清空所有学习记录？这个操作不能撤销。')) return;
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  st = loadState();
+  render();
+}
+
+function render() {
+  const app = document.getElementById('app');
+  if (!app) return;
+  const h = (location.hash || '#home').slice(1);
+  if (h !== 'session' || !session || session.done) {
+    const b = document.getElementById('comboBanner');
+    if (b) b.remove();
+    raCleanup();
+  }
+  if (h === 'session') app.innerHTML = viewSession();
+  else if (h === 'review') app.innerHTML = viewReview();
+  else if (h === 'me') app.innerHTML = viewMe();
+  else app.innerHTML = viewHome();
+  window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => { if (location.hash !== '#session') session = null; render(); });
+
+/* 全局点击音效（捕获阶段先响，再执行按钮自己的逻辑） */
+document.addEventListener('click', (e) => {
+  try {
+    const t = e.target;
+    const el = t && t.closest ? t.closest('button, .linkbtn, a, [onclick]') : null;
+    if (!el || el.disabled) return;
+    const kind = el.classList.contains('primary') ? 'primary' : (el.closest('.tabbar') ? 'tab' : 'normal');
+    playClickSfx(kind);
+  } catch (err) {}
+}, true);
+
+/* 启动 */
+render();
+window.__app = { render, startSession, WORDS };
+
+/* ?demo=learn 方便截图/预览；?demo=review 直接复习 */
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const demo = qs.get('demo');
+  if (!demo) return;
+  if (demo === 'learn') startSession('learn');
+  else if (demo === 'review') { session = { mode: 'review', queue: dueList().map(w => ({ id: w.id, retried: false })), idx: 0, correct: 0, total: 0, cur: null, done: false, combo: 0, maxCombo: 0 }; if (!session.queue.length) session.queue = WORDS.slice(0, 5).map(w => ({ id: w.id, retried: false })); nextQuestion(); location.hash = '#session'; render(); }
+})();
+
+if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

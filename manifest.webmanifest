@@ -1,0 +1,16 @@
+{
+  "name": "十词 · 每天十个高频词",
+  "short_name": "十词",
+  "description": "自己用的英语词汇练习：每天 10 个高频词/短语，三种题型 + 遗忘曲线复习 + 发音。",
+  "start_url": "./index.html#home",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#faf7f0",
+  "theme_color": "#faf7f0",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

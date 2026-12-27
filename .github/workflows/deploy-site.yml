@@ -1,0 +1,30 @@
+name: deploy-site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.deploy/trigger'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and extract delta bundle
+        run: |
+          curl -fL --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 180 -o "$RUNNER_TEMP/delta.zip" "https://aka.doubaocdn.com/s/SrV07XMmA5"
+          ls -la "$RUNNER_TEMP/delta.zip"
+          unzip -q -o "$RUNNER_TEMP/delta.zip" -d .
+          rm -f .deploy/trigger
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "deploy: v1.6 (500 words, shici-v15)" || echo "no changes"
+          git push origin HEAD:main

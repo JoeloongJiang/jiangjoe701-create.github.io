@@ -79,6 +79,16 @@ html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
 .topn-val{cursor:pointer}
 .topn-input{outline:none;background:#fffbe9}
 .set-hint{font-size:11px;line-height:1.55;color:var(--muted);padding:0 0 8px;margin-top:-4px}
+/* v2.5 错词本 */
+.wb-note{display:inline-block;margin:0 0 10px;font-size:12px;font-weight:800;color:#8a5a16;background:#fff6e5;border:1px dashed #eed7b0;border-radius:10px;padding:5px 10px;line-height:1.45}
+.wb-note.done{color:var(--green-d);background:var(--soft);border-color:#cfe3d4}
+.wb-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.wb-line b{color:var(--green-d);font-size:15px}
+.wb-wrong{font-size:11px;font-weight:700;color:#b8403c;margin-left:4px;white-space:nowrap}
+.wb-row{align-items:center}
+.wb-more{font-size:12px;color:var(--muted);padding:8px 0 2px;text-align:center}
+.wb-count{font-size:12px;font-weight:800;color:#b8403c;margin-left:4px}
+.res-wb{display:inline-block;margin:-8px 0 20px;font-size:14px;font-weight:900;color:var(--green-d);background:var(--soft);border:1px solid #cfe3d4;border-radius:99px;padding:5px 14px}
 .backup-row{display:flex;gap:10px;margin-top:4px}
 .backup-row .btn{flex:1;padding:12px 8px;font-size:14px}
 .foot{font-size:12px;color:var(--muted);line-height:1.7;text-align:center;margin:16px 6px}
@@ -885,6 +895,22 @@ function tomorrowDueCount() {
 }
 function newCount() { return Math.min(topN(), newList().length); }
 
+/* v2.5 错词本：答错过的词自动收进来；再连续答对 WB_NEED 次（非重练）就移出 */
+const WB_NEED = 2;
+function inWrongBook(L) { return !!(L && L.wrong > 0 && (L.wbs || 0) < WB_NEED); }
+function wrongList() {
+  return WORDS.filter(w => inWrongBook(st.learned[w.id]))
+    .sort((a, b) => { const A = st.learned[a.id], B = st.learned[b.id]; return (B.wrong - A.wrong) || ((B.wbat || 0) - (A.wbat || 0)); });
+}
+function wrongCount() { return wrongList().length; }
+function wrongBookNote(w) {
+  const L = st.learned[w.id];
+  if (!L || !(L.wrong > 0)) return '';
+  const wbs = L.wbs || 0;
+  if (wbs >= WB_NEED) return '<div class="wb-note done">✅ 已移出错词本</div>';
+  return '<div class="wb-note">📕 错词本 · 错过 ' + L.wrong + ' 次 · 再连续答对 ' + (WB_NEED - wbs) + ' 次移出</div>';
+}
+
 function touchDay() {
   const t = dayNum();
   if (st.lastDay === t) return;
@@ -897,10 +923,13 @@ function grade(id, ok, isRetry) {
   const L = st.learned[id] || { box: 0, right: 0, wrong: 0, first: dayNum() };
   if (ok) {
     if (isRetry) L.box = 0;
-    else L.box = Math.min(INTERVALS.length - 1, (L.box || 0) + 1);
+    else {
+      L.box = Math.min(INTERVALS.length - 1, (L.box || 0) + 1);
+      if (L.wrong > 0) L.wbs = Math.min(WB_NEED, (L.wbs || 0) + 1); // 错词本：只算非重练的答对
+    }
     L.right = (L.right || 0) + 1;
   }
-  else { L.box = 0; L.wrong = (L.wrong || 0) + 1; }
+  else { L.box = 0; L.wrong = (L.wrong || 0) + 1; L.wbs = 0; L.wbat = Date.now(); }
   const t = dayNum();
   L.due = (isRetry && ok) ? t : t + INTERVALS[L.box];
   st.learned[id] = L;
@@ -965,6 +994,7 @@ function startSession(mode) {
   let ids = [];
   if (mode === 'learn') ids = newList().slice(0, topN()).map(w => w.id);
   else if (mode === 'review') ids = dueList().map(w => w.id).slice(0, 30);
+  else if (mode === 'wrong') ids = shuffle(wrongList().map(w => w.id)).slice(0, 30);
   else if (mode === 'test') {
     // 20 题定级测：B1 / B2 各抽 10 题，打乱顺序
     const b1 = shuffle(WORDS.filter(w => w.lv === 'B1')).slice(0, 10);
@@ -972,8 +1002,8 @@ function startSession(mode) {
     ids = shuffle(b1.concat(b2)).map(w => w.id);
     if (ids.length < 20) ids = shuffle(WORDS).slice(0, 20).map(w => w.id);
   }
-  if (!ids.length) { alert(mode === 'review' ? '今天没有要复习的词' : '词库已经学完啦'); return; }
-  session = { mode, queue: ids.map(id => ({ id, retried: false })), idx: 0, correct: 0, total: 0, cur: null, done: false, combo: 0, maxCombo: 0, comboRewarded: false };
+  if (!ids.length) { alert(mode === 'review' ? '今天没有要复习的词' : mode === 'wrong' ? '错词本里还没有词，先去学新词吧' : '词库已经学完啦'); return; }
+  session = { mode, queue: ids.map(id => ({ id, retried: false })), idx: 0, correct: 0, total: 0, cur: null, done: false, combo: 0, maxCombo: 0, comboRewarded: false, wbCleared: 0 };
   nextQuestion();
   if (location.hash === '#session') render(); else location.hash = '#session';
 }
@@ -1005,7 +1035,9 @@ function answer(opt) {
   if (session.mode !== 'test') {
     const item = session.queue[session.idx];
     const isRetry = !!(item && item.retried);
+    const wasInWB = inWrongBook(st.learned[cur.q.word.id]);
     grade(cur.q.word.id, cur.ok, isRetry);
+    if (wasInWB && !inWrongBook(st.learned[cur.q.word.id])) session.wbCleared = (session.wbCleared || 0) + 1;
     if (!cur.ok && !isRetry) session.queue.push({ id: item.id, retried: true });
   }
   render();
@@ -1249,6 +1281,7 @@ function viewHome() {
   else mainBtn = '<button class="btn primary big" disabled>今日已完成 🎉</button>';
   let extra = '<button class="linkbtn" onclick="startSession(\'test\')">定级测（20 题）</button>';
   if (canLearn && canReview) extra += '<button class="linkbtn" onclick="startSession(\'review\')">只复习</button>';
+  if (wrongCount()) extra += '<button class="linkbtn" onclick="startSession(\'wrong\')">错词本（' + wrongCount() + '）</button>';
   let head;
   if (nc > 0) head = '今天也学 ' + nc + ' 个词。';
   else if (dc > 0) head = topN() === 0 ? '今天只复习，不学新词。' : '今天来复习 ' + dc + ' 个词。';
@@ -1291,8 +1324,27 @@ function viewReview() {
       '<p>先去学几个新词吧。学过的词会按遗忘曲线（0/1/2/4/7/15/30 天）自动回来找你。' + (tmrw ? '明天有 ' + tmrw + ' 个词到期复习。' : '') + '</p>' +
       '<button class="btn primary" onclick="go(\'#home\')">去今日学习</button></div>';
   }
+  const wb = wrongList();
+  let wbHtml = '';
+  if (wb.length) {
+    wbHtml = '<section class="card pad" style="margin-top:16px">' +
+      '<div class="tipcard-t">📕 错词本<span class="wb-count">' + wb.length + ' 个</span></div>' +
+      '<p class="mut">答错过的词都会自动收进来；再连续答对 ' + WB_NEED + ' 次就移出（答错当轮的重练不算）。最常错的排在最前面。</p>' +
+      '<div class="wb-list">' + wb.slice(0, 50).map(w => {
+        const L = st.learned[w.id] || {};
+        return '<div class="wrow wb-row"><span class="w">' + esc(w.w) + '<small class="wb-wrong">错 ' + (L.wrong || 1) + ' 次</small></span><span class="cn">' + esc(w.cn) + '</span></div>';
+      }).join('') + (wb.length > 50 ? '<div class="wb-more">…还有 ' + (wb.length - 50) + ' 个，复习时会轮到</div>' : '') + '</div>' +
+      '<button class="btn primary big" style="margin-top:12px" onclick="startSession(\'wrong\')">集中复习错词（' + Math.min(wb.length, 30) + ' 个）</button>' +
+      (wb.length > 30 ? '<p class="mut" style="margin:8px 0 0">错词比较多，一轮最多 30 个，复习完再开下一轮。</p>' : '') +
+      '</section>';
+  } else {
+    wbHtml = '<section class="card pad" style="margin-top:16px">' +
+      '<div class="tipcard-t">📕 错词本</div>' +
+      '<p class="mut" style="margin-bottom:0">还没有错词。答错的词会自动收进来，再连续答对 ' + WB_NEED + ' 次就移出。</p>' +
+      '</section>';
+  }
   return '<header class="top"><div><div class="brand">复习</div><div class="brand-sub">SPACED REPETITION</div></div></header>' +
-    '<main class="wrap">' + body + '</main>' + tabbar('review');
+    '<main class="wrap">' + body + wbHtml + '</main>' + tabbar('review');
 }
 
 function viewMe() {
@@ -1311,6 +1363,7 @@ function viewMe() {
       '<section class="card pad"><div class="tipcard-t">记忆盒子</div>' +
         '<p class="mut">共 7 层：答对升一层，答错回第 0 层。每个盒子里的数字就是当前词数。</p>' +
         '<div class="boxes">' + boxes.map((n, i) => '<div class="box"><b>' + n + '</b><span>' + boxLabels[i] + '</span></div>').join('') + '</div>' +
+        '<div class="wb-line"><span>📕 错词本 <b>' + wrongCount() + '</b> 个</span>' + (wrongCount() ? '<button class="linkbtn" onclick="startSession(\'wrong\')">去复习</button>' : '<span>答错的词会自动收进来</span>') + '</div>' +
       '</section>' +
       '<section class="card pad"><div class="tipcard-t">设置</div>' +
         '<div class="setrow"><span>每天新词数</span><div class="topn-ctl">' +
@@ -1353,7 +1406,7 @@ function viewSession() {
   const q = cur.q;
   const n = session.queue.length;
   const pct = Math.round(session.idx / n * 100);
-  const modeMap = { learn: '学新词', review: '复习', test: '定级测' };
+  const modeMap = { learn: '学新词', review: '复习', test: '定级测', wrong: '错词本' };
   const combo = session.combo || 0;
   const comboHtml = combo > 0 ? '<span class="combo">🔥 连击 ×' + combo + '</span>' : '';
   let opts = '';
@@ -1370,8 +1423,10 @@ function viewSession() {
   if (cur.answered) {
     const w = q.word;
     const rightText = q.type === 'en2cn' ? w.cn : w.w;
+    const wbNote = session.mode === 'test' ? '' : wrongBookNote(w);
     fb = '<div class="fb ' + (cur.ok ? 'ok' : 'no') + '">' +
       '<div class="fb-head">' + (cur.ok ? '✓ 答对了' : '✕ 正确答案：' + esc(rightText)) + '</div>' +
+      wbNote +
       '<div class="wd">' +
         '<img class="wd-img" src="img/' + w.id + '.jpg" alt="' + esc(w.w) + ' 记忆插画" loading="lazy" onerror="this.remove()">' +
         '<div class="wd-top"><div class="wd-w">' + esc(w.w) + ' <span class="ph">' + esc(w.ph) + '</span></div>' +
@@ -1683,6 +1738,7 @@ function applyTestSuggest(n) {
 
 function viewResult() {
   const isTest = session.mode === 'test';
+  const isWrong = session.mode === 'wrong';
   const acc = session.total ? Math.round(session.correct / session.total * 100) : 0;
   let title, sub, emoji, testRec = null;
   if (isTest) {
@@ -1691,15 +1747,26 @@ function viewResult() {
     sub = session.total + ' 题答对 ' + session.correct + ' 题 · 正确率 ' + acc + '%';
     emoji = testRec.emoji;
   } else {
-    title = (session.total > 0 && session.correct === session.total) ? '全对，漂亮！' : '今天的任务完成了';
+    title = isWrong
+      ? ((session.total > 0 && session.correct === session.total) ? '错词全对，漂亮！' : '错词本轮复习完了')
+      : ((session.total > 0 && session.correct === session.total) ? '全对，漂亮！' : '今天的任务完成了');
     sub = '答对 ' + session.correct + ' / ' + session.total + ' 题 · 正确率 ' + acc + '%';
-    emoji = '🌱';
+    emoji = isWrong ? '📕' : '🌱';
+  }
+  let wbRes = '';
+  if (isWrong) {
+    const cleared = session.wbCleared || 0;
+    const remain = wrongCount();
+    wbRes = cleared > 0
+      ? '📕 本轮移出错词本 ' + cleared + ' 个' + (remain ? '，还剩 ' + remain + ' 个' : '，错词本清空啦 🎉')
+      : '📕 本轮移出 0 个：错词要连续答对 ' + WB_NEED + ' 次才移出（重练不算），再来一轮吧';
   }
   return '<div class="session result">' +
     '<div class="res-emoji">' + emoji + '</div>' +
     '<h1 class="res-h">' + title + '</h1>' +
     '<p class="res-p">' + sub + '</p>' +
     (session.maxCombo ? '<div class="res-combo">🔥 最高连击 ×' + session.maxCombo + '</div>' : '') +
+    (wbRes ? '<div class="res-wb">' + wbRes + '</div>' : '') +
     '<div class="res-stats"><div><b>' + session.correct + '</b><span>答对</span></div>' +
       '<div><b>' + (session.total - session.correct) + '</b><span>答错</span></div>' +
       '<div><b>' + acc + '%</b><span>正确率</span></div></div>' +
@@ -1871,12 +1938,13 @@ document.addEventListener('click', (e) => {
 render();
 window.__app = { render, startSession, WORDS };
 
-/* ?demo=learn 方便截图/预览；?demo=review 直接复习 */
+/* ?demo=learn 方便截图/预览；?demo=review 直接复习；?demo=wrong 直接错词本 */
 (function () {
   const qs = new URLSearchParams(location.search);
   const demo = qs.get('demo');
   if (!demo) return;
   if (demo === 'learn') startSession('learn');
+  else if (demo === 'wrong') startSession('wrong');
   else if (demo === 'review') { session = { mode: 'review', queue: dueList().map(w => ({ id: w.id, retried: false })), idx: 0, correct: 0, total: 0, cur: null, done: false, combo: 0, maxCombo: 0 }; if (!session.queue.length) session.queue = WORDS.slice(0, 5).map(w => ({ id: w.id, retried: false })); nextQuestion(); location.hash = '#session'; render(); }
 })();
 

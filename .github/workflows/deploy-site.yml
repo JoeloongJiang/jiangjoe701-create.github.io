@@ -15,12 +15,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download and extract site bundle
+      - name: Download and extract delta bundle
         run: |
-          curl -fsSL -o "$RUNNER_TEMP/site.zip" "https://aka.doubaocdn.com/s/neutQ0VbnO"
-          mkdir -p "$RUNNER_TEMP/site"
-          unzip -q -o "$RUNNER_TEMP/site.zip" -d "$RUNNER_TEMP/site"
-          cp -a "$RUNNER_TEMP/site/." .
+          curl -fL --retry 3 --retry-delay 2 --connect-timeout 20 --max-time 180 -o "$RUNNER_TEMP/delta.zip" "https://aka.doubaocdn.com/s/ON039nEVQg"
+          ls -la "$RUNNER_TEMP/delta.zip"
+          unzip -q -o "$RUNNER_TEMP/delta.zip" -d .
           rm -f .deploy/trigger
       - name: Commit and push
         run: |

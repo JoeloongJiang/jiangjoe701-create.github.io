@@ -68,9 +68,17 @@ html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
 .setrow:last-of-type{border-bottom:0}
 .set-sub{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:2px}
 .setrow b{font-weight:700;color:var(--muted);font-size:13px;text-align:right}
-.seg{display:flex;gap:6px}
-.seg-btn{border:1px solid var(--line);background:#fff;border-radius:10px;padding:6px 10px;font-family:inherit;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer}
-.seg-btn.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 10px rgba(31,111,74,.25)}
+/* v2.4 每天新词数：左侧「10 个」点一下回到默认 10 + 右侧上下箭头步进器（中间数字点一下直接输入，范围 0–100） */
+.topn-ctl{display:flex;align-items:center;gap:8px}
+.topn-reset{border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;font-family:inherit;font-weight:900;font-size:14px;color:var(--muted);cursor:pointer;line-height:1;white-space:nowrap}
+.topn-reset.on{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 4px 10px rgba(31,111,74,.25)}
+.topn-steps{display:flex;flex-direction:column;width:64px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.topn-step{border:0;height:30px;background:#f1f7f2;color:var(--green);font-size:11px;font-weight:900;line-height:1;padding:0;cursor:pointer;font-family:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.topn-step:disabled{opacity:.3;cursor:default}
+.topn-val,.topn-input{height:32px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff;width:100%;text-align:center;font-family:inherit;font-size:17px;font-weight:900;color:var(--green-d);padding:0;line-height:32px}
+.topn-val{cursor:pointer}
+.topn-input{outline:none;background:#fffbe9}
+.set-hint{font-size:11px;line-height:1.55;color:var(--muted);padding:0 0 8px;margin-top:-4px}
 .backup-row{display:flex;gap:10px;margin-top:4px}
 .backup-row .btn{flex:1;padding:12px 8px;font-size:14px}
 .foot{font-size:12px;color:var(--muted);line-height:1.7;text-align:center;margin:16px 6px}
@@ -192,10 +200,12 @@ html,body{margin:0;padding:0;background:#e9e3d6;color:var(--ink);
 /* ===== 全局交互反馈：悬停 / 按下 / 聚焦 ===== */
 button{cursor:pointer}
 button:disabled{cursor:default}
-.btn,.opt,.linkbtn,.speak,.s-close,.tabbar button,.tabbar button .ico,.seg-btn{transition:transform .12s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,filter .18s ease,opacity .18s ease}
+.btn,.opt,.linkbtn,.speak,.s-close,.tabbar button,.tabbar button .ico,.topn-step,.topn-val,.topn-input,.topn-reset{transition:transform .12s ease,box-shadow .18s ease,background-color .18s ease,border-color .18s ease,color .18s ease,filter .18s ease,opacity .18s ease}
 .btn:active:not(:disabled),.opt:active:not(:disabled),.speak:active,.s-close:active{transform:scale(.96)}
 .linkbtn:active{transform:scale(.95)}
-.seg-btn:active{transform:scale(.94)}
+.topn-step:not(:disabled):active{background:#dceee2}
+.topn-val:active{background:#f3faf5}
+.topn-reset:active{transform:scale(.95)}
 .tabbar button:active{transform:scale(.93)}
 button:focus-visible{outline:3px solid rgba(255,138,61,.55);outline-offset:2px}
 @media (hover:hover) and (pointer:fine){
@@ -204,7 +214,9 @@ button:focus-visible{outline:3px solid rgba(255,138,61,.55);outline-offset:2px}
   .btn.danger:hover{background:#fdf0ee;border-color:#f0c7c2}
   .opt:not(:disabled):hover{border-color:var(--green);background:#f3faf5;transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,111,74,.14)}
   .linkbtn:hover{background:rgba(31,111,74,.09);border-radius:10px;color:var(--green-d)}
-  .seg-btn:not(.on):hover{border-color:var(--green);color:var(--green);background:#f3faf5}
+  .topn-reset:not(.on):hover{border-color:var(--green);color:var(--green);background:#f3faf5}
+  .topn-step:not(:disabled):hover{background:#e3f1e7}
+  .topn-val:hover{background:#f3faf5}
   .speak:hover{background:#dcecdf;transform:translateY(-1px)}
   .s-close:hover{background:#f4f1e8;border-color:#cfc8b8;color:var(--ink);transform:scale(1.06)}
   .tabbar button:hover{color:var(--green);background:rgba(31,111,74,.06)}
@@ -834,8 +846,15 @@ const WORDS = [
    2) 状态与遗忘曲线（SM-2 简化版：7 个盒子）
    ============================================================ */
 const KEY = 'shici_v1';
-const TOP_OPTIONS = [10, 15, 20];       // 每天新词数可选档位（在「我的」页切换）
-function topN() { return TOP_OPTIONS.includes(st && st.topN) ? st.topN : 10; }
+const TOP_MIN = 0, TOP_MAX = 100, TOP_STEP = 5, TOP_DEFAULT = 10; // 每天新词数：0–100 任意整数，上下箭头每次 ±5（在「我的」页调）
+function normalizeTopN(v) {
+  if (v === '' || v === null || v === undefined) return TOP_DEFAULT;
+  const n = Math.round(Number(v));
+  if (!Number.isFinite(n)) return TOP_DEFAULT;
+  return Math.max(TOP_MIN, Math.min(TOP_MAX, n));
+}
+function topN() { return normalizeTopN(st ? st.topN : TOP_DEFAULT); }
+let topEditing = false, topnHoldDelay = null, topnHoldRepeat = null, topnHeldRepeats = 0;
 const DAY = 86400000;
 const INTERVALS = [0, 1, 2, 4, 7, 15, 30]; // 盒子 0~6 对应的复习间隔（天）
 
@@ -1226,15 +1245,25 @@ function viewHome() {
   let mainBtn = '';
   if (canLearn) mainBtn = '<button class="btn primary big" onclick="startSession(\'learn\')">' + (canReview ? '开始今天的学习' : '开始学习新词') + '</button>';
   else if (canReview) mainBtn = '<button class="btn primary big" onclick="startSession(\'review\')">去复习 ' + dc + ' 个词</button>';
+  else if (topN() === 0 && newList().length > 0) mainBtn = '<button class="btn primary big" disabled>今天不学新词</button>';
   else mainBtn = '<button class="btn primary big" disabled>今日已完成 🎉</button>';
   let extra = '<button class="linkbtn" onclick="startSession(\'test\')">定级测（20 题）</button>';
   if (canLearn && canReview) extra += '<button class="linkbtn" onclick="startSession(\'review\')">只复习</button>';
+  let head;
+  if (nc > 0) head = '今天也学 ' + nc + ' 个词。';
+  else if (dc > 0) head = topN() === 0 ? '今天只复习，不学新词。' : '今天来复习 ' + dc + ' 个词。';
+  else if (newList().length === 0) head = '全部词都学完啦 🎉';
+  else if (topN() === 0) head = '今天不学新词，休息一下。';
+  else head = '今天已经学完啦 🎉';
+  const tipText = topN() === 0
+    ? '今天不学新词，到期复习清掉就行。拿不准的词先点 🔊 听一遍再选。'
+    : '每天 ' + topN() + ' 个新词 + 到期复习，约 ' + Math.max(1, Math.round(topN() * 0.6)) + ' 分钟。拿不准的词先点 🔊 听一遍再选。';
   return '<header class="top">' +
       '<div><div class="brand">十词</div><div class="brand-sub">10 WORDS A DAY</div></div>' +
       '<div class="streak">🔥 ' + (st.streak || 0) + ' 天</div></header>' +
     '<main class="wrap">' +
       '<p class="hello">' + hi + '</p>' +
-      '<h1 class="h1">' + ((nc + dc) > 0 ? '今天也学 ' + topN() + ' 个词。' : '今天已经学完啦 🎉') + '</h1>' +
+      '<h1 class="h1">' + head + '</h1>' +
       '<section class="today card">' +
         '<div class="today-row"><div class="today-num"><b>' + nc + '</b><span>今日新词</span></div>' +
         '<div class="today-div"></div><div class="today-num"><b>' + dc + '</b><span>待复习</span></div></div>' +
@@ -1245,7 +1274,7 @@ function viewHome() {
         '<div class="stat"><b>' + (st.streak || 0) + '</b><span>连续天数</span></div>' +
         '<div class="stat"><b>' + acc + '%</b><span>正确率</span></div>' +
       '</section>' +
-      '<section class="tipcard"><div class="tipcard-t">怎么用最省力</div><p>每天 ' + topN() + ' 个新词 + 到期复习，5–8 分钟。拿不准的词先点 🔊 听一遍再选。</p></section>' +
+      '<section class="tipcard"><div class="tipcard-t">怎么用最省力</div><p>' + tipText + '</p></section>' +
     '</main>' + tabbar('home');
 }
 
@@ -1284,7 +1313,17 @@ function viewMe() {
         '<div class="boxes">' + boxes.map((n, i) => '<div class="box"><b>' + n + '</b><span>' + boxLabels[i] + '</span></div>').join('') + '</div>' +
       '</section>' +
       '<section class="card pad"><div class="tipcard-t">设置</div>' +
-        '<div class="setrow"><span>每天新词数</span><div class="seg">' + TOP_OPTIONS.map(n => '<button class="seg-btn' + (topN() === n ? ' on' : '') + '" onclick="setTopN(' + n + ')">' + n + ' 个</button>').join('') + '</div></div>' +
+        '<div class="setrow"><span>每天新词数</span><div class="topn-ctl">' +
+          '<button class="topn-reset' + (topN() === TOP_DEFAULT ? ' on' : '') + '" id="topnReset" onclick="setTopN(' + TOP_DEFAULT + ')" title="点一下回到每天 10 个（十词默认）" aria-label="回到每天 10 个">10 个</button>' +
+          '<div class="topn-steps">' +
+            '<button class="topn-step" id="topnUp" onclick="topnClick(event,' + TOP_STEP + ')" onpointerdown="topnHoldStart(event,' + TOP_STEP + ')" onpointerup="topnHoldEnd()" onpointerleave="topnHoldEnd()" onpointercancel="topnHoldEnd()"' + (topN() >= TOP_MAX ? ' disabled' : '') + ' aria-label="每天新词数加 ' + TOP_STEP + '">▲</button>' +
+            (topEditing
+              ? '<input class="topn-input" id="topnInput" type="text" inputmode="numeric" maxlength="3" value="' + topN() + '" oninput="topnInputFilter(this)" onkeydown="topnInputKey(event)" onblur="commitTopNEdit()" aria-label="每天新词数">'
+              : '<button class="topn-val" id="topnVal" onclick="startTopNEdit()" title="点一下直接输入数字（0–100）" aria-label="当前每天 ' + topN() + ' 个，点一下输入数字">' + topN() + '</button>') +
+            '<button class="topn-step" id="topnDown" onclick="topnClick(event,-' + TOP_STEP + ')" onpointerdown="topnHoldStart(event,-' + TOP_STEP + ')" onpointerup="topnHoldEnd()" onpointerleave="topnHoldEnd()" onpointercancel="topnHoldEnd()"' + (topN() <= TOP_MIN ? ' disabled' : '') + ' aria-label="每天新词数减 ' + TOP_STEP + '">▼</button>' +
+          '</div>' +
+        '</div></div>' +
+        '<div class="set-hint" id="topnHint" style="display:' + (topnHintText(topN()) ? 'block' : 'none') + '">' + esc(topnHintText(topN())) + '</div>' +
         '<div class="setrow"><span>发音试听<small class="set-sub">测试系统英语语音</small></span><button class="linkbtn" onclick="sayEl(this)" data-say="Hello! This app helps you learn ten words a day.">' + spkIcon() + ' 试听</button></div>' +
         '<div class="setrow"><span>词库</span><b>' + WORDS.length + ' 词（50 种子 + ' + (WORDS.length - 50) + ' 扩展）</b></div>' +
         '<button class="btn ghost danger" onclick="resetAll()">清空学习记录</button>' +
@@ -1673,10 +1712,76 @@ function viewResult() {
 }
 
 function setTopN(n) {
-  if (!TOP_OPTIONS.includes(n)) return;
-  st.topN = n;
+  st.topN = normalizeTopN(n);
+  topEditing = false;
   save();
   render();
+}
+function stepTopN(d) {
+  const cur = topN();
+  const next = normalizeTopN(cur + d);
+  if (next === cur) return false;
+  st.topN = next;
+  save();
+  updateTopNDom();
+  return true;
+}
+function topnHintText(n) {
+  if (n === 0) return '设为 0：今天不学新词，只复习到期的词。';
+  if (n > 30) return '一天 ' + n + ' 个新词再加到期复习，量不小；跟不上随时调回来。';
+  return '';
+}
+function updateTopNDom() {
+  const n = topN();
+  const val = document.getElementById('topnVal');
+  if (!val) return;
+  val.textContent = n;
+  const up = document.getElementById('topnUp'), down = document.getElementById('topnDown');
+  if (up) up.disabled = n >= TOP_MAX;
+  if (down) down.disabled = n <= TOP_MIN;
+  const rs = document.getElementById('topnReset');
+  if (rs) rs.className = 'topn-reset' + (n === TOP_DEFAULT ? ' on' : '');
+  const hint = document.getElementById('topnHint');
+  if (hint) { const h = topnHintText(n); hint.style.display = h ? 'block' : 'none'; hint.textContent = h; }
+}
+/* 点中间数字 → 原地变输入框；回车 / 失焦确认，Esc 取消；空着或乱填恢复原值，超范围夹到 0–100 */
+function startTopNEdit() {
+  if (topEditing) return;
+  topEditing = true;
+  render();
+  setTimeout(() => { const el = document.getElementById('topnInput'); if (el) { el.focus(); try { el.select(); } catch (e) {} } }, 30);
+}
+function topnInputFilter(el) { el.value = el.value.replace(/[^0-9]/g, ''); }
+function topnInputKey(ev) {
+  if (ev.key === 'Enter') { ev.preventDefault(); commitTopNEdit(); }
+  else if (ev.key === 'Escape') { topEditing = false; render(); }
+}
+function commitTopNEdit() {
+  if (!topEditing) return;
+  topEditing = false;
+  const el = document.getElementById('topnInput');
+  const raw = el ? el.value.trim() : '';
+  if (raw === '') { render(); return; }
+  setTopN(parseInt(raw, 10));
+}
+/* 长按箭头连续加减：按住 0.45 秒后每 110ms 走一步 */
+function topnHoldStart(ev, d) {
+  if (ev.button !== undefined && ev.button !== 0) return;
+  topnHeldRepeats = 0;
+  topnHoldEnd();
+  topnHoldDelay = setTimeout(() => {
+    topnHoldRepeat = setInterval(() => {
+      if (!stepTopN(d)) topnHoldEnd(); else topnHeldRepeats++;
+    }, 110);
+  }, 450);
+}
+function topnHoldEnd() {
+  if (topnHoldDelay) { clearTimeout(topnHoldDelay); topnHoldDelay = null; }
+  if (topnHoldRepeat) { clearInterval(topnHoldRepeat); topnHoldRepeat = null; }
+}
+function topnClick(ev, d) {
+  if (topnHeldRepeats > 0) { topnHeldRepeats = 0; return; }
+  stepTopN(d);
 }
 
 /* 备份：导出 JSON 文件 / 从 JSON 文件导入（换手机或清缓存前用） */
@@ -1711,7 +1816,7 @@ function importDataText(text) {
     lastDay: Number(data.lastDay) || 0,
     answered: Number(data.answered) || 0,
     correct: Number(data.correct) || 0,
-    topN: TOP_OPTIONS.includes(data.topN) ? data.topN : topN()
+    topN: data.topN === undefined ? topN() : normalizeTopN(data.topN)
   };
   save();
   render();

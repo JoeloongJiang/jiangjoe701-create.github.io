@@ -10,7 +10,7 @@ EPOP式词汇App/
 │  ├─ index.html                   600 词版：今日 / 学习 / 复习 / 我的，3 种题型，遗忘曲线复习，发音，记忆插画，连击特效，跟读评分，每日新词数设置，备份导入导出
 │  ├─ img/p01.jpg … p600.jpg       600 张统一风格记忆插画（480×480，共约 19.3MB）
 │  ├─ manifest.webmanifest         PWA 配置（添加到主屏幕）
-│  ├─ sw.js                        离线缓存（含 600 张插画，缓存名 shici-v20）
+│  ├─ sw.js                        离线缓存（含 600 张插画，缓存名 shici-v21）
 │  ├─ icon-192.png / icon-512.png  App 图标
 │  ├─ icon.ico                     Windows 快捷方式图标
 ├─ 手机扫码打开.vbs             ← 桌面「十词-手机扫码」快捷方式调用的脚本（静默启动小服务）
@@ -35,7 +35,7 @@ EPOP式词汇App/
 - 手机相机 / 微信扫 `十词_线上二维码.png` 即可打开；手机 Chrome 里点右上角菜单 →「添加到主屏幕」，以后从桌面图标进。
 - 线上是 **https**：跟读录音在手机上也能用（第一次点跟读，浏览器问麦克风权限点「允许」）；首次打开会缓存约 19.3MB 资源（等十来秒），之后断网也能用。
 - 电脑桌面新增 **「十词-手机版」** 快捷方式，双击用默认浏览器打开线上版；原来的「十词」（本地 Chrome 小窗）和「十词-手机扫码」（仅同 WiFi 局域网）继续保留。
-- 线上内容与本地 `app/` 完全一致（v2.0 / 600 词 / 缓存名 `shici-v20`）。
+- 线上内容与本地 `app/` 完全一致（v2.1 / 600 词 / 缓存名 `shici-v21`）。
 
 ## 马上看效果（电脑：双击桌面「十词」）
 
@@ -64,10 +64,11 @@ EPOP式词汇App/
 - v1.8 新增 p501–p550 共 50 个：p501–p525 高频短语/动词短语/习语（get the hang of、go for it、come in handy、on the spot、break the ice、hit the road、piece of cake、spill the beans、see eye to eye、take the lead 等 25 个）+ p526–p550 学习/职场/健康/沟通/数字生活/情绪词（promotion、presentation、candidate、internship、lecture、comprehension、nutrition、insomnia、clarify、persuade、browser、charger、update、podcast、gratitude、anxiety、resilience 等 25 个），全部配统一风格插画
 - v1.9 新增 p551–p600 共 50 个：p551–p575 高频短语/动词短语/习语（keep your fingers crossed、play it by ear、make the most of、take it for granted、in the same boat、cost an arm and a leg、hit the books、hit the sack、call the shots、think outside the box、burn out、make ends meet、go the extra mile、day off 等 25 个）+ p576–p600 学习/职场/健康/沟通/数字生活/情绪词（vocabulary、pronunciation、tutor、fluency、resign、recruit、bonus、client、supervisor、therapy、meditation、recovery、vitamin、misunderstand、conversation、gesture、tone、screenshot、stream、emoji、bookmark、jealous、guilty、lonely、panic 共 25 个），全部配统一风格插画
 - v2.0 跟读评分：接入讯飞语音评测（流式版）音素级评分（本地 API 服务，密钥不进网页）；录 3 秒 → 回放 → 自动评分（总分 + 准确度 / 流利度 / 完整度 / 标准度 + 逐词音节 / 音素标红）；「我的」页可保存评分服务地址并检测连接；换评分通道只改本地服务的 `config.json`；点喇叭按钮朗读时喇叭会轻跳、声波条上下动，读完自动停
+- v2.1 连击扩展：连击表扬扩成 3/5/7/10/15/20/30/50/80 九档（Good! / Great! / Excellent! / Amazing! / Unbelievable! / Unstoppable! / Godlike! / Legendary! / Perfect!），每档配独立的 Web Audio 阶梯音效；在表扬音效之后、到下一高阶之前答错，会触发低沉下行和弦 + 慢速 “Shut down!” 终结播报
 - 三种题型：看英选中、看中选英、例句选词填空
 - 答错当轮再练一次；答完展示音标、中文、例句、例句翻译、用法提示
 - **记忆插画**：600 个词各配一张统一风格插画（暖米色 + 深绿 + 橙色扁平插画），答完自动出现在词卡顶部；答完自动滚到词卡
-- **连击 combo**：连续答对计数（答错清零），顶部显示「🔥 连击 ×N」；连对 3 / 5 / 7 题时弹出居中大字动画 + 对应阶梯音效（3 叮咚两声 / 5 四音上行 / 7 小号角 fanfare+和弦，Web Audio 现场合成、不占空间、离线可响）+ 英文语音表扬 **Good! / Great! / Excellent!**（音调略高、语速轻快）；结果页显示「最高连击」
+- **连击 combo**：连续答对计数（答错清零），顶部显示「🔥 连击 ×N」；连对 3 / 5 / 7 / 10 / 15 / 20 / 30 / 50 / 80 题时弹出居中大字动画 + 对应阶梯音效（逐级加长加亮，Web Audio 现场合成、不占空间、离线可响）+ 英文语音表扬 **Good! / Great! / Excellent! / Amazing! / Unbelievable! / Unstoppable! / Godlike! / Legendary! / Perfect!**（音调略高、语速轻快）；若在表扬之后、下一个更高阶之前答错，会播低沉下行和弦 + 慢速 **Shut down!** 终结播报；结果页显示「最高连击」
 - **全局交互手感**：所有按钮 / 选项 / 链接 / 底部 Tab 鼠标移上去有悬停高亮（深绿描边、浅绿底、轻微上浮，Tab 图标放大变色），按下有缩放反馈；每次点击都有一声轻“嗒”音效（主按钮略低沉带尾音、Tab 略清脆、普通选项轻快），同样是 Web Audio 合成、不占空间
 - **设置与备份**：「我的」页可切换每天新词数 10 / 15 / 20；一键「导出备份」下载 JSON，换手机或清缓存后用「导入备份」恢复（导入会覆盖当前进度）
 - 7 层遗忘曲线复习（0/1/2/4/7/15/30 天），答对升级、答错归零
@@ -87,7 +88,7 @@ D1 装手机玩 → D2 扩到 300 词（已完成，后续再扩到 600 词）�
 - 每天新词数：在 App「我的」页直接点 10 / 15 / 20；可选档位在 `TOP_OPTIONS`，默认值在 `topN()`。
 - `TITLE`：品牌名（当前「十词」）。
 - `WORDS = [...]`：词库（当前 600 条，已齐；用提示词 1 继续扩词后整段替换，同时用提示词 5 补图并更新 sw.js）。
-- `COMBO_PRAISE`：连击表扬阶梯（当前 3→Good! / 5→Great! / 7→Excellent!，可增减档位、改词）。
-- `COMBO_SFX`：连击音效谱子（`[频率Hz, 延迟秒, 时长秒, 波形, 音量]` 数组，3/5/7 各一组，可自行改音高或换旋律）。
+- `COMBO_PRAISE`：连击表扬阶梯（当前 3→Good! / 5→Great! / 7→Excellent! / 10→Amazing! / 15→Unbelievable! / 20→Unstoppable! / 30→Godlike! / 50→Legendary! / 80→Perfect!，可增减档位、改词）。
+- `COMBO_SFX`：连击音效谱子（`[频率Hz, 延迟秒, 时长秒, 波形, 音量]` 数组，九档各一组，可自行改音高或换旋律）；`SHUTDOWN_SFX` 是连击被终结的低沉音效。
 - `playClickSfx`：全局点击音效（`primary` / `tab` / 普通三种音色，改里面的频率和音量即可）。
 - `C` 色板：`--paper / --green / --orange` 在 `<style>` 顶部。
